@@ -37,7 +37,7 @@
     --radius: 16px;
     --radius-sm: 10px;
     --shadow: 0 4px 16px rgba(8, 47, 29, 0.06);
-    --font-main: 'Hacen', 'Hacen Tunisia', 'Tahoma', 'Arial', sans-serif;
+    --font-main: 'Hacen', 'Hacen Tunisia', 'Tajawal', 'Tahoma', sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: hidden;
   }
   button, input, select, textarea { font-family: inherit; font-size: 0.9rem; }
@@ -63,11 +63,11 @@
   }
   input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,81,50,0.12); }
 
-  /* Header */
+  /* Top Header */
   .topbar {
     background: var(--header-bg);
     color: #fff;
-    padding: 0.75rem 1.25rem;
+    padding: 0.7rem 1.15rem;
     border-bottom: 3px solid var(--secondary);
     display: flex;
     flex-wrap: wrap;
@@ -76,10 +76,16 @@
     gap: 0.75rem;
     position: sticky;
     top: 0;
-    z-index: 50;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    z-index: 60;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.16);
   }
-  .brand { display: flex; align-items: center; gap: 0.75rem; }
+  .brand-wrap { display: flex; align-items: center; gap: 0.65rem; }
+  .mobile-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,0.12); color: #fde68a;
+  }
+  @media (min-width: 960px) { .mobile-menu-btn { display: none; } }
   .brand-logo {
     width: 42px; height: 42px; border-radius: 50%;
     background: var(--secondary); color: #fff;
@@ -87,58 +93,107 @@
     overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.3);
   }
   .brand-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-  .brand-title { font-size: 1.1rem; font-weight: 800; color: #fde68a; }
-  .brand-sub { font-size: 0.75rem; color: rgba(255,255,255,0.78); }
+  .brand-title { font-size: 1.08rem; font-weight: 800; color: #fde68a; }
+  .brand-sub { font-size: 0.73rem; color: rgba(255,255,255,0.78); }
 
   .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-  .mode-switch {
-    display: flex; background: rgba(0,0,0,0.28);
-    padding: 4px; border-radius: 99px; border: 1px solid rgba(197,157,95,0.35);
+  .portal-switch {
+    display: flex; flex-wrap: wrap; background: rgba(0,0,0,0.28);
+    padding: 4px; border-radius: 99px; border: 1px solid rgba(197,157,95,0.35); gap: 3px;
   }
-  .mode-btn {
-    padding: 0.4rem 0.9rem; border-radius: 99px; color: #e2e8f0;
-    font-weight: 700; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;
+  .portal-btn {
+    padding: 0.38rem 0.85rem; border-radius: 99px; color: #e2e8f0;
+    font-weight: 700; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem;
   }
-  .mode-btn.active { background: var(--secondary); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .portal-btn.active { background: var(--secondary); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.22); }
 
   .session-badge {
     display: none; align-items: center; gap: 0.4rem;
     background: rgba(255,255,255,0.12); border: 1px solid var(--secondary);
-    padding: 0.3rem 0.75rem; border-radius: 99px; font-size: 0.78rem; color: #fde68a; font-weight: 700;
+    padding: 0.28rem 0.7rem; border-radius: 99px; font-size: 0.76rem; color: #fde68a; font-weight: 700;
   }
   .session-badge.show { display: flex; }
   .btn-lock-sm {
-    background: #dc2626; color: #fff; padding: 0.15rem 0.55rem;
-    border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+    background: #dc2626; color: #fff; padding: 0.14rem 0.5rem;
+    border-radius: 99px; font-size: 0.7rem; font-weight: 700;
   }
 
-  /* Navigation Tabs Bar */
-  .nav-bar {
-    background: #fff;
-    border-bottom: 1px solid var(--border-color);
-    padding: 0.5rem 1rem;
+  /* App Shell with Right Sidebar (RTL) */
+  .app-shell {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    justify-content: center;
-    position: sticky;
-    top: 68px;
-    z-index: 40;
+    flex: 1;
+    width: 100%;
+    position: relative;
   }
-  .nav-tab {
-    padding: 0.5rem 0.95rem;
-    border-radius: 99px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    background: transparent;
-    display: flex; align-items: center; gap: 0.4rem;
+  .sidebar-backdrop {
+    display: none;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 48;
   }
-  .nav-tab:hover { background: var(--page-bg); color: var(--primary); }
-  .nav-tab.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(15,81,50,0.22); }
+  .sidebar-backdrop.open { display: block; }
 
-  /* Main Container */
-  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 1.25rem; flex: 1; }
+  .right-sidebar {
+    width: 248px;
+    flex-shrink: 0;
+    background: #fff;
+    border-left: 1px solid var(--border-color);
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    position: sticky;
+    top: 67px;
+    height: calc(100vh - 67px);
+    overflow-y: auto;
+    z-index: 50;
+    transition: transform 0.22s ease;
+  }
+  @media (max-width: 959px) {
+    .right-sidebar {
+      position: fixed;
+      top: 67px;
+      right: 0;
+      bottom: 0;
+      height: auto;
+      transform: translateX(100%);
+      box-shadow: -6px 0 24px rgba(0,0,0,0.18);
+    }
+    .right-sidebar.open { transform: translateX(0); }
+  }
+  .sidebar-heading {
+    font-size: 0.76rem; font-weight: 800; color: var(--secondary-hover);
+    padding: 0.35rem 0.75rem 0.55rem; border-bottom: 1px solid var(--border-color);
+    margin-bottom: 0.35rem;
+  }
+  .side-tab {
+    width: 100%;
+    text-align: right;
+    padding: 0.62rem 0.85rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .side-tab:hover { background: var(--page-bg); color: var(--primary); }
+  .side-tab.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(15,81,50,0.22);
+  }
+  .side-tab svg { flex-shrink: 0; }
+
+  /* Main Content Area */
+  .main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 1.2rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
   .card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -151,26 +206,26 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-color);
   }
-  .section-title { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
-  .sub-title { font-size: 1rem; font-weight: 800; color: var(--primary); }
+  .section-title { font-size: 1.22rem; font-weight: 800; color: var(--primary); }
+  .sub-title { font-size: 0.98rem; font-weight: 800; color: var(--primary); }
 
   /* Grids */
-  .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+  .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
 
   .stat-card {
     background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius);
     padding: 1rem; text-align: right; cursor: pointer; transition: 0.2s;
-    display: flex; flex-direction: column; gap: 0.35rem; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 0.3rem; box-shadow: var(--shadow);
   }
   .stat-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
-  .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
-  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+  .stat-label { font-size: 0.79rem; color: var(--text-muted); font-weight: 700; }
+  .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--primary); }
 
   /* Buttons */
   .btn {
-    padding: 0.5rem 1rem; border-radius: 99px; font-weight: 700; font-size: 0.84rem;
+    padding: 0.48rem 0.95rem; border-radius: 99px; font-weight: 700; font-size: 0.83rem;
     display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   }
   .btn-primary { background: var(--primary); color: #fff; }
@@ -181,12 +236,12 @@
   .btn-outline:hover { background: var(--page-bg); border-color: var(--primary); }
   .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
   .btn-danger:hover { background: var(--danger); color: #fff; }
-  .btn-sm { padding: 0.32rem 0.72rem; font-size: 0.78rem; }
+  .btn-sm { padding: 0.32rem 0.7rem; font-size: 0.77rem; }
 
   /* Badges */
   .badge {
     display: inline-flex; align-items: center; gap: 0.25rem;
-    padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+    padding: 0.18rem 0.58rem; border-radius: 99px; font-size: 0.73rem; font-weight: 700;
     border: 1px solid transparent;
   }
   .badge-green { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
@@ -198,16 +253,30 @@
 
   /* Tables */
   .table-wrap { overflow-x: auto; width: 100%; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { padding: 0.65rem 0.75rem; text-align: right; border-bottom: 1px solid var(--border-color); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 0.65rem 0.72rem; text-align: right; border-bottom: 1px solid var(--border-color); }
   th { background: var(--page-bg); color: var(--primary); font-weight: 800; white-space: nowrap; }
   tr:hover td { background: rgba(250,248,245,0.65); }
 
   /* Forms */
-  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
-  .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
-  .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-main); }
-  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.28rem; }
+  .form-group label { font-size: 0.79rem; font-weight: 700; color: var(--text-main); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 1rem; }
+
+  /* Homework 3-part Cards */
+  .hw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+  .hw-pill {
+    padding: 0.5rem 0.7rem; border-radius: 10px; font-size: 0.8rem;
+    border: 1px solid var(--border-color); background: var(--page-bg);
+  }
+  .hw-pill strong { display: block; font-size: 0.74rem; margin-bottom: 2px; }
+  .hw-new { background: #f0fdf4; border-color: #bbf7d0; }
+  .hw-new strong { color: #166534; }
+  .hw-near { background: #fffbeb; border-color: #fde68a; }
+  .hw-near strong { color: #92400e; }
+  .hw-far { background: #eff6ff; border-color: #bfdbfe; }
+  .hw-far strong { color: #1e40af; }
 
   /* Live Banner */
   .live-banner {
@@ -220,19 +289,19 @@
     box-shadow: 0 0 0 4px rgba(74,222,128,0.3); flex-shrink: 0;
   }
 
-  /* Mushaf Reader — Strict Edge-Safe Layout */
+  /* Mushaf Reader — Edge-Safe & PDF Matched */
   .mushaf-layout { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
-  @media (min-width: 960px) {
-    .mushaf-layout.with-index { grid-template-columns: 310px 1fr; }
+  @media (min-width: 1024px) {
+    .mushaf-layout.with-index { grid-template-columns: 300px 1fr; }
   }
   .mushaf-index {
     background: #fff; border: 2px solid var(--secondary); border-radius: var(--radius);
     overflow: hidden; display: flex; flex-direction: column; max-height: 76vh;
   }
-  .mushaf-index-list { overflow-y: auto; padding: 0.5rem; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+  .mushaf-index-list { overflow-y: auto; padding: 0.5rem; flex: 1; display: flex; flex-direction: column; gap: 0.32rem; }
   .index-item {
-    width: 100%; text-align: right; padding: 0.45rem 0.65rem; border-radius: 10px;
-    border: 1px solid var(--border-color); background: #fff; font-size: 0.82rem;
+    width: 100%; text-align: right; padding: 0.44rem 0.62rem; border-radius: 10px;
+    border: 1px solid var(--border-color); background: #fff; font-size: 0.81rem;
     display: flex; align-items: center; justify-content: space-between;
   }
   .index-item:hover { border-color: var(--secondary); background: var(--page-bg); }
@@ -240,7 +309,7 @@
 
   .mushaf-stage {
     width: 100%;
-    min-height: 480px;
+    min-height: 500px;
     background: #f2ece1;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
@@ -248,7 +317,7 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 18px;
+    padding: 16px;
   }
   .mushaf-stage.night { background: #0f172a; }
   .mushaf-frame {
@@ -263,17 +332,17 @@
     overflow: visible;
   }
   .mushaf-frame.pad-normal { padding: 10px; }
-  .mushaf-frame.pad-comfort { padding: 22px; }
+  .mushaf-frame.pad-comfort { padding: 20px; }
   .mushaf-frame.pad-none { padding: 0; border-width: 1px; }
 
-  .mushaf-img {
+  .mushaf-img, .mushaf-canvas {
     display: block;
     object-fit: contain;
     max-width: 100%;
     height: auto;
   }
-  .mushaf-img.fit-page { max-height: 76vh; width: auto; }
-  .mushaf-img.fit-width { width: 100%; max-height: none; }
+  .mushaf-img.fit-page, .mushaf-canvas.fit-page { max-height: 76vh; width: auto; }
+  .mushaf-img.fit-width, .mushaf-canvas.fit-width { width: 100%; max-height: none; }
 
   .filter-normal { filter: none; }
   .filter-warm { filter: sepia(0.26) contrast(1.03) brightness(0.98); }
@@ -292,21 +361,21 @@
   .modal-backdrop.open { display: flex; }
   .modal-box {
     background: var(--page-bg); border: 1px solid var(--border-color); border-radius: 20px;
-    width: 100%; max-width: 640px; max-height: 90vh; display: flex; flex-direction: column;
+    width: 100%; max-width: 650px; max-height: 90vh; display: flex; flex-direction: column;
     overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
   }
   .modal-head {
-    background: var(--header-bg); color: #fde68a; padding: 0.9rem 1.25rem;
+    background: var(--header-bg); color: #fde68a; padding: 0.85rem 1.2rem;
     display: flex; align-items: center; justify-content: space-between; font-weight: 800;
   }
-  .modal-body { padding: 1.25rem; overflow-y: auto; flex: 1; }
+  .modal-body { padding: 1.2rem; overflow-y: auto; flex: 1; }
 
   .toast-wrap {
     position: fixed; bottom: 1rem; left: 1rem; z-index: 120;
     display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none;
   }
   .toast {
-    padding: 0.65rem 1.1rem; border-radius: 99px; color: #fff; font-weight: 700; font-size: 0.82rem;
+    padding: 0.62rem 1.05rem; border-radius: 99px; color: #fff; font-weight: 700; font-size: 0.81rem;
     box-shadow: 0 8px 20px rgba(0,0,0,0.2);
   }
   .toast-ok { background: var(--primary); }
@@ -315,7 +384,7 @@
 
   #error-recovery {
     display: none; background: #fef2f2; color: #991b1b; border-bottom: 2px solid #dc2626;
-    padding: 0.75rem 1rem; text-align: center; font-size: 0.85rem; font-weight: 700;
+    padding: 0.7rem 1rem; text-align: center; font-size: 0.84rem; font-weight: 700;
   }
 </style>
 <style id="dynamic-font-style"></style>
@@ -327,9 +396,12 @@
   <button onclick="window.safeResetData()" class="btn btn-danger btn-sm" style="margin-right:8px;">إصلاح وإعادة تشغيل</button>
 </div>
 
-<!-- Top Bar -->
+<!-- Top Header -->
 <header class="topbar">
-  <div class="brand">
+  <div class="brand-wrap">
+    <button onclick="window.toggleMobileSidebar()" class="mobile-menu-btn" aria-label="القائمة">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <div id="brand-logo-box" class="brand-logo">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
     </div>
@@ -344,18 +416,20 @@
       <span id="admin-session-label">مدير المؤسسة</span>
       <button onclick="window.lockAdminPortal()" class="btn-lock-sm">قفل الإدارة</button>
     </div>
-    <div class="mode-switch">
-      <button id="mode-btn-admin" onclick="window.setPortalMode('admin')" class="mode-btn active">لوحة المعلم والإدارة</button>
-      <button id="mode-btn-student" onclick="window.setPortalMode('student')" class="mode-btn">بوابة الطالب</button>
+    <div class="portal-switch">
+      <button id="pbtn-teacher" onclick="window.setPortal('teacher')" class="portal-btn active">لوحة المعلم</button>
+      <button id="pbtn-admin" onclick="window.setPortal('admin')" class="portal-btn">لوحة الإدارة</button>
+      <button id="pbtn-student" onclick="window.setPortal('student')" class="portal-btn">بوابة الطالب</button>
     </div>
   </div>
 </header>
 
-<!-- Navigation Tabs -->
-<nav id="main-nav" class="nav-bar"></nav>
-
-<!-- Main Content -->
-<main id="app-root" class="container"></main>
+<!-- Main Shell: Right Sidebar + Content -->
+<div class="app-shell">
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="window.closeMobileSidebar()"></div>
+  <aside id="right-sidebar" class="right-sidebar"></aside>
+  <main id="app-root" class="main-area"></main>
+</div>
 
 <!-- Reusable Modal -->
 <div id="app-modal" class="modal-backdrop">
@@ -389,52 +463,54 @@
 (function() {
   'use strict';
 
-  // Global error recovery
   window.onerror = function() {
     var el = document.getElementById('error-recovery');
     if (el) el.style.display = 'block';
   };
 
   // =========================================================================
-  // 1. SAFE STORAGE & INDEXEDDB HELPERS (ZERO CRASH IN SANDBOXED IFRAMES)
+  // 1. SAFE STORAGE, INDEXEDDB & NON-BLOCKING PDF.JS LOADER
   // =========================================================================
   var memStore = {};
   var safeStore = {
-    get: function(k) {
-      try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
-    },
-    set: function(k, v) {
-      memStore[k] = v;
-      try { localStorage.setItem(k, v); } catch (e) {}
-    },
-    del: function(k) {
-      delete memStore[k];
-      try { localStorage.removeItem(k); } catch (e) {}
-    }
+    get: function(k) { try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; } },
+    set: function(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function(k) { delete memStore[k]; try { localStorage.removeItem(k); } catch (e) {} }
   };
   var safeSession = {
-    get: function(k) {
-      try { return sessionStorage.getItem(k); } catch (e) { return memStore['s_' + k] || null; }
-    },
-    set: function(k, v) {
-      memStore['s_' + k] = v;
-      try { sessionStorage.setItem(k, v); } catch (e) {}
-    },
-    del: function(k) {
-      delete memStore['s_' + k];
-      try { sessionStorage.removeItem(k); } catch (e) {}
-    }
+    get: function(k) { try { return sessionStorage.getItem(k); } catch (e) { return memStore['s_' + k] || null; } },
+    set: function(k, v) { memStore['s_' + k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} },
+    del: function(k) { delete memStore['s_' + k]; try { sessionStorage.removeItem(k); } catch (e) {} }
   };
 
-  var pdfMemBlobs = {}; // fallback if IndexedDB unavailable
+  var pdfMemBlobs = {};
   var pdfBlobUrls = { madina: null, shamarly: null };
   var pdfFileNames = { madina: '', shamarly: '' };
+  var pdfDocs = { madina: null, shamarly: null };
+  var pdfNumPages = { madina: 0, shamarly: 0 };
+  var pdfjsReady = false;
+
+  // Load PDF.js asynchronously without blocking app startup
+  (function loadPdfJs() {
+    try {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      s.async = true;
+      s.onload = function() {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = '';
+          pdfjsReady = true;
+        }
+      };
+      document.head.appendChild(s);
+    } catch (e) {}
+  })();
 
   function openPdfDB() {
     return new Promise(function(resolve, reject) {
       try {
         if (!window.indexedDB) return reject(new Error('No IDB'));
-        var req = indexedDB.open('MaknoonPDF_v5', 1);
+        var req = indexedDB.open('maknoon_mushaf_db', 1);
         req.onupgradeneeded = function(e) {
           var db = e.target.result;
           if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'key' });
@@ -446,6 +522,7 @@
   }
   function savePdfBlob(key, name, blob) {
     pdfMemBlobs[key] = { name: name, blob: blob };
+    pdfDocs[key] = null; pdfNumPages[key] = 0;
     if (pdfBlobUrls[key]) { try { URL.revokeObjectURL(pdfBlobUrls[key]); } catch(e){} }
     pdfBlobUrls[key] = URL.createObjectURL(blob);
     pdfFileNames[key] = name;
@@ -458,11 +535,11 @@
     }).catch(function(){});
   }
   function loadPdfBlob(key) {
-    if (pdfBlobUrls[key]) return Promise.resolve({ name: pdfFileNames[key], url: pdfBlobUrls[key] });
+    if (pdfBlobUrls[key]) return Promise.resolve({ name: pdfFileNames[key], url: pdfBlobUrls[key], blob: pdfMemBlobs[key] ? pdfMemBlobs[key].blob : null });
     if (pdfMemBlobs[key]) {
       pdfBlobUrls[key] = URL.createObjectURL(pdfMemBlobs[key].blob);
       pdfFileNames[key] = pdfMemBlobs[key].name;
-      return Promise.resolve({ name: pdfFileNames[key], url: pdfBlobUrls[key] });
+      return Promise.resolve({ name: pdfFileNames[key], url: pdfBlobUrls[key], blob: pdfMemBlobs[key].blob });
     }
     return openPdfDB().then(function(db) {
       return new Promise(function(res) {
@@ -470,9 +547,10 @@
         var r = tx.objectStore('files').get(key);
         r.onsuccess = function() {
           if (r.result && r.result.blob) {
+            pdfMemBlobs[key] = { name: r.result.name || 'mushaf.pdf', blob: r.result.blob };
             pdfBlobUrls[key] = URL.createObjectURL(r.result.blob);
             pdfFileNames[key] = r.result.name || 'mushaf.pdf';
-            res({ name: pdfFileNames[key], url: pdfBlobUrls[key] });
+            res({ name: pdfFileNames[key], url: pdfBlobUrls[key], blob: r.result.blob });
           } else res(null);
         };
         r.onerror = function() { res(null); };
@@ -481,6 +559,7 @@
   }
   function deletePdfBlob(key) {
     delete pdfMemBlobs[key];
+    pdfDocs[key] = null; pdfNumPages[key] = 0;
     if (pdfBlobUrls[key]) { try { URL.revokeObjectURL(pdfBlobUrls[key]); } catch(e){} }
     pdfBlobUrls[key] = null; pdfFileNames[key] = '';
     return openPdfDB().then(function(db) {
@@ -493,12 +572,12 @@
   }
 
   // =========================================================================
-  // 2. STATIC CONSTANTS & COMPACT QURAN INDEX (114 SURAHS, 30 JUZS)
+  // 2. STATIC CONSTANTS & EXACT QURAN INDEX (MADINAH 604 & SHAMARLY 522)
   // =========================================================================
-  var DB_KEY = 'maknoon_db_v5';
-  var STD_SESS_KEY = 'maknoon_std_v5';
-  var ADM_SESS_KEY = 'maknoon_adm_v5';
-  var FONT_KEY = 'maknoon_font_v5';
+  var DB_KEY = 'maknoon_db_v6';
+  var STD_SESS_KEY = 'maknoon_std_v6';
+  var ADM_SESS_KEY = 'maknoon_adm_v6';
+  var FONT_KEY = 'maknoon_font_v6';
 
   var now = new Date();
   var TODAY = now.toISOString().split('T')[0];
@@ -513,7 +592,6 @@
     { id: 'hifz_rev', name: 'مسار الحفظ والمراجعة', badge: 'badge-green' },
     { id: 'revision', name: 'مسار المراجعة', badge: 'badge-gray' }
   ];
-
   var GRADES = ['ممتاز', 'جيد جداً', 'جيد', 'مقبول'];
   var ATT_MAP = {
     present: { label: 'حاضر', badge: 'badge-green' },
@@ -540,6 +618,8 @@
     { name: 'الزيتوني والبرونزي', primary: '#3f6212', secondary: '#a16207', headerBg: '#1a2e05', pageBg: '#f7f8f3' }
   ];
   var PERMS = [
+    { id: 'fees_view', label: 'الرسوم الشهرية (اطلاع)' },
+    { id: 'fees_edit', label: 'الرسوم الشهرية (تعديل)' },
     { id: 'teachers_view', label: 'المعلمون (اطلاع)' },
     { id: 'teachers_edit', label: 'المعلمون (تعديل)' },
     { id: 'payments_view', label: 'المدفوعات (اطلاع)' },
@@ -550,62 +630,63 @@
     { id: 'settings_edit', label: 'الإعدادات (تعديل)' }
   ];
 
-  // Compact 114 Surahs: [name, madinahPage(604), shamarlyPage(522), ayahs]
+  // 114 Surahs: [name, madinahPage(604: Fatiha=1), shamarlyPage(522: Fatiha=2, Baqarah=3), ayahs]
   var SURAHS = [
-    ['الفاتحة',1,1,7],['البقرة',2,2,286],['آل عمران',50,43,200],['النساء',77,66,176],['المائدة',106,91,120],
-    ['الأنعام',128,110,165],['الأعراف',151,130,206],['الأنفال',177,153,75],['التوبة',187,161,129],['يونس',208,179,109],
-    ['هود',221,191,123],['يوسف',235,203,111],['الرعد',249,215,43],['إبراهيم',255,220,52],['الحجر',262,226,99],
-    ['النحل',267,231,128],['الإسراء',282,244,111],['الكهف',293,253,110],['مريم',305,264,98],['طه',312,270,135],
-    ['الأنبياء',322,278,112],['الحج',332,287,78],['المؤمنون',342,296,118],['النور',350,303,64],['الفرقان',359,311,77],
-    ['الشعراء',367,317,227],['النمل',377,326,93],['القصص',385,333,88],['العنكبوت',396,342,69],['الروم',404,349,60],
-    ['لقمان',411,355,34],['السجدة',415,359,30],['الأحزاب',418,361,73],['سبأ',428,370,54],['فاطر',434,375,45],
-    ['يس',440,380,83],['الصافات',446,385,182],['ص',453,391,88],['الزمر',458,396,75],['غافر',467,404,85],
-    ['فصلت',477,412,54],['الشورى',483,417,53],['الزخرف',489,423,89],['الدخان',496,429,59],['الجاثية',499,431,37],
-    ['الأحقاف',502,434,35],['محمد',507,438,38],['الفتح',511,442,29],['الحجرات',515,445,18],['ق',518,448,45],
-    ['الذاريات',520,450,60],['الطور',523,452,49],['النجم',526,455,62],['القمر',528,457,55],['الرحمن',531,459,78],
-    ['الواقعة',534,462,96],['الحديد',537,465,29],['المجادلة',542,469,22],['الحشر',545,472,24],['الممتحنة',549,475,13],
-    ['الصف',551,477,14],['الجمعة',553,478,11],['المنافقون',554,479,11],['التغابن',556,481,18],['الطلاق',558,483,12],
-    ['التحريم',560,484,12],['الملك',562,486,30],['القلم',564,488,52],['الحاقة',566,490,52],['المعارج',568,491,44],
-    ['نوح',570,493,28],['الجن',572,495,28],['المزمل',574,496,20],['المدثر',575,497,56],['القيامة',577,499,40],
-    ['الإنسان',578,500,31],['المرسلات',580,502,50],['النبأ',582,504,40],['النازعات',583,504,46],['عبس',585,506,42],
-    ['التكوير',586,507,29],['الانفطار',587,507,19],['المطففين',587,508,36],['الانشقاق',589,509,25],['البروج',590,510,22],
-    ['الطارق',591,511,17],['الأعلى',591,511,19],['الغاشية',592,512,26],['الفجر',593,513,30],['البلد',594,514,20],
-    ['الشمس',595,514,15],['الليل',595,515,21],['الضحى',596,515,11],['الشرح',596,516,8],['التين',597,516,8],
-    ['العلق',597,516,19],['القدر',598,517,5],['البينة',598,517,8],['الزلزلة',599,518,8],['العاديات',599,518,11],
-    ['القارعة',600,518,11],['التكاثر',600,519,8],['العصر',601,519,3],['الهمزة',601,519,9],['الفيل',601,519,5],
-    ['قريش',602,520,4],['الماعون',602,520,7],['الكوثر',602,520,3],['الكافرون',603,520,6],['النصر',603,521,3],
-    ['المسد',603,521,5],['الإخلاص',604,521,4],['الفلق',604,522,5],['الناس',604,522,6]
+    ['الفاتحة',1,2,7],['البقرة',2,3,286],['آل عمران',50,44,200],['النساء',77,67,176],['المائدة',106,92,120],
+    ['الأنعام',128,111,165],['الأعراف',151,131,206],['الأنفال',177,154,75],['التوبة',187,162,129],['يونس',208,180,109],
+    ['هود',221,192,123],['يوسف',235,204,111],['الرعد',249,216,43],['إبراهيم',255,221,52],['الحجر',262,227,99],
+    ['النحل',267,232,128],['الإسراء',282,245,111],['الكهف',293,254,110],['مريم',305,265,98],['طه',312,271,135],
+    ['الأنبياء',322,279,112],['الحج',332,288,78],['المؤمنون',342,297,118],['النور',350,304,64],['الفرقان',359,312,77],
+    ['الشعراء',367,318,227],['النمل',377,327,93],['القصص',385,334,88],['العنكبوت',396,343,69],['الروم',404,350,60],
+    ['لقمان',411,356,34],['السجدة',415,360,30],['الأحزاب',418,362,73],['سبأ',428,371,54],['فاطر',434,376,45],
+    ['يس',440,381,83],['الصافات',446,386,182],['ص',453,392,88],['الزمر',458,397,75],['غافر',467,405,85],
+    ['فصلت',477,413,54],['الشورى',483,418,53],['الزخرف',489,424,89],['الدخان',496,430,59],['الجاثية',499,432,37],
+    ['الأحقاف',502,435,35],['محمد',507,439,38],['الفتح',511,443,29],['الحجرات',515,446,18],['ق',518,449,45],
+    ['الذاريات',520,451,60],['الطور',523,453,49],['النجم',526,456,62],['القمر',528,458,55],['الرحمن',531,460,78],
+    ['الواقعة',534,463,96],['الحديد',537,466,29],['المجادلة',542,470,22],['الحشر',545,473,24],['الممتحنة',549,476,13],
+    ['الصف',551,478,14],['الجمعة',553,479,11],['المنافقون',554,480,11],['التغابن',556,482,18],['الطلاق',558,484,12],
+    ['التحريم',560,485,12],['الملك',562,487,30],['القلم',564,489,52],['الحاقة',566,491,52],['المعارج',568,492,44],
+    ['نوح',570,494,28],['الجن',572,496,28],['المزمل',574,497,20],['المدثر',575,498,56],['القيامة',577,500,40],
+    ['الإنسان',578,501,31],['المرسلات',580,503,50],['النبأ',582,505,40],['النازعات',583,505,46],['عبس',585,507,42],
+    ['التكوير',586,508,29],['الانفطار',587,508,19],['المطففين',587,509,36],['الانشقاق',589,510,25],['البروج',590,511,22],
+    ['الطارق',591,512,17],['الأعلى',591,512,19],['الغاشية',592,513,26],['الفجر',593,514,30],['البلد',594,515,20],
+    ['الشمس',595,515,15],['الليل',595,516,21],['الضحى',596,516,11],['الشرح',596,517,8],['التين',597,517,8],
+    ['العلق',597,517,19],['القدر',598,518,5],['البينة',598,518,8],['الزلزلة',599,519,8],['العاديات',599,519,11],
+    ['القارعة',600,519,11],['التكاثر',600,520,8],['العصر',601,520,3],['الهمزة',601,520,9],['الفيل',601,520,5],
+    ['قريش',602,521,4],['الماعون',602,521,7],['الكوثر',602,521,3],['الكافرون',603,521,6],['النصر',603,522,3],
+    ['المسد',603,522,5],['الإخلاص',604,522,4],['الفلق',604,522,5],['الناس',604,522,6]
   ];
-  // Compact 30 Juzs: [name, madinahPage, shamarlyPage]
+  // 30 Juzs: [name, madinahPage, shamarlyPage]
   var JUZS = [
-    ['الم',1,1],['سيقول',22,19],['تلك الرسل',42,36],['لن تنالوا',62,53],['والمحصنات',82,71],
-    ['لا يحب الله',102,88],['وإذا سمعوا',121,106],['ولو أننا',142,123],['قال الملأ',162,140],['واعلموا',182,158],
-    ['يعتذرون',201,175],['وما من دابة',222,192],['وما أبرئ',242,209],['ربما',262,227],['سبحان الذي',282,244],
-    ['قال ألم',302,262],['اقترب للناس',322,279],['قد أفلح',342,296],['وقال الذين',362,314],['أمن خلق',382,331],
-    ['اتل ما أوحي',402,348],['ومن يقنت',422,365],['وما لي',442,383],['فمن أظلم',462,400],['إليه يرد',482,417],
-    ['حم',502,434],['قال فما خطبكم',522,452],['قد سمع الله',542,469],['تبارك الذي',562,487],['عمّ',582,504]
+    ['الم',1,2],['سيقول',22,20],['تلك الرسل',42,37],['لن تنالوا',62,54],['والمحصنات',82,72],
+    ['لا يحب الله',102,89],['وإذا سمعوا',121,107],['ولو أننا',142,124],['قال الملأ',162,141],['واعلموا',182,159],
+    ['يعتذرون',201,176],['وما من دابة',222,193],['وما أبرئ',242,210],['ربما',262,228],['سبحان الذي',282,245],
+    ['قال ألم',302,263],['اقترب للناس',322,280],['قد أفلح',342,297],['وقال الذين',362,315],['أمن خلق',382,332],
+    ['اتل ما أوحي',402,349],['ومن يقنت',422,366],['وما لي',442,384],['فمن أظلم',462,401],['إليه يرد',482,418],
+    ['حم',502,435],['قال فما خطبكم',522,453],['قد سمع الله',542,470],['تبارك الذي',562,488],['عمّ',582,505]
   ];
 
   // =========================================================================
-  // 3. APPLICATION STATE & HELPERS
+  // 3. STATE & HELPERS
   // =========================================================================
   var state = null;
-  var portalMode = 'admin'; // 'admin' | 'student'
-  var adminTab = 'dashboard';
+  var portal = 'teacher'; // 'teacher' | 'admin' | 'student'
+  var teacherTab = 'dashboard';
+  var adminTab = 'overview';
   var studentTab = 'overview';
   var loggedStudentId = null;
   var adminSession = null; // { role: 'admin'|'supervisor', supId: string|null }
   var adminLoginRole = 'admin';
-  var adminSubTab = 'teachers';
   var confirmCallback = null;
 
   var ui = {
     stdSearch: '', stdPath: 'all',
     dailyDate: TODAY, dailyOnlyToday: true,
     monthlyStdId: '', monthlyYear: CUR_YEAR, monthlyMonth: CUR_MONTH,
+    hwStdId: 'all',
     feesYear: CUR_YEAR, feesMonth: CUR_MONTH,
     payCurrency: 'all', payMethod: 'all', paySearch: '',
-    mushafEdition: 'madina', pageMadina: 1, pageShamarly: 1,
+    mushafEdition: 'shamarly', pageMadina: 1, pageShamarly: 2,
     fitMode: 'page', zoom: 100, padMode: 'normal', filterMode: 'normal',
     fullscreen: false, indexOpen: true, indexTab: 'surahs', surahSearch: ''
   };
@@ -660,13 +741,13 @@
       settings: { pin: '1234', name: 'منصة مكنون لتحفيظ القرآن الكريم' },
       branding: { logo: '', colors: [], theme: Object.assign({}, PRESETS[0]) },
       sheikhLive: { online: true, time: 'الآن', msg: 'السلام عليكم، الشيخ متواجد الآن في الحلقة، نرجو الاستعداد وتجهيز المصحف.' },
-      quran: { last: { madina: 1, shamarly: 1 }, favs: { madina: [1], shamarly: [1] }, offset: { madina: 0, shamarly: 0 } },
+      quran: { last: { madina: 1, shamarly: 2 }, favs: { madina: [1], shamarly: [2] }, offset: { madina: 0, shamarly: 0 } },
       teachers: [
         { id: 't1', name: 'الشيخ عبد الرحمن المنشاوي', paths: ['hifz_rev','qiraat'], base: 2000, pct: 50, currency: 'EGP', status: 'مدفوع' },
         { id: 't2', name: 'الأستاذة فاطمة الزهراء', paths: ['hifz_rev','tajweed','tafseer'], base: 900, pct: 40, currency: 'SAR', status: 'قيد الصرف' }
       ],
       supervisors: [
-        { id: 'sup1', name: 'أ. عبد الله المشرف', code: 'SUP-101', active: true, perms: ['teachers_view','payments_view'] }
+        { id: 'sup1', name: 'أ. عبد الله المشرف', code: 'SUP-101', active: true, perms: ['fees_view','fees_edit','teachers_view','payments_view'] }
       ],
       students: [
         { id: 's1', code: 'MK-101', name: 'أحمد محمد علي', teacherId: 't1', fee: 600, currency: 'EGP', paths: ['hifz_rev','tajweed'], schedule: (function(){ var o={}; o[td]='16:00'; o['السبت']='16:00'; o['الإثنين']='17:30'; o['الأربعاء']='18:00'; return o; })() },
@@ -677,15 +758,15 @@
       attendance: (function(){
         var a = {};
         a[TODAY] = {
-          s1: { status: 'present', ng: 'ممتاز', ns: 98, nn: 'البقرة 1-20', rg: 'ممتاز', rs: 95, rn: 'جزء عمّ', taj: 9.5 },
-          s2: { status: 'present', ng: 'جيد جداً', ns: 90, nn: 'آل عمران 1-15', rg: 'ممتاز', rs: 96, rn: 'البقرة', taj: 9 }
+          s1: { status: 'present', ng: 'ممتاز', ns: 98, nn: 'البقرة 1-20', rg: 'ممتاز', rs: 95, rn: 'جزء عمّ', taj: 9.5, hwNew: 'البقرة 21-35', hwNear: 'البقرة 1-20', hwFar: 'سورة النبأ والنازعات' },
+          s2: { status: 'present', ng: 'جيد جداً', ns: 90, nn: 'آل عمران 1-15', rg: 'ممتاز', rs: 96, rn: 'البقرة', taj: 9, hwNew: 'آل عمران 16-30', hwNear: 'آل عمران 1-15', hwFar: 'ربع إن الله اصطفى' }
         };
         return a;
       })(),
       monthlyNotes: {},
       homework: [
-        { id: 'hw1', studentId: 's1', date: TODAY, title: 'حفظ الآيات 21-35 من سورة البقرة', done: false },
-        { id: 'hw2', studentId: 's2', date: TODAY, title: 'مراجعة ربع إن الله اصطفى', done: true }
+        { id: 'hw1', studentId: 's1', date: TODAY, hwNew: 'حفظ الآيات 21-35 من سورة البقرة', hwNear: 'مراجعة الآيات 1-20 من البقرة', hwFar: 'مراجعة سورتي النبأ والنازعات', notes: 'التركيز على أحكام النون الساكنة', done: false },
+        { id: 'hw2', studentId: 's2', date: TODAY, hwNew: 'حفظ آل عمران 16-30', hwNear: 'مراجعة آل عمران 1-15', hwFar: 'مراجعة آخر حزب من البقرة', notes: '', done: true }
       ],
       certs: [
         { id: 'c1', studentId: 's1', type: 'شهادة تقدير', title: 'وسام التميز في إتقان جزء عمّ', date: TODAY, notes: 'تقديراً لالتزامه وحسن تلاوته في منصة مكنون.' }
@@ -699,22 +780,22 @@
     };
   }
 
-  function saveState() {
-    safeStore.set(DB_KEY, JSON.stringify(state));
-  }
+  function saveState() { safeStore.set(DB_KEY, JSON.stringify(state)); }
   function loadState() {
     var raw = safeStore.get(DB_KEY);
-    if (raw) {
-      try { state = JSON.parse(raw); } catch (e) { state = defaultData(); }
-    } else {
-      state = defaultData();
-    }
+    if (raw) { try { state = JSON.parse(raw); } catch (e) { state = defaultData(); } }
+    else { state = defaultData(); }
     if (!state || !Array.isArray(state.students)) state = defaultData();
     if (!state.quran) state.quran = defaultData().quran;
     if (!state.branding) state.branding = defaultData().branding;
     if (!state.supervisors) state.supervisors = defaultData().supervisors;
+    if (!Array.isArray(state.homework)) state.homework = [];
+    // Migrate legacy homework items safely
+    state.homework.forEach(function(h) {
+      if (!h.hwNew && !h.hwNear && !h.hwFar && h.title) { h.hwNew = h.title; }
+    });
     ui.pageMadina = state.quran.last.madina || 1;
-    ui.pageShamarly = state.quran.last.shamarly || 1;
+    ui.pageShamarly = state.quran.last.shamarly || 2;
     if (!ui.monthlyStdId && state.students.length) ui.monthlyStdId = state.students[0].id;
     loggedStudentId = safeStore.get(STD_SESS_KEY) || null;
     if (loggedStudentId && !state.students.some(function(s){ return s.id === loggedStudentId; })) loggedStudentId = null;
@@ -758,89 +839,125 @@
     document.getElementById('modal-body').innerHTML = html;
     document.getElementById('app-modal').classList.add('open');
   }
-  window.closeModal = function() {
-    document.getElementById('app-modal').classList.remove('open');
-  };
+  window.closeModal = function() { document.getElementById('app-modal').classList.remove('open'); };
   function openConfirm(title, msg, fn) {
     document.getElementById('confirm-title').textContent = title;
     document.getElementById('confirm-msg').textContent = msg;
     confirmCallback = fn;
     document.getElementById('confirm-modal').classList.add('open');
   }
-  window.closeConfirm = function() {
-    document.getElementById('confirm-modal').classList.remove('open');
-    confirmCallback = null;
+  window.closeConfirm = function() { document.getElementById('confirm-modal').classList.remove('open'); confirmCallback = null; };
+  window.execConfirm = function() { var fn = confirmCallback; window.closeConfirm(); if (fn) fn(); };
+
+  // Mobile Sidebar
+  window.toggleMobileSidebar = function() {
+    document.getElementById('right-sidebar').classList.toggle('open');
+    document.getElementById('sidebar-backdrop').classList.toggle('open');
   };
-  window.execConfirm = function() {
-    var fn = confirmCallback;
-    window.closeConfirm();
-    if (fn) fn();
+  window.closeMobileSidebar = function() {
+    document.getElementById('right-sidebar').classList.remove('open');
+    document.getElementById('sidebar-backdrop').classList.remove('open');
   };
 
   // =========================================================================
-  // 4. NAVIGATION & ROUTING
+  // 4. PORTAL & RIGHT SIDEBAR NAVIGATION
   // =========================================================================
-  window.setPortalMode = function(mode) {
-    portalMode = mode;
-    document.getElementById('mode-btn-admin').classList.toggle('active', mode === 'admin');
-    document.getElementById('mode-btn-student').classList.toggle('active', mode === 'student');
-    renderNav();
+  function hasPerm(p) {
+    if (!adminSession) return false;
+    if (adminSession.role === 'admin') return true;
+    var sup = state.supervisors.find(function(s){ return s.id === adminSession.supId; });
+    return Boolean(sup && sup.active && (sup.perms || []).indexOf(p) !== -1);
+  }
+
+  window.setPortal = function(p) {
+    portal = p;
+    document.getElementById('pbtn-teacher').classList.toggle('active', p === 'teacher');
+    document.getElementById('pbtn-admin').classList.toggle('active', p === 'admin');
+    document.getElementById('pbtn-student').classList.toggle('active', p === 'student');
+    window.closeMobileSidebar();
+    renderSidebar();
     renderApp();
   };
-  window.setAdminTab = function(tab) { adminTab = tab; renderNav(); renderApp(); };
-  window.setStudentTab = function(tab) { studentTab = tab; renderNav(); renderApp(); };
+  window.setTeacherTab = function(t) { teacherTab = t; window.closeMobileSidebar(); renderSidebar(); renderApp(); };
+  window.setAdminTab = function(t) { adminTab = t; window.closeMobileSidebar(); renderSidebar(); renderApp(); };
+  window.setStudentTab = function(t) { studentTab = t; window.closeMobileSidebar(); renderSidebar(); renderApp(); };
 
-  function renderNav() {
-    var nav = document.getElementById('main-nav');
-    if (portalMode === 'admin') {
-      var tabs = [
-        ['dashboard', 'لوحة التحكم'],
+  function renderSidebar() {
+    var sb = document.getElementById('right-sidebar');
+    if (portal === 'teacher') {
+      var tTabs = [
+        ['dashboard', 'لوحة التحكم وحصص اليوم'],
         ['students', 'الطلاب والمسارات'],
         ['daily', 'الحضور والتقييم اليومي'],
-        ['monthly', 'التقييم الشهري والشهادات'],
-        ['fees', 'الرسوم الشهرية'],
-        ['mushaf', 'المصحف المصور / PDF'],
-        ['director', 'بوابة المدير والمشرفين']
+        ['monthly', 'التقييم الشهري (PDF)'],
+        ['homework', 'الواجبات والمكافآت والشهادات'],
+        ['mushaf', 'المصحف الشريف المصور']
       ];
-      nav.innerHTML = tabs.map(function(t) {
-        return '<button onclick="window.setAdminTab(\'' + t[0] + '\')" class="nav-tab ' + (adminTab === t[0] ? 'active' : '') + '">' + t[1] + '</button>';
-      }).join('');
+      sb.innerHTML = '<div class="sidebar-heading">لوحة المعلم (العمل التعليمي)</div>' +
+        tTabs.map(function(t) {
+          return '<button onclick="window.setTeacherTab(\'' + t[0] + '\')" class="side-tab ' + (teacherTab === t[0] ? 'active' : '') + '">' + t[1] + '</button>';
+        }).join('');
+    } else if (portal === 'admin') {
+      if (!adminSession) {
+        sb.innerHTML = '<div class="sidebar-heading">لوحة الإدارة</div><p style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">يرجى تسجيل الدخول كمدير مؤسسة أو مشرف لإظهار تبويبات الإدارة.</p>';
+        return;
+      }
+      var isAdmin = adminSession.role === 'admin';
+      var aTabs = [['overview', 'لوحة التحكم الإدارية']];
+      if (isAdmin || hasPerm('fees_view') || hasPerm('fees_edit')) aTabs.push(['fees', 'الرسوم الشهرية للطلاب']);
+      if (isAdmin || hasPerm('teachers_view') || hasPerm('teachers_edit')) aTabs.push(['teachers', 'المعلمون وأجورهم ونسبتهم']);
+      if (isAdmin || hasPerm('payments_view') || hasPerm('payments_edit')) aTabs.push(['payments', 'سجل المدفوعات']);
+      if (isAdmin) aTabs.push(['supervisors', 'المشرفون والصلاحيات']);
+      if (isAdmin || hasPerm('branding_view') || hasPerm('branding_edit')) aTabs.push(['branding', 'الهوية البصرية والألوان']);
+      if (isAdmin || hasPerm('settings_view') || hasPerm('settings_edit')) aTabs.push(['settings', 'الإعدادات والأمان']);
+      if (!aTabs.some(function(x){ return x[0] === adminTab; })) adminTab = aTabs[0][0];
+
+      sb.innerHTML = '<div class="sidebar-heading">' + (isAdmin ? 'لوحة مدير المؤسسة' : 'لوحة المشرف') + '</div>' +
+        aTabs.map(function(t) {
+          return '<button onclick="window.setAdminTab(\'' + t[0] + '\')" class="side-tab ' + (adminTab === t[0] ? 'active' : '') + '">' + t[1] + '</button>';
+        }).join('') +
+        '<button onclick="window.lockAdminPortal()" class="btn btn-danger btn-sm" style="margin-top:auto;">قفل لوحة الإدارة</button>';
     } else {
       if (!loggedStudentId) {
-        nav.innerHTML = '<span style="font-size:0.85rem;font-weight:700;color:var(--primary);">بوابة الطالب — يرجى تسجيل الدخول برمز الطالب</span>';
-      } else {
-        var stabs = [
-          ['overview', 'الرئيسية وجدول حصصي'],
-          ['attendance', 'سجل الحضور'],
-          ['daily', 'التقييم اليومي'],
-          ['monthly', 'التقييم الشهري'],
-          ['homework', 'الواجبات والتكليفات'],
-          ['certs', 'المكافآت والشهادات'],
-          ['mushaf', 'المصحف الشريف']
-        ];
-        nav.innerHTML = stabs.map(function(t) {
-          return '<button onclick="window.setStudentTab(\'' + t[0] + '\')" class="nav-tab ' + (studentTab === t[0] ? 'active' : '') + '">' + t[1] + '</button>';
-        }).join('') + '<button onclick="window.logoutStudent()" class="btn btn-danger btn-sm" style="margin-right:auto;">خروج</button>';
+        sb.innerHTML = '<div class="sidebar-heading">بوابة الطالب</div><p style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">سجّل الدخول برمز الطالب الذي أرسله لك الشيخ.</p>';
+        return;
       }
+      var sTabs = [
+        ['overview', 'الرئيسية وجدول حصصي'],
+        ['daily', 'الحضور والتقييم اليومي'],
+        ['monthly', 'التقييم الشهري'],
+        ['homework', 'الواجبات والتكليفات'],
+        ['certs', 'المكافآت والشهادات'],
+        ['mushaf', 'المصحف الشريف']
+      ];
+      sb.innerHTML = '<div class="sidebar-heading">بوابة الطالب</div>' +
+        sTabs.map(function(t) {
+          return '<button onclick="window.setStudentTab(\'' + t[0] + '\')" class="side-tab ' + (studentTab === t[0] ? 'active' : '') + '">' + t[1] + '</button>';
+        }).join('') +
+        '<button onclick="window.logoutStudent()" class="btn btn-danger btn-sm" style="margin-top:auto;">تسجيل الخروج</button>';
     }
   }
 
   function renderApp() {
     var root = document.getElementById('app-root');
-    if (portalMode === 'student') { renderStudentPortal(root); return; }
-    if (adminTab === 'dashboard') renderDashboard(root);
-    else if (adminTab === 'students') renderStudents(root);
-    else if (adminTab === 'daily') renderDaily(root);
-    else if (adminTab === 'monthly') renderMonthly(root);
-    else if (adminTab === 'fees') renderFees(root);
-    else if (adminTab === 'mushaf') renderMushaf(root);
-    else if (adminTab === 'director') renderDirector(root);
+    if (portal === 'teacher') {
+      if (teacherTab === 'dashboard') renderTeacherDashboard(root);
+      else if (teacherTab === 'students') renderTeacherStudents(root);
+      else if (teacherTab === 'daily') renderDaily(root);
+      else if (teacherTab === 'monthly') renderMonthly(root);
+      else if (teacherTab === 'homework') renderHomeworkAndCerts(root);
+      else if (teacherTab === 'mushaf') renderMushaf(root);
+    } else if (portal === 'admin') {
+      renderAdminPortal(root);
+    } else {
+      renderStudentPortal(root);
+    }
   }
 
   // =========================================================================
-  // 5. DASHBOARD
+  // 5. TEACHER PORTAL (EDUCATIONAL ONLY — ZERO FEES)
   // =========================================================================
-  function renderDashboard(root) {
+  function renderTeacherDashboard(root) {
     var todayName = getDayName(TODAY);
     var todaySessions = state.students.filter(function(s) { return s.schedule && s.schedule[todayName]; })
       .map(function(s) { return Object.assign({}, s, { time: s.schedule[todayName] }); })
@@ -850,7 +967,6 @@
     var attVals = Object.values(todayAtt);
     var presentCnt = attVals.filter(function(r) { return r.status === 'present' || r.status === 'late'; }).length;
     var attRate = attVals.length ? Math.round((presentCnt / attVals.length) * 100) + '%' : '—';
-    var feesCnt = state.payments.filter(function(p) { return p.type === 'income' && p.mKey === CUR_MKEY; }).length;
 
     var recent = [];
     Object.keys(state.attendance).sort().reverse().forEach(function(d) {
@@ -862,7 +978,7 @@
 
     root.innerHTML =
       '<div class="toolbar" style="justify-content:space-between;">' +
-        '<div><h1 class="section-title">لوحة التحكم</h1><div style="font-size:0.8rem;color:var(--text-muted);">اليوم: ' + todayName + ' (' + TODAY + ')</div></div>' +
+        '<div><h1 class="section-title">لوحة المعلم — حصص اليوم</h1><div style="font-size:0.8rem;color:var(--text-muted);">اليوم: ' + todayName + ' (' + TODAY + ')</div></div>' +
         '<div class="toolbar" style="margin:0;">' +
           '<button onclick="window.toggleSheikhLive()" class="btn ' + (state.sheikhLive.online ? 'btn-primary' : 'btn-outline') + '">' +
             (state.sheikhLive.online ? '● الشيخ في الحلقة الآن (إيقاف)' : 'تنبيه: الشيخ دخل الحلقة الآن') +
@@ -870,15 +986,12 @@
           '<button onclick="window.openStudentModal()" class="btn btn-secondary">+ إضافة طالب</button>' +
         '</div>' +
       '</div>' +
-
       '<div class="grid-stats">' +
-        '<button onclick="window.setAdminTab(\'students\')" class="stat-card"><span class="stat-label">إجمالي الطلاب</span><span class="stat-val">' + state.students.length + '</span></button>' +
-        '<button onclick="window.setAdminTab(\'students\')" class="stat-card"><span class="stat-label">المسارات النشطة</span><span class="stat-val">' + PATHS.length + '</span></button>' +
-        '<button onclick="window.setAdminTab(\'daily\')" class="stat-card"><span class="stat-label">حصص اليوم (' + todayName + ')</span><span class="stat-val" style="color:var(--secondary);">' + todaySessions.length + '</span></button>' +
-        '<button onclick="window.setAdminTab(\'daily\')" class="stat-card"><span class="stat-label">نسبة الحضور اليوم</span><span class="stat-val" style="color:var(--success);">' + attRate + '</span></button>' +
-        '<button onclick="window.setAdminTab(\'fees\')" class="stat-card"><span class="stat-label">دفعات الرسوم هذا الشهر</span><span class="stat-val">' + feesCnt + '</span></button>' +
+        '<button onclick="window.setTeacherTab(\'students\')" class="stat-card"><span class="stat-label">إجمالي الطلاب</span><span class="stat-val">' + state.students.length + '</span></button>' +
+        '<button onclick="window.setTeacherTab(\'students\')" class="stat-card"><span class="stat-label">المسارات النشطة</span><span class="stat-val">' + PATHS.length + '</span></button>' +
+        '<button onclick="window.setTeacherTab(\'daily\')" class="stat-card"><span class="stat-label">حصص اليوم (' + todayName + ')</span><span class="stat-val" style="color:var(--secondary);">' + todaySessions.length + '</span></button>' +
+        '<button onclick="window.setTeacherTab(\'daily\')" class="stat-card"><span class="stat-label">نسبة الحضور اليوم</span><span class="stat-val" style="color:var(--success);">' + attRate + '</span></button>' +
       '</div>' +
-
       '<div class="card">' +
         '<div class="card-header"><h2 class="sub-title">حصص اليوم (' + todayName + ') — مرتبة زمنياً</h2><span class="badge badge-gold">' + todaySessions.length + ' حصص</span></div>' +
         (todaySessions.length ? '<div class="grid-3">' + todaySessions.map(function(s) {
@@ -890,9 +1003,8 @@
           '</div>';
         }).join('') + '</div>' : '<p style="text-align:center;color:var(--text-muted);padding:1rem;">لا توجد حصص مجدولة ليوم ' + todayName + '.</p>') +
       '</div>' +
-
       '<div class="card">' +
-        '<div class="card-header"><h2 class="sub-title">أحدث سجلات الحضور والتقييم</h2><button onclick="window.setAdminTab(\'daily\')" class="btn btn-outline btn-sm">عرض الكل</button></div>' +
+        '<div class="card-header"><h2 class="sub-title">أحدث سجلات الحضور والتقييم</h2><button onclick="window.setTeacherTab(\'daily\')" class="btn btn-outline btn-sm">عرض الكل</button></div>' +
         '<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الطالب</th><th>الحالة</th><th>الحفظ الجديد</th><th>المراجعة</th><th>التجويد</th></tr></thead><tbody>' +
         (recent.slice(0, 8).map(function(r) {
           var am = ATT_MAP[r.status] || { label: '—', badge: 'badge-gray' };
@@ -911,14 +1023,12 @@
   };
   window.quickAttend = function(sid) {
     ui.dailyDate = TODAY; ui.dailyOnlyToday = true;
-    adminTab = 'daily'; renderNav(); renderApp();
+    teacherTab = 'daily'; renderSidebar(); renderApp();
     window.openDailyModal(sid, TODAY);
   };
 
-  // =========================================================================
-  // 6. STUDENTS, 5 PATHS & PER-DAY CUSTOM SCHEDULE
-  // =========================================================================
-  function renderStudents(root) {
+  // Teacher -> Students (NO Monthly Fees column or input)
+  function renderTeacherStudents(root) {
     var q = ui.stdSearch.trim().toLowerCase();
     var list = state.students.filter(function(s) {
       return (!q || s.name.toLowerCase().indexOf(q) !== -1 || s.code.toLowerCase().indexOf(q) !== -1) &&
@@ -927,7 +1037,7 @@
 
     root.innerHTML =
       '<div class="toolbar" style="justify-content:space-between;">' +
-        '<h1 class="section-title">الطلاب والمسارات وجدول الأوقات</h1>' +
+        '<h1 class="section-title">الطلاب والمسارات وجدول الحصص</h1>' +
         '<button onclick="window.openStudentModal()" class="btn btn-primary">+ إضافة طالب جديد</button>' +
       '</div>' +
       '<div class="card"><div class="toolbar" style="margin:0;">' +
@@ -937,7 +1047,7 @@
           PATHS.map(function(p) { return '<option value="' + p.id + '" ' + (ui.stdPath === p.id ? 'selected' : '') + '>' + p.name + '</option>'; }).join('') +
         '</select>' +
       '</div></div>' +
-      '<div class="card"><div class="table-wrap"><table><thead><tr><th>الطالب والرمز</th><th>المسارات</th><th>جدول الحصص</th><th>الرسوم</th><th>إجراءات</th></tr></thead><tbody>' +
+      '<div class="card"><div class="table-wrap"><table><thead><tr><th>الطالب والرمز</th><th>المسارات</th><th>جدول الحصص</th><th>إجراءات</th></tr></thead><tbody>' +
       (list.map(function(s) {
         var sched = s.schedule || {};
         var schedBadges = DAYS.filter(function(d){ return sched[d.name]; }).map(function(d) {
@@ -950,23 +1060,23 @@
         return '<tr>' +
           '<td><div style="font-weight:800;">' + esc(s.name) + '</div>' +
             '<div style="font-size:0.75rem;color:var(--text-muted);">' + esc(getTeacherName(s.teacherId)) + '</div>' +
-            '<button onclick="window.copyStudentCode(\'' + esc(s.code) + '\')" class="badge badge-green" style="margin-top:4px;cursor:pointer;" title="نسخ الرمز">' + esc(s.code) + ' (نسخ)</button>' +
+            '<button onclick="window.copyStudentCode(\'' + esc(s.code) + '\')" class="badge badge-green" style="margin-top:4px;cursor:pointer;">' + esc(s.code) + ' (نسخ)</button>' +
           '</td>' +
           '<td>' + pathBadges + '</td>' +
           '<td>' + schedBadges + '</td>' +
-          '<td style="font-weight:700;white-space:nowrap;">' + fmtMoney(s.fee, s.currency) + '</td>' +
           '<td style="white-space:nowrap;">' +
             '<button onclick="window.openStudentModal(\'' + s.id + '\')" class="btn btn-outline btn-sm">تعديل</button> ' +
             '<button onclick="window.deleteStudent(\'' + s.id + '\')" class="btn btn-danger btn-sm">حذف</button>' +
           '</td>' +
         '</tr>';
-      }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">لا يوجد طلاب مطابقون</td></tr>') +
+      }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.5rem;">لا يوجد طلاب مطابقون</td></tr>') +
       '</tbody></table></div></div>';
   }
   window.uiStdSearch = function(v) { ui.stdSearch = v; renderApp(); };
   window.uiStdPath = function(v) { ui.stdPath = v; renderApp(); };
   window.copyStudentCode = function(c) { copyText(c); };
 
+  // Student Modal (Teacher version — NO monthly fee fields)
   window.openStudentModal = function(id) {
     var s = id ? state.students.find(function(x){ return x.id === id; }) : null;
     var code = s ? s.code : 'MK-' + (101 + state.students.length + Math.floor(Math.random() * 400));
@@ -976,18 +1086,12 @@
         '<div class="form-group"><label>اسم الطالب *</label><input id="f-sname" required value="' + (s ? esc(s.name) : '') + '"></div>' +
         '<div class="form-group"><label>رمز بوابة الطالب *</label><input id="f-scode" required value="' + esc(code) + '" style="text-align:center;font-weight:800;text-transform:uppercase;"></div>' +
       '</div>' +
-      '<div class="form-row">' +
-        '<div class="form-group"><label>المعلم</label><select id="f-steacher"><option value="">-- اختر --</option>' +
-          state.teachers.map(function(t){ return '<option value="' + t.id + '" ' + (s && s.teacherId === t.id ? 'selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') +
-        '</select></div>' +
-        '<div class="form-group"><label>الرسوم الشهرية</label><input type="number" id="f-sfee" min="0" value="' + (s ? s.fee : 500) + '"></div>' +
-        '<div class="form-group"><label>العملة</label><select id="f-scur">' +
-          Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (s && s.currency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') +
-        '</select></div>' +
-      '</div>' +
+      '<div class="form-group" style="margin-bottom:0.75rem;"><label>المعلم</label><select id="f-steacher"><option value="">-- اختر --</option>' +
+        state.teachers.map(function(t){ return '<option value="' + t.id + '" ' + (s && s.teacherId === t.id ? 'selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') +
+      '</select></div>' +
       '<div style="background:#fff;border:1px solid var(--border-color);border-radius:12px;padding:0.75rem;margin-bottom:0.75rem;">' +
         '<div style="font-weight:800;font-size:0.85rem;margin-bottom:0.5rem;">المسارات (اختر مساراً أو أكثر):</div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.4rem;">' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.4rem;">' +
           PATHS.map(function(p) {
             var chk = s ? (s.paths || []).indexOf(p.id) !== -1 : p.id === 'hifz_rev';
             return '<label style="display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;cursor:pointer;"><input type="checkbox" name="f-spaths" value="' + p.id + '" ' + (chk ? 'checked' : '') + '> ' + p.name + '</label>';
@@ -1002,7 +1106,7 @@
             '<button type="button" onclick="window.applyBulkTime()" class="btn btn-secondary btn-sm">تطبيق نفس الوقت على كل الأيام المحددة</button>' +
           '</div>' +
         '</div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.45rem;">' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.45rem;">' +
           DAYS.map(function(d) {
             var has = Boolean(sched[d.name]);
             return '<div style="display:flex;align-items:center;justify-content:space-between;padding:0.35rem 0.5rem;border:1px solid var(--border-color);border-radius:8px;background:var(--page-bg);">' +
@@ -1045,15 +1149,13 @@
       name: document.getElementById('f-sname').value.trim(),
       code: document.getElementById('f-scode').value.trim().toUpperCase(),
       teacherId: document.getElementById('f-steacher').value,
-      fee: Number(document.getElementById('f-sfee').value) || 0,
-      currency: document.getElementById('f-scur').value,
       paths: paths, schedule: schedule
     };
     if (id) {
       var idx = state.students.findIndex(function(x){ return x.id === id; });
       if (idx !== -1) state.students[idx] = Object.assign({}, state.students[idx], obj);
     } else {
-      state.students.push(Object.assign({ id: uid('s') }, obj));
+      state.students.push(Object.assign({ id: uid('s'), fee: 0, currency: 'EGP' }, obj));
     }
     saveState(); window.closeModal(); toast('تم حفظ بيانات الطالب'); renderApp();
   };
@@ -1065,8 +1167,17 @@
   };
 
   // =========================================================================
-  // 7. DAILY ATTENDANCE & EVALUATION
+  // 6. DAILY ATTENDANCE, EVALUATION & 3-PART HOMEWORK
   // =========================================================================
+  function renderHwBadges(obj) {
+    if (!obj || (!obj.hwNew && !obj.hwNear && !obj.hwFar)) return '';
+    return '<div class="hw-grid">' +
+      (obj.hwNew ? '<div class="hw-pill hw-new"><strong>حفظ جديد</strong>' + esc(obj.hwNew) + '</div>' : '') +
+      (obj.hwNear ? '<div class="hw-pill hw-near"><strong>مراجعة قريبة</strong>' + esc(obj.hwNear) + '</div>' : '') +
+      (obj.hwFar ? '<div class="hw-pill hw-far"><strong>مراجعة بعيدة</strong>' + esc(obj.hwFar) + '</div>' : '') +
+    '</div>';
+  }
+
   function renderDaily(root) {
     var dName = getDayName(ui.dailyDate);
     var recs = state.attendance[ui.dailyDate] || {};
@@ -1076,7 +1187,7 @@
 
     root.innerHTML =
       '<div class="toolbar" style="justify-content:space-between;">' +
-        '<div><h1 class="section-title">الحضور والتقييم اليومي</h1><div style="font-size:0.8rem;color:var(--text-muted);">اليوم: ' + dName + ' (' + ui.dailyDate + ')</div></div>' +
+        '<div><h1 class="section-title">الحضور والتقييم اليومي وواجب الحصة</h1><div style="font-size:0.8rem;color:var(--text-muted);">اليوم: ' + dName + ' (' + ui.dailyDate + ')</div></div>' +
         '<div class="toolbar" style="margin:0;">' +
           '<input type="date" value="' + ui.dailyDate + '" onchange="window.uiDailyDate(this.value)">' +
           '<button onclick="window.uiToggleTodayOnly()" class="btn ' + (ui.dailyOnlyToday ? 'btn-primary' : 'btn-outline') + '">' + (ui.dailyOnlyToday ? '✓ طلاب حصص اليوم فقط' : 'عرض جميع الطلاب') + '</button>' +
@@ -1085,23 +1196,26 @@
       (list.map(function(s) {
         var r = recs[s.id] || {};
         var t = s.schedule && s.schedule[dName] ? ' (' + fmtTime(s.schedule[dName]) + ')' : '';
-        return '<div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">' +
-          '<div>' +
-            '<div style="font-weight:800;color:var(--primary);">' + esc(s.name) + '<span style="color:var(--secondary-hover);font-size:0.82rem;">' + t + '</span></div>' +
-            '<div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">' +
-              'الحفظ: <strong>' + esc(r.ng || '—') + ' (' + (r.ns != null ? r.ns : '—') + ')</strong> | ' +
-              'المراجعة: <strong>' + esc(r.rg || '—') + ' (' + (r.rs != null ? r.rs : '—') + ')</strong> | ' +
-              'التجويد: <strong>' + (r.taj != null ? r.taj : '—') + '/10</strong>' +
+        return '<div class="card">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">' +
+            '<div>' +
+              '<div style="font-weight:800;color:var(--primary);">' + esc(s.name) + '<span style="color:var(--secondary-hover);font-size:0.82rem;">' + t + '</span></div>' +
+              '<div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">' +
+                'الحفظ: <strong>' + esc(r.ng || '—') + ' (' + (r.ns != null ? r.ns : '—') + ')</strong> | ' +
+                'المراجعة: <strong>' + esc(r.rg || '—') + ' (' + (r.rs != null ? r.rs : '—') + ')</strong> | ' +
+                'التجويد: <strong>' + (r.taj != null ? r.taj : '—') + '/10</strong>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">' +
+              Object.keys(ATT_MAP).map(function(k) {
+                var act = r.status === k;
+                return '<button onclick="window.setQuickAtt(\'' + s.id + '\',\'' + k + '\')" class="btn btn-sm ' + (act ? 'btn-primary' : 'btn-outline') + '">' + ATT_MAP[k].label + '</button>';
+              }).join('') +
+              '<button onclick="window.openDailyModal(\'' + s.id + '\',\'' + ui.dailyDate + '\')" class="btn btn-secondary btn-sm">تقييم وواجب الحصة</button>' +
+              '<button onclick="window.printDailyPDF(\'' + s.id + '\',\'' + ui.dailyDate + '\')" class="btn btn-outline btn-sm">تقرير PDF</button>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">' +
-            Object.keys(ATT_MAP).map(function(k) {
-              var act = r.status === k;
-              return '<button onclick="window.setQuickAtt(\'' + s.id + '\',\'' + k + '\')" class="btn btn-sm ' + (act ? 'btn-primary' : 'btn-outline') + '">' + ATT_MAP[k].label + '</button>';
-            }).join('') +
-            '<button onclick="window.openDailyModal(\'' + s.id + '\',\'' + ui.dailyDate + '\')" class="btn btn-secondary btn-sm">تقييم الحصة</button>' +
-            '<button onclick="window.printDailyPDF(\'' + s.id + '\',\'' + ui.dailyDate + '\')" class="btn btn-outline btn-sm">تقرير PDF</button>' +
-          '</div>' +
+          renderHwBadges(r) +
         '</div>';
       }).join('') || '<div class="card" style="text-align:center;color:var(--text-muted);padding:2rem;">لا يوجد طلاب مجدولون لهذا اليوم. يمكنك إيقاف فلتر «طلاب حصص اليوم فقط».</div>');
   }
@@ -1117,39 +1231,46 @@
     if (!s) return;
     var r = (state.attendance[dateStr] && state.attendance[dateStr][sid]) || {};
     var html = '<form onsubmit="window.saveDailyEval(event,\'' + sid + '\',\'' + dateStr + '\')">' +
-      '<div class="form-group" style="margin-bottom:0.75rem;"><label>حالة الحضور</label><select id="ev-st">' +
-        Object.keys(ATT_MAP).map(function(k){ return '<option value="' + k + '" ' + ((r.status || 'present') === k ? 'selected' : '') + '>' + ATT_MAP[k].label + '</option>'; }).join('') +
-      '</select></div>' +
-      '<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:0.75rem;margin-bottom:0.75rem;">' +
-        '<div style="font-weight:800;color:var(--primary);margin-bottom:0.4rem;">الحفظ الجديد</div>' +
+      '<div class="form-row">' +
+        '<div class="form-group"><label>حالة الحضور</label><select id="ev-st">' +
+          Object.keys(ATT_MAP).map(function(k){ return '<option value="' + k + '" ' + ((r.status || 'present') === k ? 'selected' : '') + '>' + ATT_MAP[k].label + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="form-group"><label>التلاوة والتجويد (من 10)</label><input type="number" id="ev-taj" min="0" max="10" step="0.5" value="' + (r.taj != null ? r.taj : 9.5) + '"></div>' +
+      '</div>' +
+      '<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:0.75rem;margin-bottom:0.7rem;">' +
+        '<div style="font-weight:800;color:var(--primary);margin-bottom:0.4rem;">تقييم الحفظ الجديد</div>' +
         '<div class="form-row">' +
           '<select id="ev-ng">' + GRADES.map(function(g){ return '<option ' + (r.ng === g ? 'selected' : '') + '>' + g + '</option>'; }).join('') + '</select>' +
           '<input type="number" id="ev-ns" min="0" max="100" value="' + (r.ns != null ? r.ns : 95) + '" placeholder="الدرجة (0-100)">' +
         '</div>' +
         '<input id="ev-nn" value="' + esc(r.nn || '') + '" placeholder="مقدار الحفظ / ملاحظات..." style="width:100%;">' +
       '</div>' +
-      '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:0.75rem;margin-bottom:0.75rem;">' +
-        '<div style="font-weight:800;color:var(--warn);margin-bottom:0.4rem;">المراجعة</div>' +
+      '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:0.75rem;margin-bottom:0.7rem;">' +
+        '<div style="font-weight:800;color:var(--warn);margin-bottom:0.4rem;">تقييم المراجعة</div>' +
         '<div class="form-row">' +
           '<select id="ev-rg">' + GRADES.map(function(g){ return '<option ' + (r.rg === g ? 'selected' : '') + '>' + g + '</option>'; }).join('') + '</select>' +
           '<input type="number" id="ev-rs" min="0" max="100" value="' + (r.rs != null ? r.rs : 95) + '" placeholder="الدرجة (0-100)">' +
         '</div>' +
         '<input id="ev-rn" value="' + esc(r.rn || '') + '" placeholder="مقدار المراجعة / ملاحظات..." style="width:100%;">' +
       '</div>' +
-      '<div class="form-row">' +
-        '<div class="form-group"><label>التلاوة والتجويد (من 10)</label><input type="number" id="ev-taj" min="0" max="10" step="0.5" value="' + (r.taj != null ? r.taj : 9.5) + '"></div>' +
-        '<div class="form-group"><label>واجب الحصة (يظهر للطالب)</label><input id="ev-hw" value="' + esc(r.hw || '') + '" placeholder="مثال: حفظ صفحة جديدة"></div>' +
+      '<div style="background:#fff;border:2px solid var(--secondary);border-radius:12px;padding:0.75rem;margin-bottom:0.9rem;">' +
+        '<div style="font-weight:800;color:var(--primary);margin-bottom:0.5rem;">واجب الحصة القادمة (يظهر في بوابة الطالب والتقرير)</div>' +
+        '<div class="form-group" style="margin-bottom:0.45rem;"><label>حفظ جديد</label><input id="ev-hw-new" value="' + esc(r.hwNew || '') + '" placeholder="مثال: من آية 1 إلى 15 سورة البقرة"></div>' +
+        '<div class="form-group" style="margin-bottom:0.45rem;"><label>مراجعة قريبة</label><input id="ev-hw-near" value="' + esc(r.hwNear || '') + '" placeholder="مثال: آخر 5 أوجه"></div>' +
+        '<div class="form-group"><label>مراجعة بعيدة</label><input id="ev-hw-far" value="' + esc(r.hwFar || '') + '" placeholder="مثال: جزء عمّ"></div>' +
       '</div>' +
-      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.75rem;">' +
+      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;">' +
         '<button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button>' +
-        '<button type="submit" class="btn btn-primary">حفظ التقييم</button>' +
+        '<button type="submit" class="btn btn-primary">حفظ التقييم والواجب</button>' +
       '</div></form>';
-    openModal('تقييم الحصة — ' + s.name, html);
+    openModal('تقييم وواجب الحصة — ' + s.name, html);
   };
   window.saveDailyEval = function(e, sid, dateStr) {
     e.preventDefault();
     if (!state.attendance[dateStr]) state.attendance[dateStr] = {};
-    var hw = document.getElementById('ev-hw').value.trim();
+    var hwNew = document.getElementById('ev-hw-new').value.trim();
+    var hwNear = document.getElementById('ev-hw-near').value.trim();
+    var hwFar = document.getElementById('ev-hw-far').value.trim();
     state.attendance[dateStr][sid] = {
       status: document.getElementById('ev-st').value,
       ng: document.getElementById('ev-ng').value,
@@ -1159,18 +1280,18 @@
       rs: Number(document.getElementById('ev-rs').value) || 0,
       rn: document.getElementById('ev-rn').value.trim(),
       taj: Number(document.getElementById('ev-taj').value) || 0,
-      hw: hw
+      hwNew: hwNew, hwNear: hwNear, hwFar: hwFar
     };
-    if (hw) {
+    if (hwNew || hwNear || hwFar) {
       var ex = state.homework.find(function(h){ return h.studentId === sid && h.date === dateStr; });
-      if (ex) ex.title = hw;
-      else state.homework.unshift({ id: uid('hw'), studentId: sid, date: dateStr, title: hw, done: false });
+      if (ex) { ex.hwNew = hwNew; ex.hwNear = hwNear; ex.hwFar = hwFar; }
+      else state.homework.unshift({ id: uid('hw'), studentId: sid, date: dateStr, hwNew: hwNew, hwNear: hwNear, hwFar: hwFar, notes: '', done: false });
     }
-    saveState(); window.closeModal(); toast('تم حفظ التقييم اليومي'); renderApp();
+    saveState(); window.closeModal(); toast('تم حفظ التقييم وواجب الحصة'); renderApp();
   };
 
   // =========================================================================
-  // 8. MONTHLY EVALUATION, HOMEWORK & CERTIFICATES + PRINT PDF
+  // 7. MONTHLY EVALUATION, HOMEWORK & CERTIFICATES + PRINT PDF
   // =========================================================================
   function calcMonthly(sid, y, m) {
     var pref = y + '-' + String(m).padStart(2, '0') + '-';
@@ -1199,12 +1320,10 @@
     var mKey = ui.monthlyYear + '-' + String(ui.monthlyMonth).padStart(2, '0');
     var st = calcMonthly(s.id, ui.monthlyYear, ui.monthlyMonth);
     var note = state.monthlyNotes[s.id + '_' + mKey] || '';
-    var certs = state.certs.filter(function(c){ return c.studentId === s.id; });
-    var hws = state.homework.filter(function(h){ return h.studentId === s.id; });
 
     root.innerHTML =
       '<div class="toolbar" style="justify-content:space-between;">' +
-        '<h1 class="section-title">التقييم الشهري والشهادات والواجبات</h1>' +
+        '<h1 class="section-title">التقييم الشهري وتقارير PDF</h1>' +
         '<div class="toolbar" style="margin:0;">' +
           '<select onchange="window.uiMStd(this.value)">' + state.students.map(function(x){ return '<option value="' + x.id + '" ' + (x.id === s.id ? 'selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
           '<select onchange="window.uiMMonth(this.value)">' + MONTHS_AR.map(function(m, i){ return '<option value="' + (i+1) + '" ' + (ui.monthlyMonth === i+1 ? 'selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
@@ -1224,26 +1343,6 @@
           '<button onclick="window.saveMNote(\'' + s.id + '\',\'' + mKey + '\')" class="btn btn-primary">حفظ الملاحظات</button>' +
           '<button onclick="window.printMonthlyPDF(\'' + s.id + '\',' + ui.monthlyYear + ',' + ui.monthlyMonth + ')" class="btn btn-secondary">تصدير التقرير الشهري PDF</button>' +
         '</div>' +
-      '</div>' +
-      '<div class="grid-2">' +
-        '<div class="card">' +
-          '<div class="card-header"><h2 class="sub-title">الواجبات والتكليفات</h2><button onclick="window.openHwModal(\'' + s.id + '\')" class="btn btn-primary btn-sm">+ تكليف جديد</button></div>' +
-          (hws.map(function(h){
-            return '<div style="padding:0.5rem 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">' +
-              '<div><div style="font-weight:700;' + (h.done ? 'text-decoration:line-through;color:var(--text-muted);' : '') + '">' + esc(h.title) + '</div><div style="font-size:0.75rem;color:var(--text-muted);">' + h.date + '</div></div>' +
-              '<span class="badge ' + (h.done ? 'badge-green' : 'badge-gold') + '">' + (h.done ? 'مُنجز' : 'قيد التنفيذ') + '</span>' +
-            '</div>';
-          }).join('') || '<p style="color:var(--text-muted);font-size:0.85rem;">لا توجد واجبات مسجلة.</p>') +
-        '</div>' +
-        '<div class="card">' +
-          '<div class="card-header"><h2 class="sub-title">المكافآت والشهادات</h2><button onclick="window.openCertModal(\'' + s.id + '\')" class="btn btn-secondary btn-sm">+ إصدار شهادة</button></div>' +
-          (certs.map(function(c){
-            return '<div style="padding:0.65rem;border:1px solid var(--secondary);border-radius:12px;margin-bottom:0.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
-              '<div><span class="badge badge-gold">' + esc(c.type) + '</span><div style="font-weight:800;margin-top:4px;">' + esc(c.title) + '</div></div>' +
-              '<button onclick="window.printCertPDF(\'' + c.id + '\')" class="btn btn-primary btn-sm">طباعة PDF</button>' +
-            '</div>';
-          }).join('') || '<p style="color:var(--text-muted);font-size:0.85rem;">لا توجد شهادات بعد.</p>') +
-        '</div>' +
       '</div>';
   }
   window.uiMStd = function(v) { ui.monthlyStdId = v; renderApp(); };
@@ -1253,26 +1352,97 @@
     state.monthlyNotes[sid + '_' + mKey] = document.getElementById('m-note').value.trim();
     saveState(); toast('تم حفظ الملاحظات الشهرية');
   };
-  window.openHwModal = function(sid) {
-    openModal('إضافة واجب / تكليف', '<form onsubmit="window.saveHw(event,\'' + sid + '\')">' +
-      '<div class="form-group" style="margin-bottom:0.75rem;"><label>عنوان الواجب *</label><input id="hw-t" required placeholder="مثال: حفظ وجهين من سورة آل عمران"></div>' +
-      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button><button type="submit" class="btn btn-primary">إضافة</button></div></form>');
+
+  function renderHomeworkAndCerts(root) {
+    var hws = state.homework.filter(function(h){ return ui.hwStdId === 'all' || h.studentId === ui.hwStdId; });
+    var certs = state.certs.filter(function(c){ return ui.hwStdId === 'all' || c.studentId === ui.hwStdId; });
+    root.innerHTML =
+      '<div class="toolbar" style="justify-content:space-between;">' +
+        '<h1 class="section-title">الواجبات والمكافآت والشهادات</h1>' +
+        '<div class="toolbar" style="margin:0;">' +
+          '<select onchange="window.uiHwStd(this.value)"><option value="all">جميع الطلاب</option>' +
+            state.students.map(function(s){ return '<option value="' + s.id + '" ' + (ui.hwStdId === s.id ? 'selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') +
+          '</select>' +
+          '<button onclick="window.openHwModal()" class="btn btn-primary btn-sm">+ واجب جديد</button>' +
+          '<button onclick="window.openCertModal()" class="btn btn-secondary btn-sm">+ إصدار شهادة</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card-header"><h2 class="sub-title">سجل الواجبات (حفظ جديد / مراجعة قريبة / مراجعة بعيدة)</h2></div>' +
+        (hws.map(function(h) {
+          var st = state.students.find(function(x){ return x.id === h.studentId; });
+          return '<div style="padding:0.75rem;border:1px solid var(--border-color);border-radius:12px;margin-bottom:0.6rem;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
+              '<div><strong>' + esc(st ? st.name : 'طالب') + '</strong> <span style="font-size:0.76rem;color:var(--text-muted);">(' + h.date + ')</span></div>' +
+              '<div style="display:flex;gap:0.35rem;align-items:center;">' +
+                '<span class="badge ' + (h.done ? 'badge-green' : 'badge-gold') + '">' + (h.done ? 'مُنجز' : 'قيد التنفيذ') + '</span>' +
+                '<button onclick="window.deleteHw(\'' + h.id + '\')" class="btn btn-danger btn-sm">حذف</button>' +
+              '</div>' +
+            '</div>' +
+            renderHwBadges(h) +
+            (h.notes ? '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.4rem;">ملاحظات: ' + esc(h.notes) + '</div>' : '') +
+          '</div>';
+        }).join('') || '<p style="text-align:center;color:var(--text-muted);">لا توجد واجبات مسجلة.</p>') +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card-header"><h2 class="sub-title">المكافآت والشهادات الصادرة</h2></div>' +
+        '<div class="grid-2">' + (certs.map(function(c) {
+          var st = state.students.find(function(x){ return x.id === c.studentId; });
+          return '<div style="padding:0.8rem;border:1px solid var(--secondary);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
+            '<div><span class="badge badge-gold">' + esc(c.type) + '</span><div style="font-weight:800;margin-top:4px;">' + esc(c.title) + '</div><div style="font-size:0.78rem;color:var(--text-muted);">' + esc(st ? st.name : '') + ' — ' + c.date + '</div></div>' +
+            '<button onclick="window.printCertPDF(\'' + c.id + '\')" class="btn btn-primary btn-sm">طباعة PDF</button>' +
+          '</div>';
+        }).join('') || '<p style="color:var(--text-muted);">لا توجد شهادات بعد.</p>') + '</div>' +
+      '</div>';
+  }
+  window.uiHwStd = function(v) { ui.hwStdId = v; renderApp(); };
+  window.openHwModal = function() {
+    openModal('إضافة واجب حصة جديد', '<form onsubmit="window.saveHw(event)">' +
+      '<div class="form-row">' +
+        '<div class="form-group"><label>الطالب *</label><select id="hw-sid">' + state.students.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="form-group"><label>التاريخ</label><input type="date" id="hw-dt" value="' + TODAY + '"></div>' +
+      '</div>' +
+      '<div class="form-group" style="margin-bottom:0.5rem;"><label>حفظ جديد</label><input id="hw-n" placeholder="مثال: من آية 1 إلى 15 سورة البقرة"></div>' +
+      '<div class="form-group" style="margin-bottom:0.5rem;"><label>مراجعة قريبة</label><input id="hw-nr" placeholder="مثال: آخر 5 أوجه"></div>' +
+      '<div class="form-group" style="margin-bottom:0.5rem;"><label>مراجعة بعيدة</label><input id="hw-f" placeholder="مثال: جزء عمّ"></div>' +
+      '<div class="form-group" style="margin-bottom:0.8rem;"><label>ملاحظات إضافية (اختياري)</label><input id="hw-nt" placeholder="توجيهات للطالب..."></div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button><button type="submit" class="btn btn-primary">حفظ الواجب</button></div></form>');
   };
-  window.saveHw = function(e, sid) {
+  window.saveHw = function(e) {
     e.preventDefault();
-    state.homework.unshift({ id: uid('hw'), studentId: sid, date: TODAY, title: document.getElementById('hw-t').value.trim(), done: false });
+    var hwNew = document.getElementById('hw-n').value.trim();
+    var hwNear = document.getElementById('hw-nr').value.trim();
+    var hwFar = document.getElementById('hw-f').value.trim();
+    if (!hwNew && !hwNear && !hwFar) return toast('أدخل بنداً واحداً على الأقل من بنود الواجب', 'err');
+    state.homework.unshift({
+      id: uid('hw'), studentId: document.getElementById('hw-sid').value,
+      date: document.getElementById('hw-dt').value || TODAY,
+      hwNew: hwNew, hwNear: hwNear, hwFar: hwFar,
+      notes: document.getElementById('hw-nt').value.trim(), done: false
+    });
     saveState(); window.closeModal(); toast('تمت إضافة الواجب'); renderApp();
   };
-  window.openCertModal = function(sid) {
-    openModal('إصدار شهادة تقدير / مكافأة', '<form onsubmit="window.saveCert(event,\'' + sid + '\')">' +
-      '<div class="form-group" style="margin-bottom:0.6rem;"><label>النوع</label><select id="ct-type"><option>شهادة تقدير</option><option>وسام إتقان</option><option>مكافأة تشجيعية</option></select></div>' +
+  window.deleteHw = function(id) {
+    state.homework = state.homework.filter(function(h){ return h.id !== id; });
+    saveState(); renderApp();
+  };
+  window.openCertModal = function() {
+    openModal('إصدار شهادة تقدير / مكافأة', '<form onsubmit="window.saveCert(event)">' +
+      '<div class="form-row">' +
+        '<div class="form-group"><label>الطالب *</label><select id="ct-sid">' + state.students.map(function(s){ return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="form-group"><label>النوع</label><select id="ct-type"><option>شهادة تقدير</option><option>وسام إتقان</option><option>مكافأة تشجيعية</option></select></div>' +
+      '</div>' +
       '<div class="form-group" style="margin-bottom:0.6rem;"><label>العنوان *</label><input id="ct-title" required placeholder="مثال: شهادة إتمام جزء تبارك"></div>' +
       '<div class="form-group" style="margin-bottom:0.75rem;"><label>نص الشهادة</label><textarea id="ct-notes" rows="2">تقديراً لجهده المتميز وحسن تلاوته في منصة مكنون.</textarea></div>' +
       '<div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button><button type="submit" class="btn btn-primary">إصدار</button></div></form>');
   };
-  window.saveCert = function(e, sid) {
+  window.saveCert = function(e) {
     e.preventDefault();
-    state.certs.unshift({ id: uid('c'), studentId: sid, type: document.getElementById('ct-type').value, title: document.getElementById('ct-title').value.trim(), notes: document.getElementById('ct-notes').value.trim(), date: TODAY });
+    state.certs.unshift({
+      id: uid('c'), studentId: document.getElementById('ct-sid').value,
+      type: document.getElementById('ct-type').value, title: document.getElementById('ct-title').value.trim(),
+      notes: document.getElementById('ct-notes').value.trim(), date: TODAY
+    });
     saveState(); window.closeModal(); toast('تم إصدار الشهادة'); renderApp();
   };
 
@@ -1285,7 +1455,7 @@
     if (!w) { toast('يرجى السماح بالنوافذ المنبثقة لطباعة PDF', 'err'); return; }
     w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + esc(title) + '</title><style>' +
       fontCss +
-      'body{font-family:"Hacen","Hacen Tunisia","Tahoma",sans-serif;padding:24px;color:#1a2e23;direction:rtl;}' +
+      'body{font-family:"Hacen","Hacen Tunisia","Tajawal","Tahoma",sans-serif;padding:24px;color:#1a2e23;direction:rtl;}' +
       '.hdr{background:' + th.headerBg + ';color:#fff;padding:18px;border-radius:14px;text-align:center;border-bottom:4px solid ' + th.secondary + ';margin-bottom:18px;}' +
       '.box{border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:14px;}' +
       'table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px;}th,td{border:1px solid #ddd;padding:8px;text-align:right;}th{background:#faf8f5;color:' + th.primary + ';}' +
@@ -1303,12 +1473,18 @@
     var s = state.students.find(function(x){ return x.id === sid; }); if (!s) return;
     var r = (state.attendance[dateStr] && state.attendance[dateStr][sid]) || {};
     var st = (ATT_MAP[r.status] && ATT_MAP[r.status].label) || 'لم يُسجل';
+    var hwHtml = (r.hwNew || r.hwNear || r.hwFar)
+      ? '<div class="box"><strong>واجب الحصة القادمة:</strong><br>' +
+        (r.hwNew ? '• <strong>حفظ جديد:</strong> ' + esc(r.hwNew) + '<br>' : '') +
+        (r.hwNear ? '• <strong>مراجعة قريبة:</strong> ' + esc(r.hwNear) + '<br>' : '') +
+        (r.hwFar ? '• <strong>مراجعة بعيدة:</strong> ' + esc(r.hwFar) : '') + '</div>'
+      : '';
     openPrintDoc('التقرير اليومي — ' + s.name,
       '<div class="box"><strong>الطالب:</strong> ' + esc(s.name) + ' | <strong>التاريخ:</strong> ' + dateStr + ' | <strong>المعلم:</strong> ' + esc(getTeacherName(s.teacherId)) + ' | <strong>الحضور:</strong> ' + st + '</div>' +
       '<table><tr><th>البند</th><th>التقدير</th><th>الدرجة</th><th>الملاحظات</th></tr>' +
       '<tr><td>الحفظ الجديد</td><td>' + esc(r.ng || '—') + '</td><td>' + (r.ns != null ? r.ns : '—') + '</td><td>' + esc(r.nn || '—') + '</td></tr>' +
       '<tr><td>المراجعة</td><td>' + esc(r.rg || '—') + '</td><td>' + (r.rs != null ? r.rs : '—') + '</td><td>' + esc(r.rn || '—') + '</td></tr>' +
-      '<tr><td>التلاوة والتجويد</td><td>—</td><td>' + (r.taj != null ? r.taj : '—') + ' / 10</td><td>—</td></tr></table>');
+      '<tr><td>التلاوة والتجويد</td><td>—</td><td>' + (r.taj != null ? r.taj : '—') + ' / 10</td><td>—</td></tr></table>' + hwHtml);
   };
   window.printMonthlyPDF = function(sid, y, m) {
     var s = state.students.find(function(x){ return x.id === sid; }); if (!s) return;
@@ -1332,86 +1508,53 @@
   };
 
   // =========================================================================
-  // 9. MONTHLY FEES
+  // 8. PHOTOGRAPHED / PDF MUSHAF WITH SHAMARLY UTHMAN TAHA & EXACT PDF INDEX MATCHING
   // =========================================================================
-  function getPaidForMonth(sid, mKey) {
-    return state.payments.filter(function(p){ return p.type === 'income' && p.studentId === sid && p.mKey === mKey; })
-      .reduce(function(sum, p){ return sum + Number(p.amount || 0); }, 0);
+  function getStdFatiha(isM) { return isM ? 1 : 2; }
+  function getMaxPage(ed) {
+    if (pdfNumPages[ed] > 0) return pdfNumPages[ed];
+    return ed === 'madina' ? 604 : 522;
   }
-  function renderFees(root) {
-    var mKey = ui.feesYear + '-' + String(ui.feesMonth).padStart(2, '0');
-    root.innerHTML =
-      '<div class="toolbar" style="justify-content:space-between;">' +
-        '<h1 class="section-title">الرسوم الشهرية للطلاب</h1>' +
-        '<div class="toolbar" style="margin:0;">' +
-          '<select onchange="window.uiFMonth(this.value)">' + MONTHS_AR.map(function(m, i){ return '<option value="' + (i+1) + '" ' + (ui.feesMonth === i+1 ? 'selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
-          '<input type="number" value="' + ui.feesYear + '" onchange="window.uiFYear(this.value)" style="width:85px;">' +
-        '</div>' +
-      '</div>' +
-      '<div class="card"><div class="table-wrap"><table><thead><tr><th>الطالب</th><th>المطلوب</th><th>المدفوع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
-      state.students.map(function(s) {
-        var paid = getPaidForMonth(s.id, mKey);
-        var badge = (paid >= s.fee && s.fee > 0) ? '<span class="badge badge-green">مدفوع</span>'
-          : (paid > 0 ? '<span class="badge badge-gold">جزئي</span>' : '<span class="badge badge-red">غير مدفوع</span>');
-        return '<tr><td style="font-weight:700;">' + esc(s.name) + '</td><td>' + fmtMoney(s.fee, s.currency) + '</td><td style="font-weight:800;color:var(--success);">' + fmtMoney(paid, s.currency) + '</td><td>' + badge + '</td>' +
-          '<td><button onclick="window.openFeePayModal(\'' + s.id + '\',\'' + mKey + '\')" class="btn btn-primary btn-sm">تسجيل سداد</button></td></tr>';
-      }).join('') +
-      '</tbody></table></div></div>';
+  function toPdfPage(stdPage, ed) {
+    var off = Number(state.quran.offset[ed] || 0);
+    return Math.max(1, stdPage + off);
   }
-  window.uiFMonth = function(v) { ui.feesMonth = Number(v); renderApp(); };
-  window.uiFYear = function(v) { ui.feesYear = Number(v); renderApp(); };
-  window.openFeePayModal = function(sid, mKey) {
-    var s = state.students.find(function(x){ return x.id === sid; }); if (!s) return;
-    var rem = Math.max(0, s.fee - getPaidForMonth(sid, mKey));
-    openModal('تسجيل سداد — ' + s.name, '<form onsubmit="window.saveFeePay(event,\'' + sid + '\',\'' + mKey + '\')">' +
-      '<div class="form-row">' +
-        '<div class="form-group"><label>المبلغ *</label><input type="number" id="fp-a" required min="1" step="any" value="' + (rem || s.fee) + '"></div>' +
-        '<div class="form-group"><label>العملة</label><select id="fp-c">' + Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (s.currency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') + '</select></div>' +
-      '</div>' +
-      '<div class="form-row">' +
-        '<div class="form-group"><label>طريقة الدفع</label><select id="fp-m">' + PAY_METHODS.map(function(m){ return '<option>' + m + '</option>'; }).join('') + '</select></div>' +
-        '<div class="form-group"><label>التاريخ</label><input type="date" id="fp-d" required value="' + TODAY + '"></div>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button><button type="submit" class="btn btn-primary">حفظ وترحيل</button></div></form>');
-  };
-  window.saveFeePay = function(e, sid, mKey) {
-    e.preventDefault();
-    var s = state.students.find(function(x){ return x.id === sid; });
-    state.payments.unshift({
-      id: uid('p'), date: document.getElementById('fp-d').value, type: 'income', studentId: sid, mKey: mKey,
-      title: 'رسوم شهرية - ' + s.name, amount: Number(document.getElementById('fp-a').value) || 0,
-      currency: document.getElementById('fp-c').value, method: document.getElementById('fp-m').value
-    });
-    saveState(); window.closeModal(); toast('تم تسجيل السداد وترحيله للمدفوعات'); renderApp();
-  };
-
-  // =========================================================================
-  // 10. PHOTOGRAPHED / PDF MUSHAF (STRICT EDGE-SAFE, NO TEXT MODE)
-  // =========================================================================
-  function getSurahByPage(p, isMadina) {
-    var col = isMadina ? 1 : 2, found = SURAHS[0], idx = 1;
+  function fromPdfPage(pdfPage, ed) {
+    var off = Number(state.quran.offset[ed] || 0);
+    return Math.max(1, pdfPage - off);
+  }
+  function getSurahByPdfPage(pdfP, ed) {
+    var isM = ed === 'madina', col = isM ? 1 : 2;
+    var stdP = fromPdfPage(pdfP, ed);
+    var found = SURAHS[0], idx = 1;
     for (var i = 0; i < SURAHS.length; i++) {
-      if (SURAHS[i][col] <= p) { found = SURAHS[i]; idx = i + 1; } else break;
+      if (SURAHS[i][col] <= stdP) { found = SURAHS[i]; idx = i + 1; } else break;
     }
-    return { num: idx, name: found[0], page: found[col] };
+    return { num: idx, name: found[0], pdfPage: toPdfPage(found[col], ed) };
   }
-  function getJuzByPage(p, isMadina) {
-    var col = isMadina ? 1 : 2, found = JUZS[0], idx = 1;
+  function getJuzByPdfPage(pdfP, ed) {
+    var isM = ed === 'madina', col = isM ? 1 : 2;
+    var stdP = fromPdfPage(pdfP, ed);
+    var found = JUZS[0], idx = 1;
     for (var i = 0; i < JUZS.length; i++) {
-      if (JUZS[i][col] <= p) { found = JUZS[i]; idx = i + 1; } else break;
+      if (JUZS[i][col] <= stdP) { found = JUZS[i]; idx = i + 1; } else break;
     }
-    return { num: idx, name: found[0], page: found[col] };
+    return { num: idx, name: found[0], pdfPage: toPdfPage(found[col], ed) };
   }
   function getPageImgUrls(edition, page) {
-    var p = edition === 'madina' ? page : Math.max(1, Math.min(604, Math.round((page / 522) * 604)));
-    var pad = String(p).padStart(3, '0');
     if (edition === 'madina') {
+      var p = Math.max(1, Math.min(604, page));
+      var pad = String(p).padStart(3, '0');
       return [
         'https://quran.ksu.edu.sa/tajweed_png/' + p + '.png',
         'https://android.quran.com/data/width_1024/page' + pad + '.png'
       ];
     }
-    return ['https://android.quran.com/data/width_1024/page' + pad + '.png'];
+    // Shamarly fallback images when no PDF uploaded yet
+    var sp = Math.max(1, Math.min(522, page));
+    var mapped = Math.max(1, Math.min(604, Math.round((sp / 522) * 604)));
+    var spad = String(mapped).padStart(3, '0');
+    return ['https://android.quran.com/data/width_1024/page' + spad + '.png'];
   }
   window.onMushafImgErr = function(img, edition) {
     var list = JSON.parse(img.dataset.srcs || '[]');
@@ -1419,8 +1562,8 @@
     if (nxt < list.length) { img.dataset.idx = String(nxt); img.src = list[nxt]; }
     else if (img.parentNode) {
       img.parentNode.innerHTML = '<div style="padding:2rem;text-align:center;max-width:420px;">' +
-        '<div style="font-weight:800;color:var(--primary);margin-bottom:0.5rem;">تعذر تحميل صورة الصفحة (أوفلاين)</div>' +
-        '<p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">يمكنك رفع ملف PDF الخاص بالمصحف ليفتح مباشرة بجودة عالية وبدون إنترنت:</p>' +
+        '<div style="font-weight:800;color:var(--primary);margin-bottom:0.5rem;">ارفع ملف الـ PDF الخاص بالمصحف</div>' +
+        '<p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">سيُحفظ الملف محلياً في المتصفح مع مطابقة الفهرس تلقائياً لكل السور والأجزاء:</p>' +
         '<label class="btn btn-primary btn-sm" style="cursor:pointer;">رفع ملف PDF الآن<input type="file" accept="application/pdf" style="display:none;" onchange="window.uploadMushafPdf(event,\'' + edition + '\')"></label></div>';
     }
   };
@@ -1428,39 +1571,40 @@
   function renderMushaf(root) {
     var isM = ui.mushafEdition === 'madina';
     var ed = isM ? 'madina' : 'shamarly';
-    var maxP = isM ? 604 : 522;
+    var maxP = getMaxPage(ed);
     var curP = isM ? ui.pageMadina : ui.pageShamarly;
-    var curS = getSurahByPage(curP, isM);
-    var curJ = getJuzByPage(curP, isM);
+    var curS = getSurahByPdfPage(curP, ed);
+    var curJ = getJuzByPdfPage(curP, ed);
     var favs = state.quran.favs[ed] || [];
     var isFav = favs.indexOf(curP) !== -1;
     var off = Number(state.quran.offset[ed] || 0);
+    var fatihaPdfPage = getStdFatiha(isM) + off;
     var sq = ui.surahSearch.trim();
 
     var indexHtml = '<div class="mushaf-index">' +
-      '<div class="modal-head" style="padding:0.65rem 0.9rem;font-size:0.85rem;"><span>فهرس ' + (isM ? 'المدينة (604)' : 'الشمرلي (522)') + '</span><button onclick="window.uiToggleIndex()" style="color:#fde68a;">✕</button></div>' +
+      '<div class="modal-head" style="padding:0.65rem 0.9rem;font-size:0.84rem;"><span>فهرس ' + (isM ? 'المدينة' : 'الشمرلي (عثمان طه)') + '</span><button onclick="window.uiToggleIndex()" style="color:#fde68a;">✕</button></div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:6px;background:var(--page-bg);border-bottom:1px solid var(--border-color);">' +
-        '<button onclick="window.uiIndexTab(\'surahs\')" class="btn btn-sm ' + (ui.indexTab === 'surahs' ? 'btn-primary' : 'btn-outline') + '">السور</button>' +
-        '<button onclick="window.uiIndexTab(\'juzs\')" class="btn btn-sm ' + (ui.indexTab === 'juzs' ? 'btn-primary' : 'btn-outline') + '">الأجزاء</button>' +
+        '<button onclick="window.uiIndexTab(\'surahs\')" class="btn btn-sm ' + (ui.indexTab === 'surahs' ? 'btn-primary' : 'btn-outline') + '">السور (114)</button>' +
+        '<button onclick="window.uiIndexTab(\'juzs\')" class="btn btn-sm ' + (ui.indexTab === 'juzs' ? 'btn-primary' : 'btn-outline') + '">الأجزاء (30)</button>' +
         '<button onclick="window.uiIndexTab(\'favs\')" class="btn btn-sm ' + (ui.indexTab === 'favs' ? 'btn-primary' : 'btn-outline') + '">العلامات</button>' +
       '</div>' +
       '<div class="mushaf-index-list">' +
       (ui.indexTab === 'surahs'
-        ? '<input value="' + esc(ui.surahSearch) + '" oninput="window.uiSurahSearch(this.value)" placeholder="بحث باسم السورة..." style="margin-bottom:4px;padding:0.35rem 0.6rem;">' +
+        ? '<input value="' + esc(ui.surahSearch) + '" oninput="window.uiSurahSearch(this.value)" placeholder="بحث باسم السورة أو رقمها..." style="margin-bottom:4px;padding:0.35rem 0.6rem;">' +
           SURAHS.map(function(s, i) {
             var num = i + 1;
             if (sq && s[0].indexOf(sq) === -1 && String(num) !== sq) return '';
-            var p = isM ? s[1] : s[2];
-            return '<button onclick="window.goMushafPage(' + p + ')" class="index-item ' + (curS.num === num ? 'active' : '') + '"><span>' + num + '. سورة ' + s[0] + '</span><span class="badge badge-gold">ص ' + p + '</span></button>';
+            var targetP = toPdfPage(isM ? s[1] : s[2], ed);
+            return '<button onclick="window.goMushafPage(' + targetP + ')" class="index-item ' + (curS.num === num ? 'active' : '') + '"><span>' + num + '. سورة ' + s[0] + '</span><span class="badge badge-gold">ص ' + targetP + '</span></button>';
           }).join('')
         : ui.indexTab === 'juzs'
           ? JUZS.map(function(j, i) {
-              var num = i + 1, p = isM ? j[1] : j[2];
-              return '<button onclick="window.goMushafPage(' + p + ')" class="index-item ' + (curJ.num === num ? 'active' : '') + '"><span>الجزء ' + num + ' — ' + j[0] + '</span><span class="badge badge-gold">ص ' + p + '</span></button>';
+              var num = i + 1, targetP = toPdfPage(isM ? j[1] : j[2], ed);
+              return '<button onclick="window.goMushafPage(' + targetP + ')" class="index-item ' + (curJ.num === num ? 'active' : '') + '"><span>الجزء ' + num + ' — ' + j[0] + '</span><span class="badge badge-gold">ص ' + targetP + '</span></button>';
             }).join('')
           : '<button onclick="window.toggleBookmark()" class="btn btn-secondary btn-sm" style="margin-bottom:6px;">' + (isFav ? 'إزالة الصفحة الحالية (' + curP + ')' : 'حفظ الصفحة الحالية (' + curP + ')') + '</button>' +
             (favs.map(function(p) {
-              return '<div class="index-item"><button onclick="window.goMushafPage(' + p + ')" style="font-weight:700;flex:1;text-align:right;">صفحة ' + p + ' — ' + getSurahByPage(p, isM).name + '</button><button onclick="window.delBookmark(' + p + ')" style="color:var(--danger);font-weight:800;padding:0 6px;">✕</button></div>';
+              return '<div class="index-item"><button onclick="window.goMushafPage(' + p + ')" style="font-weight:700;flex:1;text-align:right;">صفحة ' + p + ' — ' + getSurahByPdfPage(p, ed).name + '</button><button onclick="window.delBookmark(' + p + ')" style="color:var(--danger);font-weight:800;padding:0 6px;">✕</button></div>';
             }).join('') || '<p style="text-align:center;color:var(--text-muted);font-size:0.8rem;padding:1rem;">لا توجد علامات محفوظة</p>')
       ) + '</div></div>';
 
@@ -1470,26 +1614,29 @@
           '<h1 class="section-title">المصحف الشريف المصور / PDF</h1>' +
           '<div class="toolbar" style="margin:0;">' +
             '<button onclick="window.uiToggleIndex()" class="btn ' + (ui.indexOpen ? 'btn-primary' : 'btn-secondary') + ' btn-sm">الفهرس</button>' +
-            '<button onclick="window.setMushafEd(\'madina\')" class="btn btn-sm ' + (isM ? 'btn-primary' : 'btn-outline') + '">المدينة بالتجويد (604)</button>' +
-            '<button onclick="window.setMushafEd(\'shamarly\')" class="btn btn-sm ' + (!isM ? 'btn-primary' : 'btn-outline') + '">الشمرلي - عثمان طه (522)</button>' +
+            '<button onclick="window.setMushafEd(\'shamarly\')" class="btn btn-sm ' + (!isM ? 'btn-primary' : 'btn-outline') + '">مصحف الشمرلي (عثمان طه)</button>' +
+            '<button onclick="window.setMushafEd(\'madina\')" class="btn btn-sm ' + (isM ? 'btn-primary' : 'btn-outline') + '">مصحف المدينة بالتجويد</button>' +
             '<button onclick="window.uiToggleFS()" class="btn btn-outline btn-sm">' + (ui.fullscreen ? 'تصغير' : 'ملء الشاشة') + '</button>' +
           '</div>' +
         '</div>' +
 
+        /* PDF Upload & Smart Index Matching Bar */
         '<div class="card" style="padding:0.75rem;">' +
           '<div class="toolbar" style="justify-content:space-between;margin:0;">' +
             '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">' +
-              '<label class="btn btn-primary btn-sm" style="cursor:pointer;">رفع ملف PDF للمصحف<input type="file" accept="application/pdf" style="display:none;" onchange="window.uploadMushafPdf(event,\'' + ed + '\')"></label>' +
+              '<label class="btn btn-primary btn-sm" style="cursor:pointer;">رفع ملف PDF (' + (isM ? 'المدينة' : 'الشمرلي') + ')<input type="file" accept="application/pdf" style="display:none;" onchange="window.uploadMushafPdf(event,\'' + ed + '\')"></label>' +
               '<span id="pdf-status-badge" class="badge badge-gold">عرض مصور فوري</span>' +
               '<button id="pdf-del-btn" onclick="window.removeMushafPdf(\'' + ed + '\')" class="btn btn-danger btn-sm" style="display:none;">حذف الـ PDF</button>' +
             '</div>' +
-            '<div style="display:flex;align-items:center;gap:0.4rem;font-size:0.8rem;font-weight:700;">' +
-              '<span>فرق المقدمة (Offset):</span>' +
-              '<input type="number" min="-5" max="30" value="' + off + '" onchange="window.setMushafOffset(\'' + ed + '\',this.value)" style="width:65px;text-align:center;padding:0.25rem;">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;font-size:0.79rem;font-weight:700;">' +
+              '<button onclick="window.matchFatihaHere(\'' + ed + '\')" class="btn btn-secondary btn-sm" title="يجعل الصفحة المعروضة الآن هي سورة الفاتحة ويطابق كل السور والأجزاء تلقائياً">مطابقة الفهرس: اجعل هذه الصفحة هي سورة الفاتحة</button>' +
+              '<span>صفحة الفاتحة في الـ PDF:</span>' +
+              '<input type="number" min="1" max="50" value="' + fatihaPdfPage + '" onchange="window.setFatihaPage(\'' + ed + '\',this.value)" style="width:62px;text-align:center;padding:0.25rem;">' +
             '</div>' +
           '</div>' +
         '</div>' +
 
+        /* Navigation & View Controls */
         '<div class="card" style="padding:0.75rem;">' +
           '<div class="toolbar" style="justify-content:space-between;margin:0;">' +
             '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">' +
@@ -1500,12 +1647,12 @@
             '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">' +
               '<button onclick="window.stepMushaf(-1)" class="btn btn-outline btn-sm">السابقة</button>' +
               '<input type="number" min="1" max="' + maxP + '" value="' + curP + '" onchange="window.goMushafPage(this.value)" style="width:68px;text-align:center;padding:0.25rem;">' +
+              '<span style="font-size:0.78rem;color:var(--text-muted);">/ ' + maxP + '</span>' +
               '<button onclick="window.stepMushaf(1)" class="btn btn-outline btn-sm">التالية</button>' +
-              '<button onclick="window.setFitMode(\'page\')" class="btn btn-sm ' + (ui.fitMode === 'page' ? 'btn-primary' : 'btn-outline') + '">ملاءمة الصفحة كاملة</button>' +
+              '<button onclick="window.setFitMode(\'page\')" class="btn btn-sm ' + (ui.fitMode === 'page' ? 'btn-primary' : 'btn-outline') + '">ملاءمة الصفحة</button>' +
               '<button onclick="window.setFitMode(\'width\')" class="btn btn-sm ' + (ui.fitMode === 'width' ? 'btn-primary' : 'btn-outline') + '">ملاءمة العرض</button>' +
               '<div style="display:flex;align-items:center;gap:4px;background:var(--page-bg);padding:2px 8px;border-radius:99px;border:1px solid var(--border-color);">' +
                 '<button onclick="window.stepZoom(-15)" style="font-weight:800;padding:0 4px;">-</button>' +
-                '<input type="range" min="50" max="200" step="10" value="' + ui.zoom + '" onchange="window.setZoom(this.value)" style="width:70px;">' +
                 '<span style="font-size:0.75rem;font-weight:700;">' + ui.zoom + '%</span>' +
                 '<button onclick="window.stepZoom(15)" style="font-weight:800;padding:0 4px;">+</button>' +
               '</div>' +
@@ -1529,31 +1676,58 @@
         '</div>' +
       '</div>';
 
-    renderMushafStage(ed, curP, maxP, off);
+    renderMushafStage(ed, curP, maxP);
   }
 
-  function renderMushafStage(ed, curP, maxP, off) {
+  function renderMushafStage(ed, curP, maxP) {
     var stage = document.getElementById('mushaf-stage');
     if (!stage) return;
     var fCls = ui.filterMode === 'night' ? 'filter-night' : (ui.filterMode === 'warm' ? 'filter-warm' : 'filter-normal');
     var pCls = ui.padMode === 'comfort' ? 'pad-comfort' : (ui.padMode === 'none' ? 'pad-none' : 'pad-normal');
+    var isFitPage = ui.fitMode === 'page' && ui.zoom === 100;
 
     loadPdfBlob(ed).then(function(pdfInfo) {
       var badge = document.getElementById('pdf-status-badge');
       var delBtn = document.getElementById('pdf-del-btn');
       if (pdfInfo && pdfInfo.url) {
-        if (badge) { badge.textContent = 'PDF محفوظ: ' + pdfInfo.name; badge.className = 'badge badge-green'; }
         if (delBtn) delBtn.style.display = 'inline-flex';
-        var pdfPage = Math.max(1, curP + off);
-        stage.innerHTML = '<div class="mushaf-frame ' + pCls + '" style="width:100%;max-width:900px;">' +
-          '<iframe src="' + pdfInfo.url + '#page=' + pdfPage + '" class="' + fCls + '" style="width:100%;height:78vh;border:none;border-radius:8px;" title="المصحف PDF"></iframe>' +
-          '<div style="padding:6px;font-size:0.78rem;font-weight:700;color:var(--text-muted);">صفحة ' + curP + ' من ' + maxP + ' (صفحة PDF: ' + pdfPage + ')</div>' +
-        '</div>';
+        // Try PDF.js canvas rendering first for crisp edge-safe display & real numPages
+        if (pdfjsReady && window.pdfjsLib && pdfInfo.blob) {
+          var getDoc = pdfDocs[ed]
+            ? Promise.resolve(pdfDocs[ed])
+            : pdfInfo.blob.arrayBuffer().then(function(buf) {
+                return window.pdfjsLib.getDocument({ data: new Uint8Array(buf), disableWorker: true }).promise;
+              }).then(function(doc) {
+                pdfDocs[ed] = doc; pdfNumPages[ed] = doc.numPages; return doc;
+              });
+
+          getDoc.then(function(doc) {
+            if (badge) { badge.textContent = 'PDF: ' + pdfInfo.name + ' (' + doc.numPages + ' ص)'; badge.className = 'badge badge-green'; }
+            var pNum = Math.max(1, Math.min(doc.numPages, curP));
+            return doc.getPage(pNum).then(function(page) {
+              var dpr = Math.min(window.devicePixelRatio || 1, 2);
+              var baseScale = (ui.zoom / 100) * 1.35 * dpr;
+              var vp = page.getViewport({ scale: baseScale });
+              var frameStyle = isFitPage ? '' : 'width:' + ui.zoom + '%;max-width:' + (ui.zoom > 100 ? 'none' : '860px') + ';';
+              stage.innerHTML = '<div class="mushaf-frame ' + pCls + '" style="' + frameStyle + '">' +
+                '<canvas id="pdf-canvas" class="mushaf-canvas ' + (isFitPage ? 'fit-page' : 'fit-width') + ' ' + fCls + '"></canvas>' +
+                '<div style="padding:6px;font-size:0.78rem;font-weight:700;color:var(--text-muted);">صفحة ' + pNum + ' من ' + doc.numPages + '</div>' +
+              '</div>';
+              var cv = document.getElementById('pdf-canvas');
+              if (!cv) return;
+              cv.width = vp.width; cv.height = vp.height;
+              page.render({ canvasContext: cv.getContext('2d'), viewport: vp });
+            });
+          }).catch(function() {
+            renderPdfIframeFallback(stage, pdfInfo, curP, pCls, fCls, badge);
+          });
+        } else {
+          renderPdfIframeFallback(stage, pdfInfo, curP, pCls, fCls, badge);
+        }
       } else {
-        if (badge) { badge.textContent = 'عرض مصور فوري'; badge.className = 'badge badge-gold'; }
+        if (badge) { badge.textContent = 'عرض مصور فوري (ارفع PDF للشمرلي)'; badge.className = 'badge badge-gold'; }
         if (delBtn) delBtn.style.display = 'none';
         var srcs = getPageImgUrls(ed, curP);
-        var isFitPage = ui.fitMode === 'page' && ui.zoom === 100;
         var frameStyle = isFitPage ? '' : 'width:' + ui.zoom + '%;max-width:' + (ui.zoom > 100 ? 'none' : '820px') + ';';
         stage.innerHTML = '<div class="mushaf-frame ' + pCls + '" style="' + frameStyle + '">' +
           '<img src="' + srcs[0] + '" data-srcs=\'' + JSON.stringify(srcs) + '\' data-idx="0" onerror="window.onMushafImgErr(this,\'' + ed + '\')" alt="صفحة ' + curP + '" class="mushaf-img ' + (isFitPage ? 'fit-page' : 'fit-width') + ' ' + fCls + '">' +
@@ -1563,15 +1737,23 @@
     });
   }
 
+  function renderPdfIframeFallback(stage, pdfInfo, curP, pCls, fCls, badge) {
+    if (badge) { badge.textContent = 'PDF محفوظ: ' + pdfInfo.name; badge.className = 'badge badge-green'; }
+    stage.innerHTML = '<div class="mushaf-frame ' + pCls + '" style="width:100%;max-width:900px;">' +
+      '<iframe src="' + pdfInfo.url + '#page=' + curP + '" class="' + fCls + '" style="width:100%;height:78vh;border:none;border-radius:8px;" title="المصحف PDF"></iframe>' +
+      '<div style="padding:6px;font-size:0.78rem;font-weight:700;color:var(--text-muted);">صفحة ' + curP + '</div>' +
+    '</div>';
+  }
+
   window.setMushafEd = function(ed) { ui.mushafEdition = ed; renderApp(); };
   window.uiToggleIndex = function() { ui.indexOpen = !ui.indexOpen; renderApp(); };
   window.uiIndexTab = function(t) { ui.indexTab = t; renderApp(); };
   window.uiSurahSearch = function(v) { ui.surahSearch = v; renderApp(); };
   window.uiToggleFS = function() { ui.fullscreen = !ui.fullscreen; renderApp(); };
   window.goMushafPage = function(v) {
-    var isM = ui.mushafEdition === 'madina';
-    var p = Math.max(1, Math.min(isM ? 604 : 522, Number(v) || 1));
-    if (isM) { ui.pageMadina = p; state.quran.last.madina = p; }
+    var ed = ui.mushafEdition;
+    var p = Math.max(1, Math.min(getMaxPage(ed), Number(v) || 1));
+    if (ed === 'madina') { ui.pageMadina = p; state.quran.last.madina = p; }
     else { ui.pageShamarly = p; state.quran.last.shamarly = p; }
     saveState(); renderApp();
   };
@@ -1579,11 +1761,24 @@
     window.goMushafPage((ui.mushafEdition === 'madina' ? ui.pageMadina : ui.pageShamarly) + d);
   };
   window.setFitMode = function(m) { ui.fitMode = m; ui.zoom = 100; renderApp(); };
-  window.setZoom = function(v) { ui.zoom = Math.max(50, Math.min(200, Number(v) || 100)); renderApp(); };
-  window.stepZoom = function(d) { window.setZoom(ui.zoom + d); };
+  window.stepZoom = function(d) { ui.zoom = Math.max(50, Math.min(200, ui.zoom + d)); renderApp(); };
   window.setPadMode = function(m) { ui.padMode = m; renderApp(); };
   window.setFilterMode = function(m) { ui.filterMode = m; renderApp(); };
-  window.setMushafOffset = function(ed, v) { state.quran.offset[ed] = Math.max(-5, Math.min(30, Number(v) || 0)); saveState(); renderApp(); };
+  window.matchFatihaHere = function(ed) {
+    var curP = ed === 'madina' ? ui.pageMadina : ui.pageShamarly;
+    var stdF = getStdFatiha(ed === 'madina');
+    state.quran.offset[ed] = curP - stdF;
+    saveState();
+    toast('تمت مطابقة الفهرس بالكامل! سورة الفاتحة الآن في صفحة ' + curP);
+    renderApp();
+  };
+  window.setFatihaPage = function(ed, v) {
+    var pdfF = Math.max(1, Math.min(50, Number(v) || 1));
+    state.quran.offset[ed] = pdfF - getStdFatiha(ed === 'madina');
+    saveState();
+    toast('تم تحديث مطابقة الفهرس (الفاتحة ص ' + pdfF + ')');
+    renderApp();
+  };
   window.toggleBookmark = function() {
     var ed = ui.mushafEdition, p = ed === 'madina' ? ui.pageMadina : ui.pageShamarly;
     var arr = state.quran.favs[ed] || [], i = arr.indexOf(p);
@@ -1611,133 +1806,22 @@
   };
 
   // =========================================================================
-  // 11. STUDENT PORTAL
+  // 9. ADMIN & SUPERVISOR PORTAL (SEPARATE PORTAL — INCLUDES MONTHLY FEES)
   // =========================================================================
-  function renderStudentPortal(root) {
-    var s = state.students.find(function(x){ return x.id === loggedStudentId; });
-    if (!s) {
-      root.innerHTML = '<div class="card" style="max-width:440px;margin:2rem auto;text-align:center;">' +
-        '<h2 class="section-title" style="margin-bottom:0.5rem;">بوابة الطالب</h2>' +
-        '<p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1.25rem;">أدخل الرمز الذي أرسله لك الشيخ (للدخول أول مرة فقط)</p>' +
-        '<form onsubmit="window.loginStudent(event)">' +
-          '<input id="std-code-in" required placeholder="مثال: MK-101" style="width:100%;text-align:center;font-size:1.2rem;font-weight:800;text-transform:uppercase;margin-bottom:1rem;">' +
-          '<button type="submit" class="btn btn-primary" style="width:100%;padding:0.7rem;">دخول لبوابة الطالب</button>' +
-        '</form>' +
-        '<div style="margin-top:1rem;font-size:0.8rem;color:var(--warn);background:var(--warn-bg);padding:0.6rem;border-radius:10px;">' +
-          'للتجربة السريعة: <strong style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'std-code-in\').value=\'MK-101\'">MK-101</strong> أو <strong style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'std-code-in\').value=\'MK-102\'">MK-102</strong>' +
-        '</div></div>';
-      return;
-    }
-
-    if (studentTab === 'mushaf') { renderMushaf(root); return; }
-
-    var liveHtml = state.sheikhLive.online
-      ? '<div class="live-banner"><div class="pulse-dot"></div><div><div style="font-weight:800;color:#fde68a;">الشيخ دخل الحلقة الآن! (' + esc(state.sheikhLive.time) + ')</div><div style="font-size:0.84rem;">' + esc(state.sheikhLive.msg) + '</div></div></div>'
-      : '';
-
-    var myAtt = [];
-    Object.keys(state.attendance).sort().reverse().forEach(function(d) {
-      if (state.attendance[d][s.id]) myAtt.push(Object.assign({ date: d }, state.attendance[d][s.id]));
-    });
-    var myHw = state.homework.filter(function(h){ return h.studentId === s.id; });
-    var myCerts = state.certs.filter(function(c){ return c.studentId === s.id; });
-    var todayName = getDayName(TODAY);
-    var body = '';
-
-    if (studentTab === 'overview') {
-      body = '<div class="card"><h2 class="section-title">أهلاً بك يا ' + esc(s.name) + '</h2><p style="font-size:0.85rem;color:var(--text-muted);">المعلم: <strong>' + esc(getTeacherName(s.teacherId)) + '</strong></p></div>' +
-        '<div class="card"><div class="card-header"><h3 class="sub-title">جدول حصصي الأسبوعي</h3></div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.5rem;text-align:center;">' +
-        DAYS.map(function(d) {
-          var t = s.schedule && s.schedule[d.name];
-          var isT = d.name === todayName;
-          return '<div style="padding:0.7rem;border-radius:12px;border:2px solid ' + (t ? (isT ? 'var(--secondary)' : 'var(--primary)') : 'var(--border-color)') + ';background:' + (t ? (isT ? '#fffbeb' : '#f0fdf4') : '#f9fafb') + ';">' +
-            '<div style="font-weight:800;font-size:0.85rem;">' + d.name + '</div>' +
-            '<div style="font-size:0.8rem;font-weight:700;color:var(--primary);margin-top:4px;">' + (t ? fmtTime(t) : '—') + '</div>' +
-            (t && isT ? '<span class="badge badge-gold" style="margin-top:4px;">حصتك اليوم!</span>' : '') +
-          '</div>';
-        }).join('') + '</div></div>';
-    } else if (studentTab === 'attendance') {
-      body = '<div class="card"><div class="card-header"><h2 class="sub-title">سجل الحضور اليومي</h2></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الحالة</th><th>ملاحظات الحفظ</th></tr></thead><tbody>' +
-        (myAtt.map(function(a){ var am = ATT_MAP[a.status] || { label:'—', badge:'badge-gray' }; return '<tr><td>' + a.date + '</td><td><span class="badge ' + am.badge + '">' + am.label + '</span></td><td>' + esc(a.nn || '—') + '</td></tr>'; }).join('') || '<tr><td colspan="3" style="text-align:center;">لا يوجد سجل بعد</td></tr>') +
-        '</tbody></table></div></div>';
-    } else if (studentTab === 'daily') {
-      body = myAtt.map(function(a) {
-        return '<div class="card"><div class="card-header"><span style="font-weight:800;">' + a.date + '</span><button onclick="window.printDailyPDF(\'' + s.id + '\',\'' + a.date + '\')" class="btn btn-secondary btn-sm">تقرير PDF</button></div>' +
-          '<div class="grid-3"><div><strong>الحفظ:</strong> ' + esc(a.ng || '—') + ' (' + (a.ns != null ? a.ns : '—') + ')</div><div><strong>المراجعة:</strong> ' + esc(a.rg || '—') + ' (' + (a.rs != null ? a.rs : '—') + ')</div><div><strong>التجويد:</strong> ' + (a.taj != null ? a.taj : '—') + '/10</div></div></div>';
-      }).join('') || '<div class="card" style="text-align:center;">لا توجد تقييمات يومية بعد.</div>';
-    } else if (studentTab === 'monthly') {
-      var st = calcMonthly(s.id, CUR_YEAR, CUR_MONTH);
-      body = '<div class="toolbar" style="justify-content:space-between;"><h2 class="section-title">التقييم الشهري (' + MONTHS_AR[CUR_MONTH-1] + ' ' + CUR_YEAR + ')</h2><button onclick="window.printMonthlyPDF(\'' + s.id + '\',' + CUR_YEAR + ',' + CUR_MONTH + ')" class="btn btn-secondary">تصدير PDF</button></div>' +
-        '<div class="grid-stats">' +
-          '<div class="stat-card"><span class="stat-label">أيام الحضور</span><span class="stat-val">' + st.c.present + '</span></div>' +
-          '<div class="stat-card"><span class="stat-label">متوسط الحفظ</span><span class="stat-val">' + st.avgN + '</span></div>' +
-          '<div class="stat-card"><span class="stat-label">متوسط المراجعة</span><span class="stat-val">' + st.avgR + '</span></div>' +
-          '<div class="stat-card"><span class="stat-label">متوسط التجويد</span><span class="stat-val">' + st.avgT + '/10</span></div>' +
-        '</div>';
-    } else if (studentTab === 'homework') {
-      body = '<div class="card"><div class="card-header"><h2 class="sub-title">الواجبات والتكليفات</h2></div>' +
-        (myHw.map(function(h) {
-          return '<div style="padding:0.7rem 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
-            '<div><div style="font-weight:700;' + (h.done ? 'text-decoration:line-through;color:var(--text-muted);' : '') + '">' + esc(h.title) + '</div><div style="font-size:0.75rem;color:var(--text-muted);">' + h.date + '</div></div>' +
-            '<button onclick="window.toggleHw(\'' + h.id + '\')" class="btn btn-sm ' + (h.done ? 'btn-primary' : 'btn-outline') + '">' + (h.done ? '✓ تم الإنجاز' : 'تأشير كـ تم الإنجاز') + '</button>' +
-          '</div>';
-        }).join('') || '<p style="text-align:center;color:var(--text-muted);">لا توجد واجبات حالياً.</p>') + '</div>';
-    } else if (studentTab === 'certs') {
-      body = '<div class="grid-2">' + (myCerts.map(function(c) {
-        return '<div class="card" style="border:2px solid var(--secondary);"><span class="badge badge-gold">' + esc(c.type) + '</span><h3 style="margin:0.5rem 0;color:var(--primary);">' + esc(c.title) + '</h3><p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.8rem;">' + esc(c.notes) + '</p><button onclick="window.printCertPDF(\'' + c.id + '\')" class="btn btn-primary btn-sm">طباعة الشهادة (PDF)</button></div>';
-      }).join('') || '<div class="card" style="text-align:center;">لا توجد شهادات بعد.</div>') + '</div>';
-    }
-
-    root.innerHTML = liveHtml + body;
-  }
-
-  window.loginStudent = function(e) {
-    e.preventDefault();
-    var code = document.getElementById('std-code-in').value.trim().toUpperCase();
-    var s = state.students.find(function(x){ return x.code.toUpperCase() === code; });
-    if (!s) return toast('رمز الطالب غير صحيح', 'err');
-    loggedStudentId = s.id;
-    safeStore.set(STD_SESS_KEY, s.id);
-    studentTab = 'overview';
-    toast('أهلاً بك يا ' + s.name);
-    renderNav(); renderApp();
-  };
-  window.logoutStudent = function() {
-    loggedStudentId = null;
-    safeStore.del(STD_SESS_KEY);
-    renderNav(); renderApp();
-  };
-  window.toggleHw = function(id) {
-    var h = state.homework.find(function(x){ return x.id === id; });
-    if (h) { h.done = !h.done; saveState(); renderApp(); }
-  };
-
-  // =========================================================================
-  // 12. ADMIN & SUPERVISOR PORTAL
-  // =========================================================================
-  function hasPerm(p) {
-    if (!adminSession) return false;
-    if (adminSession.role === 'admin') return true;
-    var sup = state.supervisors.find(function(s){ return s.id === adminSession.supId; });
-    return Boolean(sup && sup.active && (sup.perms || []).indexOf(p) !== -1);
-  }
-
   window.setAdminLoginRole = function(r) { adminLoginRole = r; renderApp(); };
-  window.setAdminSubTab = function(t) { adminSubTab = t; renderApp(); };
   window.lockAdminPortal = function() {
     adminSession = null;
     safeSession.del(ADM_SESS_KEY);
     applyBrandHeader();
-    toast('تم قفل بوابة الإدارة', 'info');
-    renderApp();
+    toast('تم قفل لوحة الإدارة', 'info');
+    renderSidebar(); renderApp();
   };
 
-  function renderDirector(root) {
+  function renderAdminPortal(root) {
     if (!adminSession) {
       var isA = adminLoginRole === 'admin';
       root.innerHTML = '<div class="card" style="max-width:440px;margin:2rem auto;text-align:center;">' +
-        '<h2 class="section-title" style="margin-bottom:1rem;">بوابة مدير المؤسسة والمشرفين</h2>' +
+        '<h2 class="section-title" style="margin-bottom:1rem;">لوحة الإدارة والمشرفين</h2>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1rem;">' +
           '<button onclick="window.setAdminLoginRole(\'admin\')" class="btn ' + (isA ? 'btn-primary' : 'btn-outline') + '">مدير المؤسسة</button>' +
           '<button onclick="window.setAdminLoginRole(\'supervisor\')" class="btn ' + (!isA ? 'btn-primary' : 'btn-outline') + '">مشرف</button>' +
@@ -1753,31 +1837,13 @@
       return;
     }
 
-    var isAdmin = adminSession.role === 'admin';
-    var subTabs = [];
-    if (isAdmin || hasPerm('teachers_view') || hasPerm('teachers_edit')) subTabs.push(['teachers', 'المعلمون والأجور']);
-    if (isAdmin || hasPerm('payments_view') || hasPerm('payments_edit')) subTabs.push(['payments', 'المدفوعات']);
-    if (isAdmin) subTabs.push(['supervisors', 'المشرفون والصلاحيات']);
-    if (isAdmin || hasPerm('branding_view') || hasPerm('branding_edit')) subTabs.push(['branding', 'الهوية البصرية والألوان']);
-    if (isAdmin || hasPerm('settings_view') || hasPerm('settings_edit')) subTabs.push(['settings', 'الإعدادات والأمان']);
-    if (!subTabs.some(function(t){ return t[0] === adminSubTab; })) adminSubTab = subTabs.length ? subTabs[0][0] : '';
-
-    root.innerHTML =
-      '<div class="toolbar" style="justify-content:space-between;">' +
-        '<h1 class="section-title">' + (isAdmin ? 'بوابة مدير المؤسسة' : 'بوابة المشرف') + '</h1>' +
-        '<button onclick="window.lockAdminPortal()" class="btn btn-danger btn-sm">قفل الإدارة</button>' +
-      '</div>' +
-      '<div class="card" style="padding:0.5rem;"><div class="toolbar" style="margin:0;">' +
-        subTabs.map(function(t){ return '<button onclick="window.setAdminSubTab(\'' + t[0] + '\')" class="btn btn-sm ' + (adminSubTab === t[0] ? 'btn-primary' : 'btn-outline') + '">' + t[1] + '</button>'; }).join('') +
-      '</div></div>' +
-      '<div id="admin-sub-root"></div>';
-
-    var subRoot = document.getElementById('admin-sub-root');
-    if (adminSubTab === 'teachers') renderDirTeachers(subRoot);
-    else if (adminSubTab === 'payments') renderDirPayments(subRoot);
-    else if (adminSubTab === 'supervisors' && isAdmin) renderDirSupervisors(subRoot);
-    else if (adminSubTab === 'branding') renderDirBranding(subRoot);
-    else if (adminSubTab === 'settings') renderDirSettings(subRoot);
+    if (adminTab === 'overview') renderAdminOverview(root);
+    else if (adminTab === 'fees') renderAdminFees(root);
+    else if (adminTab === 'teachers') renderAdminTeachers(root);
+    else if (adminTab === 'payments') renderAdminPayments(root);
+    else if (adminTab === 'supervisors' && adminSession.role === 'admin') renderAdminSupervisors(root);
+    else if (adminTab === 'branding') renderAdminBranding(root);
+    else if (adminTab === 'settings') renderAdminSettings(root);
   }
 
   window.unlockAdmin = function(e) {
@@ -1787,28 +1853,118 @@
       if (v === state.settings.pin) {
         adminSession = { role: 'admin', supId: null };
         safeSession.set(ADM_SESS_KEY, JSON.stringify(adminSession));
-        applyBrandHeader(); toast('مرحباً بك في بوابة المدير'); renderApp();
+        applyBrandHeader(); toast('مرحباً بك في لوحة مدير المؤسسة'); renderSidebar(); renderApp();
       } else toast('رمز المدير غير صحيح', 'err');
     } else {
       var sup = state.supervisors.find(function(s){ return s.code.toUpperCase() === v.toUpperCase() && s.active; });
       if (!sup) return toast('رمز المشرف غير صحيح أو موقوف', 'err');
       adminSession = { role: 'supervisor', supId: sup.id };
       safeSession.set(ADM_SESS_KEY, JSON.stringify(adminSession));
-      applyBrandHeader(); toast('مرحباً بك يا ' + sup.name); renderApp();
+      applyBrandHeader(); toast('مرحباً بك يا ' + sup.name); renderSidebar(); renderApp();
     }
   };
 
-  function renderDirTeachers(box) {
+  function renderAdminOverview(root) {
+    var totals = { EGP: 0, USD: 0, EUR: 0, SAR: 0 };
+    state.payments.forEach(function(p) {
+      if (totals[p.currency] !== undefined) totals[p.currency] += (p.type === 'income' ? Number(p.amount) : -Number(p.amount));
+    });
+    var feesCnt = state.payments.filter(function(p){ return p.type === 'income' && p.mKey === CUR_MKEY; }).length;
+    root.innerHTML =
+      '<div class="toolbar" style="justify-content:space-between;"><h1 class="section-title">لوحة التحكم الإدارية والمالية</h1></div>' +
+      '<div class="grid-stats">' +
+        '<div class="stat-card"><span class="stat-label">إجمالي الطلاب</span><span class="stat-val">' + state.students.length + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">المعلمون</span><span class="stat-val">' + state.teachers.length + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">المشرفون</span><span class="stat-val">' + state.supervisors.length + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">دفعات الرسوم هذا الشهر</span><span class="stat-val" style="color:var(--success);">' + feesCnt + '</span></div>' +
+      '</div>' +
+      '<div class="card"><div class="card-header"><h2 class="sub-title">صافي الرصيد حسب العملات الأربع</h2></div>' +
+        '<div class="grid-stats" style="margin:0;">' +
+          Object.values(CURRENCIES).map(function(c){ return '<div class="stat-card"><span class="stat-label">' + c.name + '</span><span class="stat-val">' + fmtMoney(totals[c.code], c.code) + '</span></div>'; }).join('') +
+        '</div>' +
+      '</div>';
+  }
+
+  // Monthly Fees (ONLY in Admin Portal)
+  function getPaidForMonth(sid, mKey) {
+    return state.payments.filter(function(p){ return p.type === 'income' && p.studentId === sid && p.mKey === mKey; })
+      .reduce(function(sum, p){ return sum + Number(p.amount || 0); }, 0);
+  }
+  function renderAdminFees(root) {
+    var canEdit = hasPerm('fees_edit');
+    var mKey = ui.feesYear + '-' + String(ui.feesMonth).padStart(2, '0');
+    root.innerHTML =
+      '<div class="toolbar" style="justify-content:space-between;">' +
+        '<h1 class="section-title">الرسوم الشهرية للطلاب</h1>' +
+        '<div class="toolbar" style="margin:0;">' +
+          (!canEdit ? '<span class="badge badge-gold">للاطلاع فقط</span>' : '') +
+          '<select onchange="window.uiFMonth(this.value)">' + MONTHS_AR.map(function(m, i){ return '<option value="' + (i+1) + '" ' + (ui.feesMonth === i+1 ? 'selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
+          '<input type="number" value="' + ui.feesYear + '" onchange="window.uiFYear(this.value)" style="width:85px;">' +
+        '</div>' +
+      '</div>' +
+      '<div class="card"><div class="table-wrap"><table><thead><tr><th>الطالب</th><th>الرسوم الشهرية</th><th>المدفوع</th><th>الحالة</th>' + (canEdit ? '<th>إجراءات</th>' : '') + '</tr></thead><tbody>' +
+      state.students.map(function(s) {
+        var paid = getPaidForMonth(s.id, mKey);
+        var badge = (paid >= s.fee && s.fee > 0) ? '<span class="badge badge-green">مدفوع</span>'
+          : (paid > 0 ? '<span class="badge badge-gold">جزئي</span>' : '<span class="badge badge-red">غير مدفوع</span>');
+        return '<tr><td style="font-weight:700;">' + esc(s.name) + '</td><td>' + fmtMoney(s.fee, s.currency) + '</td><td style="font-weight:800;color:var(--success);">' + fmtMoney(paid, s.currency) + '</td><td>' + badge + '</td>' +
+          (canEdit ? '<td style="white-space:nowrap;"><button onclick="window.openEditStudentFeeModal(\'' + s.id + '\')" class="btn btn-outline btn-sm">تحديد الرسوم</button> <button onclick="window.openFeePayModal(\'' + s.id + '\',\'' + mKey + '\')" class="btn btn-primary btn-sm">تسجيل سداد</button></td>' : '') +
+        '</tr>';
+      }).join('') +
+      '</tbody></table></div></div>';
+  }
+  window.uiFMonth = function(v) { ui.feesMonth = Number(v); renderApp(); };
+  window.uiFYear = function(v) { ui.feesYear = Number(v); renderApp(); };
+  window.openEditStudentFeeModal = function(sid) {
+    var s = state.students.find(function(x){ return x.id === sid; }); if (!s) return;
+    openModal('تحديد الرسوم الشهرية — ' + s.name, '<form onsubmit="window.saveStudentFee(event,\'' + sid + '\')">' +
+      '<div class="form-row">' +
+        '<div class="form-group"><label>قيمة الرسوم الشهرية</label><input type="number" id="sf-amt" min="0" value="' + (s.fee || 0) + '"></div>' +
+        '<div class="form-group"><label>العملة</label><select id="sf-cur">' + Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (s.currency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') + '</select></div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button><button type="submit" class="btn btn-primary">حفظ</button></div></form>');
+  };
+  window.saveStudentFee = function(e, sid) {
+    e.preventDefault();
+    var s = state.students.find(function(x){ return x.id === sid; });
+    if (s) { s.fee = Number(document.getElementById('sf-amt').value) || 0; s.currency = document.getElementById('sf-cur').value; }
+    saveState(); window.closeModal(); toast('تم تحديث الرسوم الشهرية للطالب'); renderApp();
+  };
+  window.openFeePayModal = function(sid, mKey) {
+    var s = state.students.find(function(x){ return x.id === sid; }); if (!s) return;
+    var rem = Math.max(0, s.fee - getPaidForMonth(sid, mKey));
+    openModal('تسجيل سداد — ' + s.name, '<form onsubmit="window.saveFeePay(event,\'' + sid + '\',\'' + mKey + '\')">' +
+      '<div class="form-row">' +
+        '<div class="form-group"><label>المبلغ *</label><input type="number" id="fp-a" required min="1" step="any" value="' + (rem || s.fee) + '"></div>' +
+        '<div class="form-group"><label>العملة</label><select id="fp-c">' + Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (s.currency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') + '</select></div>' +
+      '</div>' +
+      '<div class="form-row">' +
+        '<div class="form-group"><label>طريقة الدفع</label><select id="fp-m">' + PAY_METHODS.map(function(m){ return '<option>' + m + '</option>'; }).join('') + '</select></div>' +
+        '<div class="form-group"><label>التاريخ</label><input type="date" id="fp-d" required value="' + TODAY + '"></div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:0.5rem;"><button type="button" onclick="window.closeModal()" class="btn btn-outline">إلغاء</button><button type="submit" class="btn btn-primary">حفظ وترحيل</button></div></form>');
+  };
+  window.saveFeePay = function(e, sid, mKey) {
+    e.preventDefault();
+    var s = state.students.find(function(x){ return x.id === sid; });
+    state.payments.unshift({
+      id: uid('p'), date: document.getElementById('fp-d').value, type: 'income', studentId: sid, mKey: mKey,
+      title: 'رسوم شهرية - ' + s.name, amount: Number(document.getElementById('fp-a').value) || 0,
+      currency: document.getElementById('fp-c').value, method: document.getElementById('fp-m').value
+    });
+    saveState(); window.closeModal(); toast('تم تسجيل السداد وترحيله للمدفوعات'); renderApp();
+  };
+
+  // Teachers Tab (NO Student Monthly Fees data shown here)
+  function renderAdminTeachers(box) {
     var canEdit = hasPerm('teachers_edit');
     box.innerHTML =
-      '<div class="toolbar" style="justify-content:space-between;">' +
+      '<div class="toolbar" style="justify-content:space-between;"><h1 class="section-title">المعلمون وأجورهم ونسبتهم %</h1>' +
         (canEdit ? '<button onclick="window.openTeacherModal()" class="btn btn-primary">+ إضافة معلم</button>' : '<span class="badge badge-gold">للاطلاع فقط</span>') +
       '</div>' +
-      '<div class="card"><div class="table-wrap"><table><thead><tr><th>المعلم</th><th>الراتب الأساسي</th><th>النسبة %</th><th>المستحق التقديري</th><th>الحالة</th>' + (canEdit ? '<th>إجراءات</th>' : '') + '</tr></thead><tbody>' +
+      '<div class="card"><div class="table-wrap"><table><thead><tr><th>المعلم</th><th>الراتب / الأجر الأساسي</th><th>النسبة %</th><th>العملة</th><th>حالة الصرف</th>' + (canEdit ? '<th>إجراءات</th>' : '') + '</tr></thead><tbody>' +
       state.teachers.map(function(t) {
-        var stdFees = state.students.filter(function(s){ return s.teacherId === t.id && s.currency === t.currency; }).reduce(function(a,b){ return a + Number(b.fee || 0); }, 0);
-        var dues = Number(t.base || 0) + Math.round(stdFees * (Number(t.pct || 0) / 100));
-        return '<tr><td style="font-weight:800;">' + esc(t.name) + '</td><td>' + fmtMoney(t.base, t.currency) + '</td><td>' + (t.pct || 0) + '%</td><td style="font-weight:800;color:var(--primary);">' + fmtMoney(dues, t.currency) + '</td>' +
+        return '<tr><td style="font-weight:800;">' + esc(t.name) + '</td><td>' + fmtMoney(t.base, t.currency) + '</td><td style="font-weight:800;color:var(--primary);">' + (t.pct || 0) + '%</td><td>' + esc((CURRENCIES[t.currency] || CURRENCIES.EGP).name) + '</td>' +
           '<td><span class="badge ' + (t.status === 'مدفوع' ? 'badge-green' : 'badge-gold') + '">' + esc(t.status) + '</span></td>' +
           (canEdit ? '<td><button onclick="window.openTeacherModal(\'' + t.id + '\')" class="btn btn-outline btn-sm">تعديل</button> <button onclick="window.deleteTeacher(\'' + t.id + '\')" class="btn btn-danger btn-sm">حذف</button></td>' : '') +
         '</tr>';
@@ -1819,7 +1975,7 @@
     openModal(t ? 'تعديل معلم' : 'إضافة معلم', '<form onsubmit="window.saveTeacher(event,\'' + (id || '') + '\')">' +
       '<div class="form-group" style="margin-bottom:0.6rem;"><label>اسم المعلم *</label><input id="tm-n" required value="' + (t ? esc(t.name) : '') + '"></div>' +
       '<div class="form-row">' +
-        '<div class="form-group"><label>الراتب الأساسي</label><input type="number" id="tm-b" value="' + (t ? t.base : 0) + '"></div>' +
+        '<div class="form-group"><label>الأجر / الراتب الأساسي</label><input type="number" id="tm-b" value="' + (t ? t.base : 0) + '"></div>' +
         '<div class="form-group"><label>النسبة %</label><input type="number" id="tm-p" value="' + (t ? t.pct : 50) + '"></div>' +
         '<div class="form-group"><label>العملة</label><select id="tm-c">' + Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (t && t.currency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') + '</select></div>' +
       '</div>' +
@@ -1837,7 +1993,7 @@
     openConfirm('حذف معلم', 'هل تريد حذف هذا المعلم؟', function() { state.teachers = state.teachers.filter(function(x){ return x.id !== id; }); saveState(); renderApp(); });
   };
 
-  function renderDirPayments(box) {
+  function renderAdminPayments(box) {
     var canEdit = hasPerm('payments_edit');
     var list = state.payments.filter(function(p) {
       return (ui.payCurrency === 'all' || p.currency === ui.payCurrency) &&
@@ -1848,16 +2004,16 @@
     list.forEach(function(p) { if (totals[p.currency] !== undefined) totals[p.currency] += (p.type === 'income' ? Number(p.amount) : -Number(p.amount)); });
 
     box.innerHTML =
+      '<div class="toolbar" style="justify-content:space-between;"><h1 class="section-title">سجل المدفوعات</h1>' +
+        (canEdit ? '<button onclick="window.openPayModal()" class="btn btn-primary">+ إضافة دفعة</button>' : '<span class="badge badge-gold">للاطلاع فقط</span>') +
+      '</div>' +
       '<div class="grid-stats">' +
         Object.values(CURRENCIES).map(function(c){ return '<div class="stat-card"><span class="stat-label">' + c.name + '</span><span class="stat-val">' + fmtMoney(totals[c.code], c.code) + '</span></div>'; }).join('') +
       '</div>' +
-      '<div class="card"><div class="toolbar" style="justify-content:space-between;margin:0;">' +
-        '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">' +
-          '<input value="' + esc(ui.paySearch) + '" oninput="window.uiPaySearch(this.value)" placeholder="بحث في المدفوعات...">' +
-          '<select onchange="window.uiPayCur(this.value)"><option value="all">كل العملات</option>' + Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (ui.payCurrency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') + '</select>' +
-          '<select onchange="window.uiPayMeth(this.value)"><option value="all">كل طرق الدفع</option>' + PAY_METHODS.map(function(m){ return '<option ' + (ui.payMethod === m ? 'selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
-        '</div>' +
-        (canEdit ? '<button onclick="window.openPayModal()" class="btn btn-primary">+ إضافة دفعة</button>' : '<span class="badge badge-gold">للاطلاع فقط</span>') +
+      '<div class="card"><div class="toolbar" style="margin:0;">' +
+        '<input value="' + esc(ui.paySearch) + '" oninput="window.uiPaySearch(this.value)" placeholder="بحث في المدفوعات..." style="flex:1;min-width:180px;">' +
+        '<select onchange="window.uiPayCur(this.value)"><option value="all">كل العملات</option>' + Object.values(CURRENCIES).map(function(c){ return '<option value="' + c.code + '" ' + (ui.payCurrency === c.code ? 'selected' : '') + '>' + c.name + '</option>'; }).join('') + '</select>' +
+        '<select onchange="window.uiPayMeth(this.value)"><option value="all">كل طرق الدفع</option>' + PAY_METHODS.map(function(m){ return '<option ' + (ui.payMethod === m ? 'selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
       '</div></div>' +
       '<div class="card"><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>طريقة الدفع</th>' + (canEdit ? '<th>إجراءات</th>' : '') + '</tr></thead><tbody>' +
       (list.map(function(p) {
@@ -1896,9 +2052,9 @@
     openConfirm('حذف دفعة', 'هل تريد حذف هذه الدفعة؟', function() { state.payments = state.payments.filter(function(x){ return x.id !== id; }); saveState(); renderApp(); });
   };
 
-  function renderDirSupervisors(box) {
+  function renderAdminSupervisors(box) {
     box.innerHTML =
-      '<div class="toolbar" style="justify-content:space-between;"><h2 class="sub-title">إدارة المشرفين والصلاحيات</h2><button onclick="window.openSupModal()" class="btn btn-primary">+ إضافة مشرف</button></div>' +
+      '<div class="toolbar" style="justify-content:space-between;"><h1 class="section-title">المشرفون والصلاحيات</h1><button onclick="window.openSupModal()" class="btn btn-primary">+ إضافة مشرف</button></div>' +
       '<div class="grid-2">' + state.supervisors.map(function(s) {
         return '<div class="card"><div class="card-header"><span style="font-weight:800;">' + esc(s.name) + '</span><span class="badge badge-gold">' + esc(s.code) + '</span></div>' +
           '<div style="margin-bottom:0.75rem;">' + (s.perms || []).map(function(pid){ var p = PERMS.find(function(x){ return x.id === pid; }); return p ? '<span class="badge badge-green" style="margin:2px;">' + p.label + '</span>' : ''; }).join('') + '</div>' +
@@ -1908,7 +2064,7 @@
   window.openSupModal = function(id) {
     var s = id ? state.supervisors.find(function(x){ return x.id === id; }) : null;
     var code = s ? s.code : 'SUP-' + (101 + state.supervisors.length + Math.floor(Math.random() * 200));
-    var perms = (s && s.perms) || ['teachers_view', 'payments_view'];
+    var perms = (s && s.perms) || ['fees_view', 'teachers_view', 'payments_view'];
     openModal(s ? 'تعديل مشرف' : 'إضافة مشرف', '<form onsubmit="window.saveSup(event,\'' + (id || '') + '\')">' +
       '<div class="form-row"><div class="form-group"><label>اسم المشرف *</label><input id="sp-n" required value="' + (s ? esc(s.name) : '') + '"></div><div class="form-group"><label>رمز الدخول *</label><input id="sp-c" required value="' + esc(code) + '" style="text-align:center;font-weight:800;text-transform:uppercase;"></div></div>' +
       '<div style="background:#fff;border:1px solid var(--border-color);border-radius:12px;padding:0.75rem;margin-bottom:0.75rem;"><div style="font-weight:800;margin-bottom:0.4rem;">الصلاحيات الممنوحة:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.35rem;">' +
@@ -1928,13 +2084,13 @@
     openConfirm('حذف مشرف', 'هل تريد حذف هذا المشرف؟', function() { state.supervisors = state.supervisors.filter(function(x){ return x.id !== id; }); saveState(); renderApp(); });
   };
 
-  function renderDirBranding(box) {
+  function renderAdminBranding(box) {
     var canEdit = hasPerm('branding_edit');
     var th = state.branding.theme || PRESETS[0];
     var cols = state.branding.colors || [];
-    box.innerHTML = '<div class="grid-2">' +
+    box.innerHTML = '<div class="toolbar"><h1 class="section-title">الهوية البصرية والألوان</h1></div><div class="grid-2">' +
       '<div class="card">' +
-        '<div class="card-header"><h3 class="sub-title">شعار (لوجو) المنصة وخط Hacen</h3>' + (!canEdit ? '<span class="badge badge-gold">للاطلاع فقط</span>' : '') + '</div>' +
+        '<div class="card-header"><h3 class="sub-title">شعار (لوجو) المنصة</h3>' + (!canEdit ? '<span class="badge badge-gold">للاطلاع فقط</span>' : '') + '</div>' +
         '<div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">' +
           '<div style="width:78px;height:78px;border-radius:14px;border:2px dashed var(--secondary);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--page-bg);">' +
             (state.branding.logo ? '<img src="' + state.branding.logo + '" style="width:100%;height:100%;object-fit:contain;">' : '<span style="font-size:0.75rem;color:var(--text-muted);">بدون شعار</span>') +
@@ -1944,10 +2100,9 @@
             (state.branding.logo ? '<button onclick="window.clearLogo()" class="btn btn-danger btn-sm">حذف الشعار</button>' : '') +
           '</div>' : '') +
         '</div>' +
-        (cols.length && canEdit ? '<div style="margin-bottom:1rem;"><div style="font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">الألوان المستخرجة من الشعار:</div><div style="display:flex;gap:0.4rem;margin-bottom:0.6rem;">' +
+        (cols.length && canEdit ? '<div><div style="font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">الألوان المستخرجة من الشعار:</div><div style="display:flex;gap:0.4rem;margin-bottom:0.6rem;">' +
           cols.map(function(c){ return '<button onclick="window.setThemeCol(\'primary\',\'' + c + '\')" style="width:30px;height:30px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.2);"></button>'; }).join('') +
         '</div><button onclick="window.applyLogoCols()" class="btn btn-secondary btn-sm">تطبيق ألوان الشعار تلقائياً</button></div>' : '') +
-        (canEdit ? '<div style="padding-top:0.75rem;border-top:1px solid var(--border-color);"><div style="font-weight:800;font-size:0.85rem;margin-bottom:0.4rem;">رفع خط Hacen Font (.ttf / .otf / .woff2):</div><label class="btn btn-outline btn-sm" style="cursor:pointer;">اختر ملف الخط<input type="file" accept=".ttf,.otf,.woff2" style="display:none;" onchange="window.uploadFont(event)"></label></div>' : '') +
       '</div>' +
       '<div class="card">' +
         '<div class="card-header"><h3 class="sub-title">ألوان المنصة</h3>' + (canEdit ? '<button onclick="window.applyPreset(0)" class="btn btn-outline btn-sm">استعادة الافتراضي</button>' : '') + '</div>' +
@@ -2008,6 +2163,31 @@
   };
   window.setThemeCol = function(k, v) { state.branding.theme[k] = v; saveState(); applyTheme(); };
   window.applyPreset = function(i) { state.branding.theme = Object.assign({}, PRESETS[i]); saveState(); applyTheme(); toast('تم تطبيق القالب'); renderApp(); };
+
+  function renderAdminSettings(box) {
+    var canEdit = hasPerm('settings_edit');
+    box.innerHTML = '<div class="toolbar"><h1 class="section-title">الإعدادات والأمان والخط والنسخ الاحتياطي</h1></div>' +
+      '<div class="card" style="max-width:620px;">' +
+        '<div class="card-header"><h3 class="sub-title">الإعدادات العامة</h3>' + (!canEdit ? '<span class="badge badge-gold">للاطلاع فقط</span>' : '') + '</div>' +
+        '<form onsubmit="window.saveSettings(event)" style="margin-bottom:1rem;">' +
+          '<div class="form-group" style="margin-bottom:0.6rem;"><label>اسم المنصة</label><input id="gs-name" ' + (!canEdit ? 'disabled' : '') + ' required value="' + esc(state.settings.name) + '"></div>' +
+          '<div class="form-group" style="margin-bottom:0.75rem;"><label>رمز مرور المدير (PIN)</label><input id="gs-pin" ' + (!canEdit ? 'disabled' : '') + ' required minlength="4" value="' + esc(state.settings.pin) + '"></div>' +
+          (canEdit ? '<button type="submit" class="btn btn-primary">حفظ الإعدادات</button>' : '') +
+        '</form>' +
+        (canEdit ? '<div style="padding:0.75rem 0;border-top:1px solid var(--border-color);"><div style="font-weight:800;font-size:0.85rem;margin-bottom:0.4rem;">رفع وتفعيل خط Hacen Font (.ttf / .otf / .woff2):</div><label class="btn btn-outline btn-sm" style="cursor:pointer;">اختر ملف خط Hacen<input type="file" accept=".ttf,.otf,.woff2" style="display:none;" onchange="window.uploadFont(event)"></label></div>' : '') +
+        '<div class="toolbar" style="padding-top:0.75rem;border-top:1px solid var(--border-color);margin:0;">' +
+          '<button onclick="window.exportJSON()" class="btn btn-outline btn-sm">تصدير نسخة احتياطية JSON</button>' +
+          (canEdit ? '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">استيراد JSON<input type="file" accept=".json" style="display:none;" onchange="window.importJSON(event)"></label>' : '') +
+          (canEdit ? '<button onclick="window.safeResetData()" class="btn btn-danger btn-sm">فحص وإعادة ضبط البيانات</button>' : '') +
+        '</div>' +
+      '</div>';
+  }
+  window.saveSettings = function(e) {
+    e.preventDefault();
+    state.settings.name = document.getElementById('gs-name').value.trim();
+    state.settings.pin = document.getElementById('gs-pin').value.trim();
+    saveState(); applyBrandHeader(); toast('تم حفظ الإعدادات');
+  };
   window.uploadFont = function(e) {
     var f = e.target.files[0]; if (!f) return;
     var r = new FileReader();
@@ -2017,28 +2197,6 @@
       toast('تم تفعيل خط Hacen Font بنجاح');
     };
     r.readAsDataURL(f); e.target.value = '';
-  };
-
-  function renderDirSettings(box) {
-    var canEdit = hasPerm('settings_edit');
-    box.innerHTML = '<div class="card" style="max-width:600px;">' +
-      '<div class="card-header"><h3 class="sub-title">الإعدادات والأمان والنسخ الاحتياطي</h3>' + (!canEdit ? '<span class="badge badge-gold">للاطلاع فقط</span>' : '') + '</div>' +
-      '<form onsubmit="window.saveSettings(event)" style="margin-bottom:1rem;">' +
-        '<div class="form-group" style="margin-bottom:0.6rem;"><label>اسم المنصة</label><input id="gs-name" ' + (!canEdit ? 'disabled' : '') + ' required value="' + esc(state.settings.name) + '"></div>' +
-        '<div class="form-group" style="margin-bottom:0.75rem;"><label>رمز مرور المدير (PIN)</label><input id="gs-pin" ' + (!canEdit ? 'disabled' : '') + ' required minlength="4" value="' + esc(state.settings.pin) + '"></div>' +
-        (canEdit ? '<button type="submit" class="btn btn-primary">حفظ الإعدادات</button>' : '') +
-      '</form>' +
-      '<div class="toolbar" style="padding-top:0.75rem;border-top:1px solid var(--border-color);margin:0;">' +
-        '<button onclick="window.exportJSON()" class="btn btn-outline btn-sm">تصدير نسخة احتياطية JSON</button>' +
-        (canEdit ? '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">استيراد JSON<input type="file" accept=".json" style="display:none;" onchange="window.importJSON(event)"></label>' : '') +
-        (canEdit ? '<button onclick="window.safeResetData()" class="btn btn-danger btn-sm">إصلاح وإعادة ضبط البيانات</button>' : '') +
-      '</div></div>';
-  }
-  window.saveSettings = function(e) {
-    e.preventDefault();
-    state.settings.name = document.getElementById('gs-name').value.trim();
-    state.settings.pin = document.getElementById('gs-pin').value.trim();
-    saveState(); applyBrandHeader(); toast('تم حفظ الإعدادات');
   };
   window.exportJSON = function() {
     var a = document.createElement('a');
@@ -2063,12 +2221,117 @@
     openConfirm('إصلاح وإعادة ضبط البيانات', 'سيتم استعادة البيانات التجريبية النظيفة. هل تريد المتابعة؟', function() {
       state = defaultData(); saveState(); applyTheme(); applyBrandHeader();
       document.getElementById('error-recovery').style.display = 'none';
-      toast('تمت إعادة الضبط بنجاح'); renderApp();
+      toast('تمت إعادة الضبط بنجاح'); renderSidebar(); renderApp();
     });
   };
 
   // =========================================================================
-  // 13. INITIALIZATION
+  // 10. STUDENT PORTAL
+  // =========================================================================
+  function renderStudentPortal(root) {
+    var s = state.students.find(function(x){ return x.id === loggedStudentId; });
+    if (!s) {
+      root.innerHTML = '<div class="card" style="max-width:440px;margin:2rem auto;text-align:center;">' +
+        '<h2 class="section-title" style="margin-bottom:0.5rem;">بوابة الطالب</h2>' +
+        '<p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1.25rem;">أدخل الرمز الذي أرسله لك الشيخ (للدخول أول مرة فقط)</p>' +
+        '<form onsubmit="window.loginStudent(event)">' +
+          '<input id="std-code-in" required placeholder="مثال: MK-101" style="width:100%;text-align:center;font-size:1.2rem;font-weight:800;text-transform:uppercase;margin-bottom:1rem;">' +
+          '<button type="submit" class="btn btn-primary" style="width:100%;padding:0.7rem;">دخول لبوابة الطالب</button>' +
+        '</form>' +
+        '<div style="margin-top:1rem;font-size:0.8rem;color:var(--warn);background:var(--warn-bg);padding:0.6rem;border-radius:10px;">' +
+          'للتجربة السريعة: <strong style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'std-code-in\').value=\'MK-101\'">MK-101</strong> أو <strong style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'std-code-in\').value=\'MK-102\'">MK-102</strong>' +
+        '</div></div>';
+      return;
+    }
+
+    if (studentTab === 'mushaf') { renderMushaf(root); return; }
+
+    var liveHtml = state.sheikhLive.online
+      ? '<div class="live-banner"><div class="pulse-dot"></div><div><div style="font-weight:800;color:#fde68a;">الشيخ دخل الحلقة الآن! (' + esc(state.sheikhLive.time) + ')</div><div style="font-size:0.84rem;">' + esc(state.sheikhLive.msg) + '</div></div></div>'
+      : '';
+
+    var myAtt = [];
+    Object.keys(state.attendance).sort().reverse().forEach(function(d) {
+      if (state.attendance[d][s.id]) myAtt.push(Object.assign({ date: d }, state.attendance[d][s.id]));
+    });
+    var myHw = state.homework.filter(function(h){ return h.studentId === s.id; });
+    var myCerts = state.certs.filter(function(c){ return c.studentId === s.id; });
+    var todayName = getDayName(TODAY);
+    var body = '';
+
+    if (studentTab === 'overview') {
+      body = '<div class="card"><h2 class="section-title">أهلاً بك يا ' + esc(s.name) + '</h2><p style="font-size:0.85rem;color:var(--text-muted);">المعلم: <strong>' + esc(getTeacherName(s.teacherId)) + '</strong></p></div>' +
+        '<div class="card"><div class="card-header"><h3 class="sub-title">جدول حصصي الأسبوعي</h3></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.5rem;text-align:center;">' +
+        DAYS.map(function(d) {
+          var t = s.schedule && s.schedule[d.name];
+          var isT = d.name === todayName;
+          return '<div style="padding:0.7rem;border-radius:12px;border:2px solid ' + (t ? (isT ? 'var(--secondary)' : 'var(--primary)') : 'var(--border-color)') + ';background:' + (t ? (isT ? '#fffbeb' : '#f0fdf4') : '#f9fafb') + ';">' +
+            '<div style="font-weight:800;font-size:0.85rem;">' + d.name + '</div>' +
+            '<div style="font-size:0.8rem;font-weight:700;color:var(--primary);margin-top:4px;">' + (t ? fmtTime(t) : '—') + '</div>' +
+            (t && isT ? '<span class="badge badge-gold" style="margin-top:4px;">حصتك اليوم!</span>' : '') +
+          '</div>';
+        }).join('') + '</div></div>';
+    } else if (studentTab === 'daily') {
+      body = myAtt.map(function(a) {
+        var am = ATT_MAP[a.status] || { label: '—', badge: 'badge-gray' };
+        return '<div class="card"><div class="card-header"><div style="display:flex;gap:0.5rem;align-items:center;"><span style="font-weight:800;">' + a.date + '</span><span class="badge ' + am.badge + '">' + am.label + '</span></div><button onclick="window.printDailyPDF(\'' + s.id + '\',\'' + a.date + '\')" class="btn btn-secondary btn-sm">تقرير PDF</button></div>' +
+          '<div class="grid-3"><div><strong>الحفظ:</strong> ' + esc(a.ng || '—') + ' (' + (a.ns != null ? a.ns : '—') + ')</div><div><strong>المراجعة:</strong> ' + esc(a.rg || '—') + ' (' + (a.rs != null ? a.rs : '—') + ')</div><div><strong>التجويد:</strong> ' + (a.taj != null ? a.taj : '—') + '/10</div></div>' +
+          renderHwBadges(a) + '</div>';
+      }).join('') || '<div class="card" style="text-align:center;">لا توجد تقييمات يومية بعد.</div>';
+    } else if (studentTab === 'monthly') {
+      var st = calcMonthly(s.id, CUR_YEAR, CUR_MONTH);
+      body = '<div class="toolbar" style="justify-content:space-between;"><h2 class="section-title">التقييم الشهري (' + MONTHS_AR[CUR_MONTH-1] + ' ' + CUR_YEAR + ')</h2><button onclick="window.printMonthlyPDF(\'' + s.id + '\',' + CUR_YEAR + ',' + CUR_MONTH + ')" class="btn btn-secondary">تصدير PDF</button></div>' +
+        '<div class="grid-stats">' +
+          '<div class="stat-card"><span class="stat-label">أيام الحضور</span><span class="stat-val">' + st.c.present + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">متوسط الحفظ</span><span class="stat-val">' + st.avgN + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">متوسط المراجعة</span><span class="stat-val">' + st.avgR + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">متوسط التجويد</span><span class="stat-val">' + st.avgT + '/10</span></div>' +
+        '</div>';
+    } else if (studentTab === 'homework') {
+      body = '<div class="card"><div class="card-header"><h2 class="sub-title">الواجبات والتكليفات</h2></div>' +
+        (myHw.map(function(h) {
+          return '<div style="padding:0.75rem;border:1px solid var(--border-color);border-radius:12px;margin-bottom:0.65rem;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
+              '<span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">تاريخ التكليف: ' + h.date + '</span>' +
+              '<button onclick="window.toggleHw(\'' + h.id + '\')" class="btn btn-sm ' + (h.done ? 'btn-primary' : 'btn-outline') + '">' + (h.done ? '✓ تم الإنجاز' : 'تأشير كـ تم الإنجاز') + '</button>' +
+            '</div>' +
+            renderHwBadges(h) +
+            (h.notes ? '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.4rem;">ملاحظات: ' + esc(h.notes) + '</div>' : '') +
+          '</div>';
+        }).join('') || '<p style="text-align:center;color:var(--text-muted);">لا توجد واجبات حالياً.</p>') + '</div>';
+    } else if (studentTab === 'certs') {
+      body = '<div class="grid-2">' + (myCerts.map(function(c) {
+        return '<div class="card" style="border:2px solid var(--secondary);"><span class="badge badge-gold">' + esc(c.type) + '</span><h3 style="margin:0.5rem 0;color:var(--primary);">' + esc(c.title) + '</h3><p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.8rem;">' + esc(c.notes) + '</p><button onclick="window.printCertPDF(\'' + c.id + '\')" class="btn btn-primary btn-sm">طباعة الشهادة (PDF)</button></div>';
+      }).join('') || '<div class="card" style="text-align:center;">لا توجد شهادات بعد.</div>') + '</div>';
+    }
+
+    root.innerHTML = liveHtml + body;
+  }
+
+  window.loginStudent = function(e) {
+    e.preventDefault();
+    var code = document.getElementById('std-code-in').value.trim().toUpperCase();
+    var s = state.students.find(function(x){ return x.code.toUpperCase() === code; });
+    if (!s) return toast('رمز الطالب غير صحيح', 'err');
+    loggedStudentId = s.id;
+    safeStore.set(STD_SESS_KEY, s.id);
+    studentTab = 'overview';
+    toast('أهلاً بك يا ' + s.name);
+    renderSidebar(); renderApp();
+  };
+  window.logoutStudent = function() {
+    loggedStudentId = null;
+    safeStore.del(STD_SESS_KEY);
+    renderSidebar(); renderApp();
+  };
+  window.toggleHw = function(id) {
+    var h = state.homework.find(function(x){ return x.id === id; });
+    if (h) { h.done = !h.done; saveState(); renderApp(); }
+  };
+
+  // =========================================================================
+  // 11. INITIALIZATION
   // =========================================================================
   document.addEventListener('DOMContentLoaded', function() {
     var savedFont = safeStore.get(FONT_KEY);
@@ -2078,7 +2341,7 @@
     loadState();
     applyTheme();
     applyBrandHeader();
-    renderNav();
+    renderSidebar();
     renderApp();
   });
 })();
