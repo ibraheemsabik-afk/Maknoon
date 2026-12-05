@@ -9,7 +9,7 @@
     <!-- Google Fonts: Tajawal (Fallback only when Sultan font is not installed/uploaded) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -152,6 +152,79 @@
         .fa, .fa-solid, .fa-regular, .fa-brands { font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands' !important; }
         .fa-brands { font-family: 'Font Awesome 6 Brands' !important; }
         .live-pulse { animation: pulseRing 2s infinite; }
+
+        /* خط عثمان طه النسخي للمصحف الشريف المدمج */
+        @font-face {
+            font-family: 'UthmanTaha';
+            src: local('KFGQPC Uthman Taha Naskh'),
+                 local('UthmanTN1-Ver10'),
+                 local('Uthman Taha Naskh'),
+                 url('./UthmanTN1-Ver10.otf') format('opentype');
+            font-display: swap;
+        }
+        .mushaf-uthman-text {
+            font-family: 'UthmanTaha', 'Amiri Quran', 'Scheherazade New', serif !important;
+            line-height: 2.35;
+            text-align: justify;
+            text-align-last: center;
+            word-spacing: 2px;
+        }
+        .mushaf-ayah-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sultan', 'Tajawal', sans-serif !important;
+            font-size: 0.52em;
+            color: #92400E;
+            background: #FEF3C7;
+            border: 1.5px solid #D97706;
+            border-radius: 9999px;
+            min-width: 1.85em;
+            height: 1.85em;
+            padding: 0 0.35em;
+            margin: 0 0.25em;
+            vertical-align: middle;
+        }
+        .mushaf-theme-cream {
+            background-color: #FCF8EC !important;
+            color: #1F2937 !important;
+            border-color: #D97706 !important;
+        }
+        .mushaf-theme-white {
+            background-color: #FFFFFF !important;
+            color: #111827 !important;
+            border-color: #CBD5E1 !important;
+        }
+        .mushaf-theme-night {
+            background-color: #0F172A !important;
+            color: #F1F5F9 !important;
+            border-color: #334155 !important;
+        }
+        .mushaf-theme-night .mushaf-ayah-num {
+            background: #1E293B;
+            color: #FCD34D;
+            border-color: #D97706;
+        }
+        /* ألوان أحكام التجويد التفاعلية */
+        .tj-madd-lazim { color: #B91C1C; font-weight: 700; }
+        .tj-madd-wajib { color: #EA580C; font-weight: 700; }
+        .tj-ghunnah { color: #059669; font-weight: 700; }
+        .tj-qalqalah { color: #2563EB; font-weight: 700; }
+        .tj-silent { color: #9CA3AF; }
+        .mushaf-theme-night .tj-madd-lazim { color: #F87171; }
+        .mushaf-theme-night .tj-madd-wajib { color: #FB923C; }
+        .mushaf-theme-night .tj-ghunnah { color: #34D399; }
+        .mushaf-theme-night .tj-qalqalah { color: #60A5FA; }
+        .mushaf-theme-night .tj-silent { color: #64748B; }
+
+        .mushaf-fullscreen-wrap {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 60 !important;
+            overflow-y: auto !important;
+            background: var(--bg-main) !important;
+            padding: 1rem !important;
+        }
 
         /* Print Styles for Clean Arabic PDF & Certificates */
         @media print {
@@ -306,6 +379,29 @@
 
         const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
+        const WEEK_DAYS = [
+            { id: 'sat', jsDay: 6, name: 'السبت', short: 'سبت' },
+            { id: 'sun', jsDay: 0, name: 'الأحد', short: 'أحد' },
+            { id: 'mon', jsDay: 1, name: 'الإثنين', short: 'إثنين' },
+            { id: 'tue', jsDay: 2, name: 'الثلاثاء', short: 'ثلاثاء' },
+            { id: 'wed', jsDay: 3, name: 'الأربعاء', short: 'أربعاء' },
+            { id: 'thu', jsDay: 4, name: 'الخميس', short: 'خميس' },
+            { id: 'fri', jsDay: 5, name: 'الجمعة', short: 'جمعة' }
+        ];
+
+        // 30 Juzs: [juzNumber, madinaStartPage, shamarlyStartPage]
+        const JUZ_PAGES = [
+            [1,1,1],[2,22,19],[3,42,36],[4,62,53],[5,82,70],[6,102,88],[7,121,104],[8,142,122],[9,162,140],[10,182,157],
+            [11,201,173],[12,222,191],[13,242,209],[14,262,226],[15,282,244],[16,302,261],[17,322,278],[18,342,296],[19,362,313],[20,382,330],
+            [21,402,347],[22,422,365],[23,442,382],[24,462,399],[25,482,416],[26,502,434],[27,522,451],[28,542,469],[29,562,486],[30,582,503]
+        ];
+
+        function getDayObjFromDateStr(dateStr) {
+            const d = new Date(dateStr + 'T12:00:00');
+            const jsDay = d.getDay();
+            return WEEK_DAYS.find(w => w.jsDay === jsDay) || WEEK_DAYS[0];
+        }
+
         // 114 Surahs with Madina (604) & Shamarly (522) approximate starting pages
         const SURAHS = [
             [1,'الفاتحة',1,1],[2,'البقرة',2,2],[3,'آل عمران',50,43],[4,'النساء',77,66],[5,'المائدة',106,91],
@@ -354,6 +450,7 @@
             dailyDate: todayStr,
             dailyTrack: 'all',
             dailyTeacher: 'all',
+            dailyOnlyToday: false,
             monthlyStudentId: '',
             monthlyMonth: new Date().getMonth() + 1,
             monthlyYear: new Date().getFullYear(),
@@ -366,9 +463,15 @@
             payMonth: currentMonthStr,
             teacherCalcMonth: currentMonthStr,
             mushafType: 'madina', // 'madina' | 'shamarly'
+            mushafViewMode: 'interactive', // 'interactive' | 'image'
             mushafPageMadina: 1,
-            mushafPageShamarly: 1
+            mushafPageShamarly: 1,
+            mushafFontSize: 28,
+            mushafTheme: 'cream', // 'cream' | 'white' | 'night'
+            mushafFullscreen: false
         };
+
+        const mushafCache = {};
 
         function generateId(prefix = 'id') {
             return `${prefix}_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
@@ -383,6 +486,7 @@
             const t1 = 'tch_1', t2 = 'tch_2', t3 = 'tch_3';
             const s1 = 'std_1', s2 = 'std_2', s3 = 'std_3', s4 = 'std_4', s5 = 'std_5';
             const mKey = currentMonthStr;
+            const todayDayId = getDayObjFromDateStr(todayStr).id;
 
             return {
                 settings: {
@@ -407,11 +511,11 @@
                     { id: t3, name: 'الشيخ محمود حسان', specialty: 'التفسير والمراجعة', tracks: ['tafseer', 'revision'], payType: 'fixed', payValue: 350, currency: 'USD', paidStatus: 'قيد الصرف' }
                 ],
                 students: [
-                    { id: s1, code: 'MK-101', name: 'أحمد محمد علي', phone: '201012345678', teacherId: t1, fee: 600, currency: 'EGP', weeklySessions: 3, tracks: ['hifz_rev', 'tajweed'], notes: 'طالب متميز وسريع الحفظ' },
-                    { id: s2, code: 'MK-102', name: 'سارة خالد العتيبي', phone: '966501234567', teacherId: t2, fee: 300, currency: 'SAR', weeklySessions: 4, tracks: ['hifz_rev', 'tafseer'], notes: 'تلتزم بالورد اليومي بدقة' },
-                    { id: s3, code: 'MK-103', name: 'عمر يوسف إبراهيم', phone: '12025550143', teacherId: t3, fee: 55, currency: 'USD', weeklySessions: 2, tracks: ['qiraat'], notes: 'يقرأ برواية حفص عن عاصم للإجازة' },
-                    { id: s4, code: 'MK-104', name: 'مريم طارق حسن', phone: '4915123456789', teacherId: t2, fee: 45, currency: 'EUR', weeklySessions: 5, tracks: ['revision', 'tajweed'], notes: 'تحتاج تركيزاً في أحكام النون الساكنة' },
-                    { id: s5, code: 'MK-105', name: 'يوسف عبد الله السعيد', phone: '201123456789', teacherId: t1, fee: 500, currency: 'EGP', weeklySessions: 2, tracks: ['tafseer', 'revision'], notes: 'مواظب على دروس التفسير' }
+                    { id: s1, code: 'MK-101', name: 'أحمد محمد علي', phone: '201012345678', teacherId: t1, fee: 600, currency: 'EGP', weeklySessions: 3, scheduleDays: Array.from(new Set([todayDayId, 'sat', 'mon', 'wed'])).slice(0, 3), sessionTime: '05:00 مساءً', tracks: ['hifz_rev', 'tajweed'], notes: 'طالب متميز وسريع الحفظ' },
+                    { id: s2, code: 'MK-102', name: 'سارة خالد العتيبي', phone: '966501234567', teacherId: t2, fee: 300, currency: 'SAR', weeklySessions: 4, scheduleDays: Array.from(new Set([todayDayId, 'sun', 'tue', 'thu'])).slice(0, 4), sessionTime: '06:30 مساءً', tracks: ['hifz_rev', 'tafseer'], notes: 'تلتزم بالورد اليومي بدقة' },
+                    { id: s3, code: 'MK-103', name: 'عمر يوسف إبراهيم', phone: '12025550143', teacherId: t3, fee: 55, currency: 'USD', weeklySessions: 2, scheduleDays: ['sun', 'wed'], sessionTime: '08:00 مساءً', tracks: ['qiraat'], notes: 'يقرأ برواية حفص عن عاصم للإجازة' },
+                    { id: s4, code: 'MK-104', name: 'مريم طارق حسن', phone: '4915123456789', teacherId: t2, fee: 45, currency: 'EUR', weeklySessions: 5, scheduleDays: Array.from(new Set([todayDayId, 'sat', 'sun', 'tue', 'thu'])).slice(0, 5), sessionTime: '04:00 عصراً', tracks: ['revision', 'tajweed'], notes: 'تحتاج تركيزاً في أحكام النون الساكنة' },
+                    { id: s5, code: 'MK-105', name: 'يوسف عبد الله السعيد', phone: '201123456789', teacherId: t1, fee: 500, currency: 'EGP', weeklySessions: 2, scheduleDays: ['mon', 'thu'], sessionTime: '07:00 مساءً', tracks: ['tafseer', 'revision'], notes: 'مواظب على دروس التفسير' }
                 ],
                 attendance: {
                     [todayStr]: {
@@ -477,6 +581,8 @@
                     state.students.forEach((s, idx) => {
                         if (!s.code) s.code = `MK-${101 + idx}`;
                         if (!s.weeklySessions) s.weeklySessions = 2;
+                        if (!Array.isArray(s.scheduleDays)) s.scheduleDays = [];
+                        if (s.sessionTime === undefined) s.sessionTime = '';
                     });
                 } else {
                     state = createSampleData();
@@ -771,6 +877,8 @@
             const presentToday = Object.values(todayAtt).filter(a => a.status === 'present' || a.status === 'late').length;
             const attendanceRate = totalStudents > 0 ? Math.round((presentToday / totalStudents) * 100) : 0;
             const unpaidCount = state.students.filter(s => getStudentPaidForMonth(s.id, currentMonthStr) < Number(s.fee || 0)).length;
+            const todayDayObj = getDayObjFromDateStr(todayStr);
+            const todayScheduledStudents = state.students.filter(s => Array.isArray(s.scheduleDays) && s.scheduleDays.includes(todayDayObj.id));
 
             // Latest evaluations
             const latestEvals = [];
@@ -842,6 +950,42 @@
                         </div>
                         <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-700 flex items-center justify-center text-lg border border-red-200"><i class="fa-solid fa-file-invoice-dollar"></i></div>
                     </div>
+                </div>
+
+                <!-- Today's Scheduled Sessions -->
+                <div class="maknoon-card rounded-3xl p-5 mb-6 border-2 border-gold-300/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-amiri font-bold text-xl text-emeraldDeep-950 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-day text-gold-600"></i> حصص اليوم (${todayDayObj.name})
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-700 text-xs font-bold">${todayScheduledStudents.length} طلاب</span>
+                        </h3>
+                        <button onclick="uiFilters.dailyDate=todayStr; uiFilters.dailyOnlyToday=true; switchAdminTab('daily');" class="px-4 py-1.5 rounded-full emerald-btn text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-clipboard-check ml-1 text-gold-300"></i> تسجيل حضور حصص اليوم
+                        </button>
+                    </div>
+                    ${todayScheduledStudents.length ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${todayScheduledStudents.map(s => {
+                                const rec = todayAtt[s.id];
+                                const stObj = rec && ATTENDANCE_STATUS[rec.status];
+                                return `
+                                    <div class="p-3.5 rounded-2xl bg-white border border-cream-300 flex items-center justify-between gap-2 shadow-xs">
+                                        <div>
+                                            <div class="font-bold text-sm text-emeraldDeep-950">${s.name}</div>
+                                            <div class="text-xs text-gray-500 mt-0.5 flex items-center gap-2">
+                                                <span><i class="fa-regular fa-clock text-gold-600 ml-1"></i>${s.sessionTime || 'وقت مرن'}</span>
+                                                <span>• ${getTeacherName(s.teacherId)}</span>
+                                            </div>
+                                        </div>
+                                        ${stObj
+                                            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${stObj.light}">${stObj.label}</span>`
+                                            : `<button onclick="uiFilters.dailyDate=todayStr; uiFilters.dailyOnlyToday=true; switchAdminTab('daily');" class="px-3 py-1.5 rounded-full bg-emeraldDeep-50 hover:bg-emeraldDeep-100 text-emeraldDeep-800 border border-emeraldDeep-200 text-xs font-bold">تحضير</button>`
+                                        }
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : `<p class="text-xs text-gray-500 bg-cream-100 p-3 rounded-2xl text-center">لا توجد حصص مجدولة ليوم ${todayDayObj.name}.</p>`}
                 </div>
 
                 <!-- 5 Tracks -->
@@ -965,7 +1109,7 @@
                             <thead>
                                 <tr class="bg-cream-200/80 text-emeraldDeep-950 text-xs font-extrabold border-b border-cream-300">
                                     <th class="p-4">الطالب ورمز الدخول</th>
-                                    <th class="p-4">المسارات</th>
+                                    <th class="p-4">المسارات وأيام الحصص</th>
                                     <th class="p-4">المعلم والرسوم</th>
                                     <th class="p-4 text-center">مكافأة / واجب</th>
                                     <th class="p-4 text-center">إجراءات</th>
@@ -974,6 +1118,10 @@
                             <tbody class="divide-y divide-cream-200 text-sm">
                                 ${filtered.map(s => {
                                     const waMsg = encodeURIComponent(`السلام عليكم ${s.name}، أهلاً بك في منصة مكنون لتحفيظ القرآن الكريم.\nرمز الدخول الخاص بك لبوابة الطالب (لأول مرة فقط): ${s.code}`);
+                                    const daysBadges = (s.scheduleDays || []).map(did => {
+                                        const d = WEEK_DAYS.find(w => w.id === did);
+                                        return d ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldDeep-50 text-emeraldDeep-800 border border-emeraldDeep-200">${d.name}</span>` : '';
+                                    }).join('');
                                     return `
                                         <tr class="hover:bg-cream-100/70">
                                             <td class="p-4">
@@ -986,6 +1134,18 @@
                                                     <a href="https://wa.me/${(s.phone||'').replace(/[^0-9]/g,'')}?text=${waMsg}" target="_blank" class="px-2 py-0.5 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold">
                                                         <i class="fa-brands fa-whatsapp"></i> واتساب
                                                     </a>
+                                                </div>
+                                            </td>
+                                            <td class="p-4">
+                                                <div class="flex flex-wrap gap-1 mb-1.5">
+                                                    ${s.tracks.map(tid => {
+                                                        const tr = getTrackObj(tid);
+                                                        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${tr.color}">${tr.name}</span>`;
+                                                    }).join('')}
+                                                </div>
+                                                <div class="flex flex-wrap items-center gap-1">
+                                                    ${daysBadges || '<span class="text-[11px] text-gray-400">لم تُحدد أيام الحصص</span>'}
+                                                    ${s.sessionTime ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-50 text-gold-700 border border-gold-200"><i class="fa-regular fa-clock ml-0.5"></i>${s.sessionTime}</span>` : ''}
                                                 </div>
                                             </td>
                                             <td class="p-4">
@@ -1070,6 +1230,26 @@
                             </select>
                         </div>
                     </div>
+                    <!-- Schedule Days & Session Time -->
+                    <div class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-extrabold text-emeraldDeep-950"><i class="fa-solid fa-calendar-week text-gold-600 ml-1"></i> أيام حصص الطالب الأسبوعية</label>
+                            <input type="text" id="std-session-time" value="${s ? (s.sessionTime || '') : ''}" placeholder="وقت الحصة (مثال: 05:00 مساءً)" class="px-3.5 py-1.5 rounded-full border border-cream-300 bg-white text-xs w-full sm:w-52">
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${WEEK_DAYS.map(d => {
+                                const checked = s && Array.isArray(s.scheduleDays) && s.scheduleDays.includes(d.id);
+                                return `
+                                    <label class="cursor-pointer select-none">
+                                        <input type="checkbox" name="std-days" value="${d.id}" ${checked ? 'checked' : ''} class="peer hidden">
+                                        <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold border border-cream-300 bg-white text-emeraldDeep-900 peer-checked:bg-emeraldDeep-800 peer-checked:text-white peer-checked:border-emeraldDeep-800 transition shadow-xs">
+                                            ${d.name}
+                                        </span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
                     <div>
                         <label class="block text-xs font-bold mb-2">المسارات (اختر واحداً أو أكثر) *</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1094,12 +1274,15 @@
             e.preventDefault();
             const tracks = Array.from(document.querySelectorAll('input[name="std-tracks"]:checked')).map(c => c.value);
             if (!tracks.length) return showToast('اختر مساراً واحداً على الأقل', 'error');
+            const scheduleDays = Array.from(document.querySelectorAll('input[name="std-days"]:checked')).map(c => c.value);
             const data = {
                 name: document.getElementById('std-name').value.trim(),
                 code: document.getElementById('std-code').value.trim().toUpperCase(),
                 phone: document.getElementById('std-phone').value.trim(),
                 teacherId: document.getElementById('std-teacher').value,
-                weeklySessions: Number(document.getElementById('std-ws').value) || 2,
+                weeklySessions: scheduleDays.length || Number(document.getElementById('std-ws').value) || 2,
+                scheduleDays,
+                sessionTime: document.getElementById('std-session-time').value.trim(),
                 fee: Number(document.getElementById('std-fee').value) || 0,
                 currency: document.getElementById('std-curr').value,
                 tracks
@@ -1215,24 +1398,36 @@
         // =========================================================================
         function renderDaily(container) {
             const date = uiFilters.dailyDate;
+            const selectedDayObj = getDayObjFromDateStr(date);
             const dayRecords = state.attendance[date] || {};
             const students = state.students.filter(s => {
                 const matchTrack = uiFilters.dailyTrack === 'all' || s.tracks.includes(uiFilters.dailyTrack);
                 const matchTeacher = uiFilters.dailyTeacher === 'all' || s.teacherId === uiFilters.dailyTeacher;
-                return matchTrack && matchTeacher;
+                const hasSessionToday = Array.isArray(s.scheduleDays) && s.scheduleDays.includes(selectedDayObj.id);
+                const matchDay = !uiFilters.dailyOnlyToday || hasSessionToday;
+                return matchTrack && matchTeacher && matchDay;
             });
 
             container.innerHTML = `
-                <div class="mb-6">
-                    <h2 class="font-amiri font-bold text-3xl text-emeraldDeep-950">الحضور والتقييم اليومي (بالحصة)</h2>
-                    <p class="text-sm text-gray-600 mt-1">تقديرات (ممتاز، جيد جداً، جيد، مقبول) ودرجات منفصلة للحفظ الجديد والمراجعة والتجويد</p>
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-amiri font-bold text-3xl text-emeraldDeep-950">الحضور والتقييم اليومي (بالحصة)</h2>
+                        <p class="text-sm text-gray-600 mt-1">تقديرات (ممتاز، جيد جداً، جيد، مقبول) ودرجات منفصلة للحفظ الجديد والمراجعة والتجويد</p>
+                    </div>
+                    <button onclick="switchAdminTab('quran')" class="px-4 py-2 rounded-full gold-badge text-xs font-bold shadow flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-quran"></i> فتح المصحف الشريف
+                    </button>
                 </div>
 
                 <!-- Filters -->
                 <div class="maknoon-card p-4 rounded-3xl mb-6 flex flex-wrap gap-3 items-center justify-between">
                     <div class="flex flex-wrap gap-2 items-center">
-                        <label class="text-xs font-bold">التاريخ:</label>
+                        <label class="text-xs font-bold">التاريخ (${selectedDayObj.name}):</label>
                         <input type="date" value="${date}" onchange="uiFilters.dailyDate=this.value; renderCurrentView();" class="px-3.5 py-2 rounded-full border border-cream-300 bg-white text-xs font-bold">
+                        <div class="flex bg-cream-200 p-1 rounded-full border border-cream-300">
+                            <button onclick="uiFilters.dailyOnlyToday=true; renderCurrentView();" class="px-3 py-1 rounded-full text-xs font-bold transition ${uiFilters.dailyOnlyToday ? 'emerald-btn shadow' : 'text-emeraldDeep-900'}">طلاب حصص ${selectedDayObj.name} فقط</button>
+                            <button onclick="uiFilters.dailyOnlyToday=false; renderCurrentView();" class="px-3 py-1 rounded-full text-xs font-bold transition ${!uiFilters.dailyOnlyToday ? 'emerald-btn shadow' : 'text-emeraldDeep-900'}">جميع الطلاب</button>
+                        </div>
                         <select onchange="uiFilters.dailyTrack=this.value; renderCurrentView();" class="px-3.5 py-2 rounded-full border border-cream-300 bg-white text-xs">
                             <option value="all">جميع المسارات</option>
                             ${TRACKS.map(t => `<option value="${t.id}" ${uiFilters.dailyTrack===t.id?'selected':''}>${t.name}</option>`).join('')}
@@ -1249,13 +1444,15 @@
                 <div class="space-y-4">
                     ${students.map(s => {
                         const r = dayRecords[s.id] || { status: '', newLesson: '', newRating: '', newScore: '', revision: '', revRating: '', revScore: '', tajweedScore: '', notes: '' };
+                        const hasSession = Array.isArray(s.scheduleDays) && s.scheduleDays.includes(selectedDayObj.id);
                         return `
-                            <div class="maknoon-card rounded-3xl p-5">
+                            <div class="maknoon-card rounded-3xl p-5 ${hasSession ? 'border-gold-400' : ''}">
                                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-cream-200">
                                     <div>
-                                        <h3 class="font-bold text-base text-emeraldDeep-950 flex items-center gap-2">
+                                        <h3 class="font-bold text-base text-emeraldDeep-950 flex flex-wrap items-center gap-2">
                                             ${s.name}
                                             <span class="text-[11px] px-2 py-0.5 rounded-full bg-cream-200 text-gray-700">${s.code}</span>
+                                            ${hasSession ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-700 border border-gold-300 font-bold"><i class="fa-solid fa-calendar-check ml-1"></i>لديه حصة اليوم ${s.sessionTime ? '(' + s.sessionTime + ')' : ''}</span>` : ''}
                                         </h3>
                                         <p class="text-xs text-gray-500">المعلم: ${getTeacherName(s.teacherId)}</p>
                                     </div>
@@ -1339,106 +1536,264 @@
         }
 
         // =========================================================================
-        // 8. TAB: QURAN (MADINA TAJWEED 604 & SHAMARLY 522) - SHARED ADMIN & STUDENT
+        // 8. TAB: QURAN BUILT-IN READER (SHAMARLY UTHMAN TAHA 522 & MADINA TAJWEED 604)
         // =========================================================================
+        function mapShamarlyToMadinaPage(shamarlyPage) {
+            return Math.max(1, Math.min(604, Math.round((shamarlyPage / 522) * 604)));
+        }
+
+        function parseTajweedMarkup(rawText) {
+            if (!rawText) return '';
+            // Parse alquran.cloud tajweed tags like [h:123[ٱ]] or [m[ـٰ]] or [q[ق]]
+            const ruleClassMap = {
+                'm': 'tj-madd-lazim',   // مد لازم
+                'o': 'tj-madd-wajib',   // مد واجب متصل
+                'p': 'tj-madd-wajib',   // مد جائز منفصل / عارض
+                'n': 'tj-madd-wajib',   // مد طبيعي / صلة
+                'g': 'tj-ghunnah',      // غنة
+                'f': 'tj-ghunnah',      // إخفاء
+                'c': 'tj-ghunnah',      // إخفاء شفوي
+                'i': 'tj-ghunnah',      // إقلاب
+                'a': 'tj-ghunnah',      // إدغام بغنة
+                'w': 'tj-ghunnah',      // إدغام شفوي
+                'q': 'tj-qalqalah',     // قلقلة
+                'h': 'tj-silent',       // همزة وصل
+                'l': 'tj-silent',       // لام شمسية
+                's': 'tj-silent',       // حرف صامت
+                'u': 'tj-silent',       // إدغام بلا غنة
+                'd': 'tj-silent'        // إدغام متجانسين
+            };
+            return rawText.replace(/\[([a-z])(?::\d+)?\[([^\]]+)\]/g, (match, code, inner) => {
+                const cls = ruleClassMap[code] || '';
+                return cls ? `<span class="${cls}">${inner}</span>` : inner;
+            });
+        }
+
+        async function loadMushafPageContent(type, pageNum) {
+            const box = document.getElementById('mushaf-interactive-box');
+            if (!box) return;
+            const apiPage = type === 'madina' ? pageNum : mapShamarlyToMadinaPage(pageNum);
+            const edition = type === 'madina' ? 'quran-tajweed' : 'quran-uthmani';
+            const cacheKey = `${edition}_${apiPage}`;
+
+            if (mushafCache[cacheKey]) {
+                renderMushafAyahsIntoBox(box, mushafCache[cacheKey], type, pageNum);
+                return;
+            }
+
+            box.innerHTML = `
+                <div class="py-16 text-center">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl text-gold-600 mb-3"></i>
+                    <p class="text-sm font-bold text-gray-500">جاري تحميل آيات الصفحة ${pageNum}...</p>
+                </div>
+            `;
+
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/page/${apiPage}/${edition}`);
+                const json = await res.json();
+                if (json && json.status === 'OK' && json.data && Array.isArray(json.data.ayahs)) {
+                    mushafCache[cacheKey] = json.data;
+                    renderMushafAyahsIntoBox(box, json.data, type, pageNum);
+                } else {
+                    throw new Error('Invalid API response');
+                }
+            } catch (err) {
+                box.innerHTML = `
+                    <div class="py-12 text-center space-y-3">
+                        <i class="fa-solid fa-wifi text-3xl text-red-500"></i>
+                        <p class="text-sm font-bold text-red-700">تعذر تحميل نص الصفحة حالياً، تأكد من الاتصال بالإنترنت.</p>
+                        <button onclick="loadMushafPageContent('${type}', ${pageNum})" class="px-5 py-2 rounded-full emerald-btn text-xs font-bold">إعادة المحاولة</button>
+                    </div>
+                `;
+            }
+        }
+
+        function renderMushafAyahsIntoBox(box, pageData, type, displayPage) {
+            let html = '';
+            let lastSurah = null;
+            const ayahs = pageData.ayahs || [];
+
+            ayahs.forEach(a => {
+                if (lastSurah !== a.surah.number) {
+                    lastSurah = a.surah.number;
+                    html += `
+                        <div class="my-4 py-2 px-4 rounded-2xl border-2 border-gold-500/60 bg-gold-50/70 text-center">
+                            <span class="font-amiri font-bold text-xl text-emeraldDeep-950">${a.surah.name}</span>
+                        </div>
+                    `;
+                    if (a.numberInSurah === 1 && a.surah.number !== 1 && a.surah.number !== 9) {
+                        html += `<div class="text-center font-bold mb-3 opacity-90" style="font-size:${Math.max(20, uiFilters.mushafFontSize - 2)}px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+                    }
+                }
+                let text = a.text || '';
+                if (a.numberInSurah === 1 && a.surah.number !== 1 && a.surah.number !== 9) {
+                    text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '');
+                }
+                const formatted = type === 'madina' ? parseTajweedMarkup(text) : text;
+                const ayahNumAr = Number(a.numberInSurah).toLocaleString('ar-EG');
+                html += `<span>${formatted}</span><span class="mushaf-ayah-num">${ayahNumAr}</span> `;
+            });
+
+            const firstAyah = ayahs[0];
+            const juzLabel = firstAyah ? `الجزء ${firstAyah.juz}` : '';
+            const surahLabel = firstAyah ? firstAyah.surah.name : '';
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold opacity-75 pb-3 mb-4 border-b border-gold-400/50">
+                    <span>${surahLabel}</span>
+                    <span>${type === 'madina' ? 'مصحف المدينة بالتجويد' : 'مصحف الشمرلي — خط عثمان طه'}</span>
+                    <span>${juzLabel}</span>
+                </div>
+                <div class="mushaf-uthman-text" style="font-size:${uiFilters.mushafFontSize}px;">
+                    ${html}
+                </div>
+                <div class="mt-6 pt-3 border-t border-gold-400/50 text-center text-xs font-extrabold opacity-80">
+                    صفحة ${displayPage} من ${type === 'madina' ? 604 : 522}
+                </div>
+            `;
+        }
+
         function renderQuranTab(container) {
             const isMadina = uiFilters.mushafType === 'madina';
             const maxPage = isMadina ? 604 : 522;
             const currentPage = isMadina ? uiFilters.mushafPageMadina : uiFilters.mushafPageShamarly;
             const paddedPage = String(currentPage).padStart(3, '0');
+            const themeClass = uiFilters.mushafTheme === 'night' ? 'mushaf-theme-night' : (uiFilters.mushafTheme === 'white' ? 'mushaf-theme-white' : 'mushaf-theme-cream');
 
-            // Reliable Mushaf image sources with graceful fallback
-            const madinaImgUrl = `https://www.mp3quran.net/api/quran_pages_tajweed/${paddedPage}.jpg`;
-            const madinaFallbackUrl = `https://quran.ksu.edu.sa/png_big/${currentPage}.png`;
-            const shamarlyImgUrl = `https://www.mp3quran.net/api/quran_pages_shamarly/${paddedPage}.jpg`;
+            const imgUrl = isMadina
+                ? `https://www.mp3quran.net/api/quran_pages_tajweed/${paddedPage}.jpg`
+                : `https://www.mp3quran.net/api/quran_pages_shamarly/${paddedPage}.jpg`;
 
             container.innerHTML = `
-                <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="font-amiri font-bold text-3xl text-emeraldDeep-950">القرآن الكريم</h2>
-                        <p class="text-sm text-gray-600">تصفح مصحف المدينة بعلامات التجويد ومصحف الشمرلي مع حفظ آخر صفحة تلقائياً</p>
-                    </div>
-                    <!-- Mushaf Switcher -->
-                    <div class="flex bg-cream-200 p-1 rounded-full border border-cream-300">
-                        <button onclick="switchMushaf('madina')" class="px-4 py-2 rounded-full text-xs font-bold transition ${isMadina ? 'emerald-btn shadow' : 'text-emeraldDeep-900'}">
-                            مصحف المدينة بالتجويد (604)
-                        </button>
-                        <button onclick="switchMushaf('shamarly')" class="px-4 py-2 rounded-full text-xs font-bold transition ${!isMadina ? 'emerald-btn shadow' : 'text-emeraldDeep-900'}">
-                            مصحف الشمرلي (522)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Controls Bar -->
-                <div class="maknoon-card p-4 rounded-3xl mb-5 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label class="text-xs font-bold text-emeraldDeep-950">الانتقال للسورة:</label>
-                        <select onchange="jumpToSurah(this.value)" class="px-3.5 py-2 rounded-full border border-cream-300 bg-white text-xs font-bold">
-                            ${SURAHS.map(su => {
-                                const p = isMadina ? su[2] : su[3];
-                                return `<option value="${p}" ${currentPage === p ? 'selected' : ''}>${su[0]}. سورة ${su[1]} (ص ${p})</option>`;
-                            }).join('')}
-                        </select>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button onclick="changeMushafPage(-1)" class="px-3.5 py-2 rounded-full bg-cream-200 hover:bg-cream-300 text-emeraldDeep-950 text-xs font-bold">
-                            <i class="fa-solid fa-chevron-right"></i> السابقة
-                        </button>
-                        <div class="flex items-center gap-1">
-                            <span class="text-xs font-bold">صفحة</span>
-                            <input type="number" min="1" max="${maxPage}" value="${currentPage}" onchange="setMushafPage(this.value)" class="w-16 text-center py-1.5 rounded-full border border-gold-400 bg-white text-xs font-extrabold">
-                            <span class="text-xs text-gray-500">/ ${maxPage}</span>
+                <div class="${uiFilters.mushafFullscreen ? 'mushaf-fullscreen-wrap' : ''}">
+                    <div class="max-w-5xl mx-auto">
+                        <!-- Header & Edition Switcher -->
+                        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="font-amiri font-bold text-3xl text-emeraldDeep-950">القرآن الكريم (القارئ المدمج)</h2>
+                                <p class="text-xs text-gray-600">يعمل بالكامل داخل التطبيق بنسختي مصحف المدينة بالتجويد ومصحف الشمرلي بخط عثمان طه</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="flex bg-cream-200 p-1 rounded-full border border-cream-300">
+                                    <button onclick="switchMushaf('madina')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${isMadina ? 'emerald-btn shadow' : 'text-emeraldDeep-900'}">
+                                        المدينة بالتجويد (604)
+                                    </button>
+                                    <button onclick="switchMushaf('shamarly')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${!isMadina ? 'emerald-btn shadow' : 'text-emeraldDeep-900'}">
+                                        الشمرلي — عثمان طه (522)
+                                    </button>
+                                </div>
+                                <button onclick="toggleMushafFullscreen()" class="px-3.5 py-2 rounded-full gold-badge text-xs font-bold shadow">
+                                    <i class="fa-solid ${uiFilters.mushafFullscreen ? 'fa-compress' : 'fa-expand'} ml-1"></i> ${uiFilters.mushafFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة'}
+                                </button>
+                            </div>
                         </div>
-                        <button onclick="changeMushafPage(1)" class="px-3.5 py-2 rounded-full bg-cream-200 hover:bg-cream-300 text-emeraldDeep-950 text-xs font-bold">
-                            التالية <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                    </div>
 
-                    <div class="flex items-center gap-2">
-                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
-                            <i class="fa-solid fa-bookmark ml-1"></i> محفوظة تلقائياً
-                        </span>
-                        <a href="${isMadina ? 'https://quran.ksu.edu.sa/index.php?l=ar#aya=1_1&m=tajweed&qaree=husary&trans=ar_mu' : 'https://app.quranflash.com/book/Shamarly'}" target="_blank" class="px-3.5 py-1.5 rounded-full gold-badge text-xs font-bold shadow-sm">
-                            <i class="fa-solid fa-up-right-from-square ml-1"></i> فتح بنافذة كاملة
-                        </a>
-                    </div>
-                </div>
+                        <!-- Navigation & Reader Controls -->
+                        <div class="maknoon-card p-3.5 rounded-3xl mb-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <select onchange="jumpToSurah(this.value)" class="px-3 py-1.5 rounded-full border border-cream-300 bg-white text-xs font-bold">
+                                        ${SURAHS.map(su => {
+                                            const p = isMadina ? su[2] : su[3];
+                                            return `<option value="${p}" ${currentPage === p ? 'selected' : ''}>${su[0]}. سورة ${su[1]} (ص ${p})</option>`;
+                                        }).join('')}
+                                    </select>
+                                    <select onchange="setMushafPage(this.value)" class="px-3 py-1.5 rounded-full border border-cream-300 bg-white text-xs font-bold">
+                                        <option value="">-- اختر الجزء (30) --</option>
+                                        ${JUZ_PAGES.map(j => {
+                                            const p = isMadina ? j[1] : j[2];
+                                            return `<option value="${p}">الجزء ${j[0]} (ص ${p})</option>`;
+                                        }).join('')}
+                                    </select>
+                                </div>
 
-                ${isMadina ? `
-                    <!-- Tajweed Color Legend -->
-                    <div class="maknoon-card p-3 rounded-2xl mb-4 flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
-                        <span class="text-emeraldDeep-900">دليل ألوان التجويد:</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span> مد لازم (6 حركات)</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span> مد واجب/جائز</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> إخفاء / غنة</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> قلقلة</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-gray-400 inline-block"></span> إدغام / حرف لا يُنطق</span>
-                    </div>
-                ` : ''}
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="changeMushafPage(-1)" class="px-3 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 text-emeraldDeep-950 text-xs font-bold">
+                                        <i class="fa-solid fa-chevron-right"></i> السابقة
+                                    </button>
+                                    <input type="number" min="1" max="${maxPage}" value="${currentPage}" onchange="setMushafPage(this.value)" class="w-16 text-center py-1.5 rounded-full border border-gold-400 bg-white text-xs font-extrabold">
+                                    <span class="text-xs text-gray-500">/ ${maxPage}</span>
+                                    <button onclick="changeMushafPage(1)" class="px-3 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 text-emeraldDeep-950 text-xs font-bold">
+                                        التالية <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                </div>
+                            </div>
 
-                <!-- Mushaf Page Viewer -->
-                <div class="maknoon-card rounded-3xl p-4 md:p-6 flex flex-col items-center justify-center bg-cream-50">
-                    <div class="w-full max-w-2xl border-4 border-double border-gold-500/60 rounded-2xl overflow-hidden bg-white shadow-inner p-2 text-center">
-                        <img id="mushaf-page-img"
-                             src="${isMadina ? madinaImgUrl : shamarlyImgUrl}"
-                             alt="صفحة ${currentPage} من المصحف"
-                             onerror="this.onerror=null; this.src='${isMadina ? madinaFallbackUrl : madinaFallbackUrl}'; document.getElementById('mushaf-fallback-note').classList.remove('hidden');"
-                             class="w-full h-auto mx-auto rounded-xl object-contain max-h-[75vh]">
-                        <div id="mushaf-fallback-note" class="hidden mt-3 p-3 rounded-xl bg-gold-50 border border-gold-200 text-xs text-gold-800">
-                            في حال عدم ظهور طبعة ${isMadina ? 'التجويد' : 'الشمرلي'} مباشرة، يمكنك فتح المصحف الكامل عبر الرابط المباشر:
-                            <a href="${isMadina ? 'https://quran.ksu.edu.sa/index.php?l=ar#aya=1_1&m=tajweed' : 'https://app.quranflash.com/book/Shamarly'}" target="_blank" class="underline font-bold mr-1">اضغط هنا لفتح المصحف</a>
+                            <!-- Display Mode, Font Size & Reading Themes -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cream-200">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[11px] font-bold text-gray-500">العرض:</span>
+                                    <button onclick="uiFilters.mushafViewMode='interactive'; renderCurrentView();" class="px-3 py-1 rounded-full text-xs font-bold border ${uiFilters.mushafViewMode==='interactive' ? 'emerald-btn border-transparent' : 'bg-white border-cream-300'}">نص تفاعلي</button>
+                                    <button onclick="uiFilters.mushafViewMode='image'; renderCurrentView();" class="px-3 py-1 rounded-full text-xs font-bold border ${uiFilters.mushafViewMode==='image' ? 'emerald-btn border-transparent' : 'bg-white border-cream-300'}">صفحة مصوّرة</button>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${uiFilters.mushafViewMode === 'interactive' ? `
+                                        <div class="flex items-center gap-1 bg-cream-100 px-2 py-1 rounded-full border border-cream-300">
+                                            <button onclick="changeMushafFontSize(-2)" class="w-6 h-6 rounded-full bg-white text-xs font-bold shadow-xs">-</button>
+                                            <span class="text-[11px] font-bold px-1">${uiFilters.mushafFontSize}px</span>
+                                            <button onclick="changeMushafFontSize(2)" class="w-6 h-6 rounded-full bg-white text-xs font-bold shadow-xs">+</button>
+                                        </div>
+                                        <div class="flex items-center gap-1">
+                                            <button onclick="uiFilters.mushafTheme='cream'; renderCurrentView();" title="ورقي كريمي" class="w-6 h-6 rounded-full bg-[#FCF8EC] border-2 ${uiFilters.mushafTheme==='cream'?'border-gold-600 scale-110':'border-gray-300'}"></button>
+                                            <button onclick="uiFilters.mushafTheme='white'; renderCurrentView();" title="أبيض نقي" class="w-6 h-6 rounded-full bg-white border-2 ${uiFilters.mushafTheme==='white'?'border-gold-600 scale-110':'border-gray-300'}"></button>
+                                            <button onclick="uiFilters.mushafTheme='night'; renderCurrentView();" title="وضع ليلي" class="w-6 h-6 rounded-full bg-slate-900 border-2 ${uiFilters.mushafTheme==='night'?'border-gold-400 scale-110':'border-gray-400'}"></button>
+                                        </div>
+                                    ` : ''}
+                                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                                        <i class="fa-solid fa-bookmark ml-1"></i> محفوظة
+                                    </span>
+                                </div>
+                            </div>
                         </div>
+
+                        <!-- Mushaf Content Container -->
+                        <div class="rounded-3xl border-4 border-double p-5 md:p-8 shadow-lg transition-colors ${themeClass}">
+                            ${uiFilters.mushafViewMode === 'interactive' ? `
+                                <div id="mushaf-interactive-box"></div>
+                            ` : `
+                                <div class="text-center">
+                                    <img src="${imgUrl}" alt="صفحة ${currentPage}"
+                                         onerror="this.onerror=null; uiFilters.mushafViewMode='interactive'; showToast('تم التحويل تلقائياً للعرض النصي التفاعلي داخل التطبيق','info'); renderCurrentView();"
+                                         class="w-full max-w-2xl h-auto mx-auto rounded-xl object-contain max-h-[75vh]">
+                                </div>
+                            `}
+                        </div>
+
+                        ${isMadina ? `
+                            <!-- Tajweed Color Legend -->
+                            <div class="maknoon-card p-3 rounded-2xl mt-4 flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+                                <span class="text-emeraldDeep-900">دليل ألوان التجويد:</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-red-700 inline-block"></span> مد لازم (6 حركات)</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-orange-600 inline-block"></span> مد واجب / جائز</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> غنة / إخفاء / إقلاب</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> قلقلة</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-gray-400 inline-block"></span> همزة وصل / لا يُنطق</span>
+                            </div>
+                        ` : ''}
                     </div>
                 </div>
             `;
+
+            if (uiFilters.mushafViewMode === 'interactive') {
+                loadMushafPageContent(uiFilters.mushafType, currentPage);
+            }
         }
 
         function switchMushaf(type) {
             uiFilters.mushafType = type;
             renderCurrentView();
         }
+        function changeMushafFontSize(delta) {
+            uiFilters.mushafFontSize = Math.max(18, Math.min(44, uiFilters.mushafFontSize + delta));
+            renderCurrentView();
+        }
+        function toggleMushafFullscreen() {
+            uiFilters.mushafFullscreen = !uiFilters.mushafFullscreen;
+            renderCurrentView();
+        }
         function setMushafPage(val) {
+            if (!val) return;
             const isMadina = uiFilters.mushafType === 'madina';
             const max = isMadina ? 604 : 522;
             const p = Math.max(1, Math.min(max, Number(val) || 1));
@@ -1529,11 +1884,39 @@
             let contentHTML = '';
 
             if (studentTab === 'overview') {
+                const todayDayId = getDayObjFromDateStr(todayStr).id;
+                const myDays = Array.isArray(student.scheduleDays) ? student.scheduleDays : [];
                 contentHTML = `
                     <div class="maknoon-card rounded-3xl p-6 mb-6">
                         <h2 class="font-amiri font-bold text-2xl text-emeraldDeep-950">أهلاً بك يا ${student.name}</h2>
                         <p class="text-xs text-gray-600 mt-1">المعلم المسؤول: <strong>${getTeacherName(student.teacherId)}</strong> | المسارات: ${student.tracks.map(t => getTrackObj(t).name).join(' ، ')}</p>
                     </div>
+
+                    <!-- Student Weekly Schedule -->
+                    <div class="maknoon-card rounded-3xl p-5 mb-6 border-2 border-gold-300/70">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-amiri font-bold text-xl text-emeraldDeep-950 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-week text-gold-600"></i> جدول حصصي الأسبوعي
+                            </h3>
+                            ${student.sessionTime ? `<span class="px-3 py-1 rounded-full bg-gold-100 text-gold-700 text-xs font-bold"><i class="fa-regular fa-clock ml-1"></i> وقت الحصة: ${student.sessionTime}</span>` : ''}
+                        </div>
+                        <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center">
+                            ${WEEK_DAYS.map(d => {
+                                const hasClass = myDays.includes(d.id);
+                                const isToday = d.id === todayDayId;
+                                return `
+                                    <div class="p-2 sm:p-3 rounded-2xl border transition ${hasClass ? (isToday ? 'gold-badge border-gold-600 shadow-md scale-105' : 'bg-emeraldDeep-50 border-emeraldDeep-300 text-emeraldDeep-900') : 'bg-cream-100/60 border-cream-200 text-gray-400'}">
+                                        <div class="text-[11px] sm:text-xs font-extrabold">${d.name}</div>
+                                        <div class="mt-1 text-sm">
+                                            ${hasClass ? '<i class="fa-solid fa-book-quran"></i>' : '<i class="fa-solid fa-minus text-[10px]"></i>'}
+                                        </div>
+                                        ${isToday && hasClass ? '<div class="text-[9px] font-bold mt-0.5">حصتك اليوم!</div>' : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                         <div onclick="switchStudentTab('attendance')" class="maknoon-card p-4 rounded-2xl cursor-pointer hover:border-emerald-500 text-center">
                             <div class="text-xs text-gray-500 font-bold">سجل الحصص</div>
