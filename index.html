@@ -1,0 +1,2257 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية مكنون | لتحفيظ وتعليم القرآن الكريم</title>
+
+    <!-- Google Fonts: Amiri (Ornate Calligraphy) & Tajawal (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- html2pdf.js for Arabic PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#FFFDF9',
+                            100: '#FAF6F0',
+                            200: '#F4ECE1',
+                            300: '#EADCC9',
+                        },
+                        umber: {
+                            900: '#4A281A',
+                            800: '#5C3422',
+                            700: '#6F402B',
+                        },
+                        terra: {
+                            700: '#7A3B22',
+                            600: '#8C472B',
+                            500: '#A85D3B',
+                            400: '#C07450',
+                            100: '#F7E7DF',
+                        },
+                        ochre: {
+                            700: '#946B2D',
+                            600: '#B08440',
+                            500: '#C49A52',
+                            400: '#D6B270',
+                            300: '#E5CFA0',
+                            200: '#D9C3A3',
+                            100: '#FBF4E4',
+                        },
+                        taupe: {
+                            600: '#635549',
+                            500: '#7A6A5C',
+                            400: '#9B8B7D',
+                        },
+                        status: {
+                            present: '#2F6F4E',
+                            absent: '#9E332B',
+                            excused: '#B87D28',
+                            late: '#C25E28',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FAF6F0 0%, #F4ECE1 100%);
+            color: #4A281A;
+            background-attachment: fixed;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Subtle Islamic Parchment Watermark */
+        .parchment-bg {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(rgba(196, 154, 82, 0.12) 1.5px, transparent 1.5px),
+                radial-gradient(rgba(140, 71, 43, 0.06) 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Maknoon Warm Card */
+        .maknoon-card {
+            background-color: #FFFDF9;
+            border: 1px solid #D9C3A3;
+            box-shadow: 0 6px 24px -8px rgba(92, 52, 34, 0.08);
+        }
+
+        /* Maknoon Sidebar Pattern */
+        .maknoon-sidebar {
+            background: linear-gradient(180deg, #4A281A 0%, #5C3422 55%, #4A281A 100%);
+            background-image:
+                radial-gradient(rgba(229, 207, 160, 0.10) 1px, transparent 1px),
+                linear-gradient(180deg, #4A281A 0%, #5C3422 55%, #4A281A 100%);
+            background-size: 22px 22px, 100% 100%;
+        }
+
+        /* Double-Ringed Circular Medallion (Inspired by 1-10 badges in Maknoon image) */
+        .medallion-terra {
+            background: radial-gradient(circle at 30% 30%, #C07450 0%, #8C472B 60%, #5C3422 100%);
+            box-shadow: 0 0 0 3px #FFFDF9, 0 0 0 4.5px #C49A52, 0 4px 10px rgba(92, 52, 34, 0.25);
+            color: #FFFDF9;
+        }
+
+        .medallion-gold {
+            background: radial-gradient(circle at 30% 30%, #E5CFA0 0%, #C49A52 55%, #946B2D 100%);
+            box-shadow: 0 0 0 3px #FFFDF9, 0 0 0 4.5px #8C472B, 0 4px 10px rgba(148, 107, 45, 0.25);
+            color: #4A281A;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4ECE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C49A52;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8C472B;
+        }
+
+        /* Print Styles for Guaranteed Clean Arabic PDF */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+                background: #FFFDF9 !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden parchment-bg">
+
+    <!-- Mobile Top Header -->
+    <header class="md:hidden maknoon-sidebar text-ivory-50 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md no-print border-b border-ochre-500/40">
+        <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-umber-900/70 hover:bg-terra-600 text-ochre-300 border border-ochre-500/30">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-book-quran text-ochre-400 text-xl"></i>
+                <span class="font-amiri font-bold text-xl tracking-wide text-ivory-50">أكاديمية مكنون</span>
+            </div>
+        </div>
+        <button onclick="switchTab('director')" class="p-2 rounded-xl bg-umber-900/70 text-ochre-300 border border-ochre-500/30 text-sm flex items-center gap-1">
+            <i class="fa-solid fa-shield-halved"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-umber-900/50 backdrop-blur-xs z-30 hidden md:hidden no-print"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="maknoon-sidebar text-ivory-50 w-72 flex-shrink-0 fixed md:sticky top-0 right-0 h-screen z-40 transform translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-2xl no-print border-l border-ochre-500/30">
+        <div class="p-5 overflow-y-auto">
+            <!-- Brand Header -->
+            <div class="flex items-center justify-between mb-7 pb-5 border-b border-ochre-500/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full medallion-gold flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-book-quran text-xl text-umber-900"></i>
+                    </div>
+                    <div>
+                        <h1 id="sidebar-academy-name" class="font-amiri font-bold text-2xl text-ochre-300 leading-none">أكاديمية مكنون</h1>
+                        <p class="text-[11px] text-ivory-200/80 mt-1">لتحفيظ وتعليم القرآن الكريم</p>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="md:hidden text-ochre-300 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="space-y-1.5" id="nav-links">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm font-bold transition-all">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>لوحة التحكم الرئيسية</span>
+                </button>
+                <button onclick="switchTab('students')" data-tab="students" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm font-bold transition-all">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span>الطلاب والمسارات والحصص</span>
+                </button>
+                <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm font-bold transition-all">
+                    <i class="fa-solid fa-clipboard-user w-5 text-center"></i>
+                    <span>الحضور والتقييم اليومي</span>
+                </button>
+                <button onclick="switchTab('monthly')" data-tab="monthly" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm font-bold transition-all">
+                    <i class="fa-solid fa-file-pdf w-5 text-center"></i>
+                    <span>التقييم الشهري وتقارير PDF</span>
+                </button>
+                <button onclick="switchTab('fees')" data-tab="fees" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-full text-sm font-bold transition-all">
+                    <i class="fa-solid fa-money-bill-wave w-5 text-center"></i>
+                    <span>الرسوم الشهرية للطلاب</span>
+                </button>
+
+                <div class="pt-4 mt-4 border-t border-ochre-500/30">
+                    <button onclick="switchTab('director')" data-tab="director" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-full text-sm font-bold transition-all border border-ochre-500/40 bg-umber-900/50 hover:bg-terra-600/60">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-user-shield w-5 text-center text-ochre-400"></i>
+                            <span class="text-ochre-100">بوابة مدير المؤسسة</span>
+                        </div>
+                        <i id="director-lock-icon" class="fa-solid fa-lock text-xs text-ochre-400"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Backup & Restore Footer -->
+        <div class="p-4 border-t border-ochre-500/30 bg-umber-900/60">
+            <p class="text-xs text-ochre-300/90 mb-2.5 font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-database text-ochre-400"></i> النسخ الاحتياطي للبيانات
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="exportBackupJSON()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-umber-800 hover:bg-terra-600 border border-ochre-500/30 text-xs font-bold text-ivory-50 transition">
+                    <i class="fa-solid fa-download text-ochre-400"></i> تصدير
+                </button>
+                <label class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-umber-800 hover:bg-terra-600 border border-ochre-500/30 text-xs font-bold text-ivory-50 transition cursor-pointer">
+                    <i class="fa-solid fa-upload text-ochre-400"></i> استيراد
+                    <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+                </label>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 md:p-7 overflow-y-auto no-print">
+        <div id="app-content" class="max-w-7xl mx-auto">
+            <!-- Dynamic Tab Content Rendered Here -->
+        </div>
+    </main>
+
+    <!-- Reusable Modal Backdrop -->
+    <div id="modal-container" class="fixed inset-0 bg-umber-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div id="modal-box" class="bg-ivory-50 rounded-3xl shadow-2xl border border-ochre-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden transform transition-all">
+            <div class="px-6 py-4 maknoon-sidebar text-ivory-50 flex items-center justify-between border-b border-ochre-500/40">
+                <h3 id="modal-title" class="font-amiri font-bold text-xl flex items-center gap-2 text-ochre-300"></h3>
+                <button onclick="closeModal()" class="text-ochre-300 hover:text-white p-1.5 rounded-full hover:bg-umber-900/60 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto flex-1"></div>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog Modal (Replaces window.confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-umber-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-ivory-50 rounded-3xl shadow-2xl border border-ochre-200 w-full max-w-md p-6 text-center">
+            <div class="w-14 h-14 rounded-full bg-red-100 text-status-absent flex items-center justify-center mx-auto mb-4 text-2xl border border-red-200">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="font-amiri font-bold text-xl text-umber-900 mb-2">تأكيد الإجراء</h3>
+            <p id="confirm-message" class="text-sm text-taupe-600 mb-6"></p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="confirm-yes-btn" class="px-6 py-2.5 rounded-full bg-status-absent hover:opacity-90 text-white font-bold text-sm transition shadow">نعم، متأكد</button>
+                <button onclick="closeConfirm()" class="px-6 py-2.5 rounded-full bg-ivory-200 hover:bg-ivory-300 text-umber-900 font-bold text-sm transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- Hidden Print Area for Clean Arabic PDF / Print -->
+    <div id="print-area" class="hidden"></div>
+
+    <script>
+        // =========================================================================
+        // 1. INLINE SVG ARABESQUE CORNER ORNAMENTS (MAKNOON IDENTITY)
+        // =========================================================================
+        function cornerOrnamentSVG(position = 'top-right', size = 64) {
+            const transforms = {
+                'top-right': 'scale(1, 1)',
+                'top-left': 'scale(-1, 1)',
+                'bottom-right': 'scale(1, -1)',
+                'bottom-left': 'scale(-1, -1)'
+            };
+            const posClasses = {
+                'top-right': 'top-0 right-0',
+                'top-left': 'top-0 left-0',
+                'bottom-right': 'bottom-0 right-0',
+                'bottom-left': 'bottom-0 left-0'
+            };
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+                     class="pointer-events-none select-none absolute ${posClasses[position]} opacity-85"
+                     style="transform: ${transforms[position]};">
+                    <path d="M98 2H40C52 10 60 18 68 30C78 22 88 14 98 2Z" fill="#C49A52" fill-opacity="0.25"/>
+                    <path d="M98 2V60C90 48 82 40 70 32C78 22 86 12 98 2Z" fill="#8C472B" fill-opacity="0.22"/>
+                    <path d="M96 4C78 4 64 10 52 22C42 32 38 42 34 52C44 46 54 42 64 34C74 26 84 16 96 4Z" stroke="#8C472B" stroke-width="1.8" fill="none"/>
+                    <path d="M96 4C96 22 90 36 78 48C68 58 58 62 48 66C54 56 58 46 66 36C74 26 84 16 96 4Z" stroke="#C49A52" stroke-width="1.8" fill="none"/>
+                    <circle cx="82" cy="18" r="4.5" fill="#8C472B"/>
+                    <circle cx="82" cy="18" r="2" fill="#E5CFA0"/>
+                    <circle cx="63" cy="15" r="2.5" fill="#C49A52"/>
+                    <circle cx="85" cy="37" r="2.5" fill="#C49A52"/>
+                    <path d="M96 4H15" stroke="#C49A52" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <path d="M96 4V85" stroke="#C49A52" stroke-width="1.2" stroke-dasharray="3 3"/>
+                </svg>
+            `;
+        }
+
+        function toArabicDigits(num) {
+            const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/\d/g, d => map[Number(d)]);
+        }
+
+        function formatWeeklySessionsLabel(count) {
+            const n = Number(count) || 2;
+            if (n === 1) return 'حصة واحدة أسبوعياً';
+            if (n === 2) return 'حصتان أسبوعياً';
+            if (n >= 3 && n <= 10) return `${toArabicDigits(n)} حصص أسبوعياً`;
+            return `${toArabicDigits(n)} حصة أسبوعياً`;
+        }
+
+        // =========================================================================
+        // 2. CONSTANTS & CONFIGURATION
+        // =========================================================================
+        const STORAGE_KEY = 'maknoon_quran_academy_v2';
+
+        const TRACKS = [
+            { id: 'tafseer', name: 'مسار التفسير', icon: 'fa-book-open', color: 'bg-ochre-100 text-umber-900 border-ochre-300' },
+            { id: 'tajweed', name: 'مسار متون التجويد', icon: 'fa-feather-pointed', color: 'bg-terra-100 text-terra-700 border-terra-400/40' },
+            { id: 'qiraat', name: 'مسار القراءات والإجازات', icon: 'fa-award', color: 'bg-amber-100/80 text-umber-900 border-ochre-400' },
+            { id: 'hifz_rev', name: 'مسار الحفظ والمراجعة', icon: 'fa-book-quran', color: 'bg-emerald-50 text-status-present border-emerald-200' },
+            { id: 'revision', name: 'مسار المراجعة', icon: 'fa-rotate', color: 'bg-stone-100 text-umber-800 border-stone-300' }
+        ];
+
+        const CURRENCIES = {
+            EGP: { code: 'EGP', name: 'جنيه مصري', symbol: 'ج.م' },
+            USD: { code: 'USD', name: 'دولار أمريكي', symbol: '$' },
+            EUR: { code: 'EUR', name: 'يورو', symbol: '€' },
+            SAR: { code: 'SAR', name: 'ريال سعودي', symbol: 'ر.س' }
+        };
+
+        const PAYMENT_METHODS = [
+            'تحويل بنكي',
+            'فودافون كاش',
+            'إنستا باي',
+            'نقدي',
+            'بطاقة بنكية',
+            'ويسترن يونيون / باي بال'
+        ];
+
+        const ATTENDANCE_STATUS = {
+            present: { label: 'حاضر', bg: 'bg-status-present', light: 'bg-emerald-50 text-status-present border-emerald-200', icon: 'fa-check' },
+            absent: { label: 'غائب', bg: 'bg-status-absent', light: 'bg-red-50 text-status-absent border-red-200', icon: 'fa-xmark' },
+            excused: { label: 'مستأذن', bg: 'bg-status-excused', light: 'bg-amber-50 text-status-excused border-amber-200', icon: 'fa-envelope-open-text' },
+            late: { label: 'متأخر', bg: 'bg-status-late', light: 'bg-orange-50 text-status-late border-orange-200', icon: 'fa-clock' }
+        };
+
+        const MONTHS_AR = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT & SAMPLE DATA
+        // =========================================================================
+        let state = null;
+        let currentTab = 'dashboard';
+        let directorUnlocked = false;
+        let directorSubTab = 'teachers'; // 'teachers' | 'payments' | 'settings'
+
+        const todayStr = new Date().toISOString().split('T')[0];
+        const currentMonthStr = todayStr.slice(0, 7);
+
+        let uiFilters = {
+            studentSearch: '',
+            studentTrack: 'all',
+            studentTeacher: 'all',
+            dailyDate: todayStr,
+            dailyTrack: 'all',
+            dailyTeacher: 'all',
+            monthlyStudentId: '',
+            monthlyMonth: new Date().getMonth() + 1,
+            monthlyYear: new Date().getFullYear(),
+            feesMonth: new Date().getMonth() + 1,
+            feesYear: new Date().getFullYear(),
+            payCurrency: 'all',
+            payMethod: 'all',
+            payType: 'all',
+            paySearch: '',
+            payMonth: currentMonthStr,
+            teacherCalcMonth: currentMonthStr
+        };
+
+        function generateId(prefix = 'id') {
+            return `${prefix}_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+        }
+
+        function createSampleData() {
+            const t1 = 'tch_1', t2 = 'tch_2', t3 = 'tch_3';
+            const s1 = 'std_1', s2 = 'std_2', s3 = 'std_3', s4 = 'std_4', s5 = 'std_5';
+            const mKey = currentMonthStr;
+
+            return {
+                settings: {
+                    pin: '1234',
+                    academyName: 'أكاديمية مكنون لتحفيظ وتعليم القرآن الكريم'
+                },
+                teachers: [
+                    { id: t1, name: 'الشيخ عبد الرحمن المنشاوي', specialty: 'القراءات والإجازات والحفظ', payType: 'percentage', payValue: 60, currency: 'EGP' },
+                    { id: t2, name: 'الأستاذة فاطمة الزهراء', specialty: 'الحفظ والمراجعة ومتون التجويد', payType: 'percentage', payValue: 55, currency: 'SAR' },
+                    { id: t3, name: 'الشيخ محمود حسان', specialty: 'التفسير والمراجعة', payType: 'fixed', payValue: 350, currency: 'USD' }
+                ],
+                students: [
+                    { id: s1, name: 'أحمد محمد علي', phone: '01012345678', teacherId: t1, fee: 600, currency: 'EGP', weeklySessions: 3, tracks: ['hifz_rev', 'tajweed'], notes: 'طالب متميز وسريع الحفظ' },
+                    { id: s2, name: 'سارة خالد العتيبي', phone: '+966501234567', teacherId: t2, fee: 300, currency: 'SAR', weeklySessions: 4, tracks: ['hifz_rev', 'tafseer'], notes: 'تلتزم بالورد اليومي بدقة' },
+                    { id: s3, name: 'عمر يوسف إبراهيم', phone: '+12025550143', teacherId: t3, fee: 55, currency: 'USD', weeklySessions: 2, tracks: ['qiraat'], notes: 'يقرأ برواية حفص عن عاصم للإجازة' },
+                    { id: s4, name: 'مريم طارق حسن', phone: '+4915123456789', teacherId: t2, fee: 45, currency: 'EUR', weeklySessions: 5, tracks: ['revision', 'tajweed'], notes: 'تحتاج تركيزاً في أحكام النون الساكنة' },
+                    { id: s5, name: 'يوسف عبد الله السعيد', phone: '01123456789', teacherId: t1, fee: 500, currency: 'EGP', weeklySessions: 2, tracks: ['tafseer', 'revision'], notes: 'مواظب على دروس التفسير' }
+                ],
+                attendance: {
+                    [todayStr]: {
+                        [s1]: { status: 'present', newLesson: 'سورة البقرة (1-20)', revision: 'جزء عمّ كاملاً', score: 96, notes: 'أداء ممتاز وتجويد منضبط' },
+                        [s2]: { status: 'present', newLesson: 'سورة آل عمران (15-30)', revision: 'سورة البقرة (الربع الأخير)', score: 92, notes: 'حفظ متقن ما شاء الله' },
+                        [s3]: { status: 'late', newLesson: 'أصول رواية ورش', revision: 'سورة الفاتحة والبقرة', score: 85, notes: 'تأخر 10 دقائق عن الموعد' },
+                        [s4]: { status: 'excused', newLesson: '-', revision: '-', score: '', notes: 'استئذان لظرف عائلي' },
+                        [s5]: { status: 'absent', newLesson: '-', revision: '-', score: '', notes: 'لم يحضر بدون عذر' }
+                    }
+                },
+                monthlyEvals: {
+                    [`${s1}_${mKey}`]: { examScore: 95, commitment: 'ممتاز', notes: 'أتم حفظ ربعين بإتقان شديد، نوصي بالبدء في متن تحفة الأطفال الشهر القادم.' }
+                },
+                payments: [
+                    { id: 'pay_1', date: todayStr, type: 'income', studentId: s1, monthKey: mKey, title: 'رسوم شهرية - أحمد محمد علي', amount: 600, currency: 'EGP', method: 'إنستا باي', notes: 'دفعة كاملة' },
+                    { id: 'pay_2', date: todayStr, type: 'income', studentId: s2, monthKey: mKey, title: 'رسوم شهرية - سارة خالد العتيبي', amount: 300, currency: 'SAR', method: 'تحويل بنكي', notes: 'بنك الراجحي' },
+                    { id: 'pay_3', date: todayStr, type: 'income', studentId: s3, monthKey: mKey, title: 'رسوم شهرية - عمر يوسف إبراهيم', amount: 55, currency: 'USD', method: 'ويسترن يونيون / باي بال', notes: '' },
+                    { id: 'pay_4', date: todayStr, type: 'income', studentId: s4, monthKey: mKey, title: 'رسوم شهرية - مريم طارق حسن', amount: 25, currency: 'EUR', method: 'بطاقة بنكية', notes: 'دفعة جزئية' },
+                    { id: 'pay_5', date: todayStr, type: 'expense', teacherId: t1, monthKey: mKey, title: 'مستحقات المعلم - الشيخ عبد الرحمن المنشاوي', amount: 360, currency: 'EGP', method: 'فودافون كاش', notes: 'نسبة 60% من رسوم الطلاب' }
+                ]
+            };
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    state = JSON.parse(saved);
+                    if (!state.settings) state.settings = { pin: '1234', academyName: 'أكاديمية مكنون لتحفيظ وتعليم القرآن الكريم' };
+                    if (!state.teachers) state.teachers = [];
+                    if (!state.students) state.students = [];
+                    state.students.forEach(s => {
+                        if (!s.weeklySessions) s.weeklySessions = 2;
+                    });
+                    if (!state.attendance) state.attendance = {};
+                    if (!state.monthlyEvals) state.monthlyEvals = {};
+                    if (!state.payments) state.payments = [];
+                } else {
+                    state = createSampleData();
+                    saveState();
+                }
+            } catch (e) {
+                state = createSampleData();
+            }
+            if (!uiFilters.monthlyStudentId && state.students.length > 0) {
+                uiFilters.monthlyStudentId = state.students[0].id;
+            }
+            updateBrandHeader();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                updateBrandHeader();
+            } catch (e) {
+                showToast('حدث خطأ أثناء حفظ البيانات محلياً', 'error');
+            }
+        }
+
+        function updateBrandHeader() {
+            const el = document.getElementById('sidebar-academy-name');
+            if (el && state && state.settings) {
+                const shortName = state.settings.academyName.split('لتحفيظ')[0].trim() || state.settings.academyName;
+                el.textContent = shortName;
+            }
+        }
+
+        // =========================================================================
+        // 4. UI UTILITIES (TOASTS, MODALS, CONFIRM, HELPERS)
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success' ? 'bg-umber-800 text-ivory-50 border-ochre-400' :
+                           type === 'error' ? 'bg-status-absent text-white border-red-300' :
+                           'bg-ochre-600 text-white border-ochre-300';
+            const icon = type === 'success' ? 'fa-circle-check text-ochre-300' : type === 'error' ? 'fa-circle-xmark' : 'fa-circle-info';
+
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-full shadow-xl border text-sm font-bold transform transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function openModal(title, htmlContent, maxWidth = 'max-w-2xl') {
+            const container = document.getElementById('modal-container');
+            const box = document.getElementById('modal-box');
+            box.className = `bg-ivory-50 rounded-3xl shadow-2xl border border-ochre-200 w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden transform transition-all`;
+            document.getElementById('modal-title').innerHTML = title;
+            document.getElementById('modal-body').innerHTML = htmlContent;
+            container.classList.remove('hidden');
+            container.classList.add('flex');
+        }
+
+        function closeModal() {
+            const container = document.getElementById('modal-container');
+            container.classList.add('hidden');
+            container.classList.remove('flex');
+        }
+
+        let confirmCallback = null;
+        function openConfirm(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirm() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirm();
+        });
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isHidden = sidebar.classList.contains('translate-x-full');
+            if (isHidden) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function getTeacherName(teacherId) {
+            const t = state.teachers.find(x => x.id === teacherId);
+            return t ? t.name : 'غير محدد';
+        }
+
+        function getTrackObj(trackId) {
+            return TRACKS.find(t => t.id === trackId) || { name: trackId, color: 'bg-ivory-200 text-umber-900 border-ochre-200' };
+        }
+
+        function formatMoney(amount, currencyCode) {
+            const curr = CURRENCIES[currencyCode] || { symbol: currencyCode };
+            return `${Number(amount || 0).toLocaleString('ar-EG')} ${curr.symbol}`;
+        }
+
+        function getGradeLabel(score) {
+            if (score === '' || score === null || score === undefined) return { text: 'لم يُقيّم', cls: 'bg-ivory-200 text-taupe-600' };
+            const n = Number(score);
+            if (n >= 90) return { text: 'ممتاز', cls: 'bg-emerald-50 text-status-present border border-emerald-200' };
+            if (n >= 80) return { text: 'جيد جداً', cls: 'bg-ochre-100 text-umber-900 border border-ochre-300' };
+            if (n >= 70) return { text: 'جيد', cls: 'bg-amber-50 text-status-excused border border-amber-200' };
+            return { text: 'يحتاج متابعة', cls: 'bg-red-50 text-status-absent border border-red-200' };
+        }
+
+        function getMonthKey(year, month) {
+            return `${year}-${String(month).padStart(2, '0')}`;
+        }
+
+        function getStudentPaidForMonth(studentId, monthKey) {
+            return state.payments
+                .filter(p => p.type === 'income' && p.studentId === studentId && p.monthKey === monthKey)
+                .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        }
+
+        // =========================================================================
+        // 5. NAVIGATION & ROUTING
+        // =========================================================================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('bg-gradient-to-l', 'from-ochre-500', 'to-ochre-400', 'text-umber-900', 'shadow-md');
+                    btn.classList.remove('text-ivory-100', 'hover:bg-umber-700/70');
+                } else {
+                    btn.classList.remove('bg-gradient-to-l', 'from-ochre-500', 'to-ochre-400', 'text-umber-900', 'shadow-md');
+                    btn.classList.add('text-ivory-100', 'hover:bg-umber-700/70');
+                }
+            });
+
+            const lockIcon = document.getElementById('director-lock-icon');
+            if (lockIcon) {
+                lockIcon.className = directorUnlocked ? 'fa-solid fa-lock-open text-xs text-ochre-300' : 'fa-solid fa-lock text-xs text-ochre-400';
+            }
+
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 768) {
+                toggleSidebar();
+            }
+
+            renderCurrentTab();
+        }
+
+        function renderCurrentTab() {
+            const container = document.getElementById('app-content');
+            switch (currentTab) {
+                case 'dashboard': renderDashboard(container); break;
+                case 'students': renderStudents(container); break;
+                case 'daily': renderDaily(container); break;
+                case 'monthly': renderMonthly(container); break;
+                case 'fees': renderFees(container); break;
+                case 'director': renderDirector(container); break;
+            }
+        }
+
+        // =========================================================================
+        // 6. TAB 1: DASHBOARD (لوحة التحكم الرئيسية)
+        // =========================================================================
+        function renderDashboard(container) {
+            const totalStudents = state.students.length;
+            const totalWeeklySessions = state.students.reduce((sum, s) => sum + Number(s.weeklySessions || 0), 0);
+            const todayAtt = state.attendance[todayStr] || {};
+            const recordedToday = Object.values(todayAtt);
+            const presentToday = recordedToday.filter(a => a.status === 'present' || a.status === 'late').length;
+            const attendanceRate = totalStudents > 0 ? Math.round((presentToday / totalStudents) * 100) : 0;
+
+            const unpaidStudents = state.students.filter(s => {
+                const paid = getStudentPaidForMonth(s.id, currentMonthStr);
+                return paid < Number(s.fee || 0);
+            });
+
+            container.innerHTML = `
+                <!-- Ornate Maknoon Banner -->
+                <div class="maknoon-card rounded-3xl p-6 md:p-8 mb-7 relative overflow-hidden text-center">
+                    ${cornerOrnamentSVG('top-right', 72)}
+                    ${cornerOrnamentSVG('top-left', 72)}
+                    ${cornerOrnamentSVG('bottom-right', 60)}
+                    ${cornerOrnamentSVG('bottom-left', 60)}
+                    <div class="relative z-10 max-w-2xl mx-auto">
+                        <span class="inline-block px-4 py-1 rounded-full bg-ochre-100 border border-ochre-300 text-terra-600 text-xs font-bold mb-2">
+                            <i class="fa-regular fa-calendar ml-1"></i> ${todayStr}
+                        </span>
+                        <h2 class="font-amiri font-bold text-3xl md:text-4xl text-umber-900 leading-snug">
+                            ${state.settings.academyName}
+                        </h2>
+                        <p class="text-sm text-taupe-500 mt-1.5">لوحة الإدارة الشاملة للمسارات القرآنية، الحصص الأسبوعية، الحضور، والتقارير</p>
+                    </div>
+                </div>
+
+                <!-- KPI Medallion Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+                    <div class="maknoon-card p-5 rounded-3xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-taupe-500 mb-1">إجمالي الطلاب</p>
+                            <h3 class="text-2xl font-extrabold text-umber-900">${toArabicDigits(totalStudents)} <span class="text-xs font-normal text-taupe-500">طالب</span></h3>
+                            <p class="text-[11px] text-terra-600 mt-1">مسجلون في المسارات</p>
+                        </div>
+                        <div class="w-13 h-13 w-12 h-12 rounded-full medallion-terra flex items-center justify-center font-amiri font-bold text-xl">
+                            ${toArabicDigits(totalStudents)}
+                        </div>
+                    </div>
+
+                    <div class="maknoon-card p-5 rounded-3xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-taupe-500 mb-1">الحصص الأسبوعية</p>
+                            <h3 class="text-2xl font-extrabold text-umber-900">${toArabicDigits(totalWeeklySessions)} <span class="text-xs font-normal text-taupe-500">حصة/أسبوع</span></h3>
+                            <p class="text-[11px] text-ochre-700 mt-1">المستهدف الشهري: ${toArabicDigits(totalWeeklySessions * 4)} حصة</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full medallion-gold flex items-center justify-center font-amiri font-bold text-xl">
+                            ${toArabicDigits(totalWeeklySessions)}
+                        </div>
+                    </div>
+
+                    <div class="maknoon-card p-5 rounded-3xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-taupe-500 mb-1">نسبة الحضور اليوم</p>
+                            <h3 class="text-2xl font-extrabold text-status-present">${toArabicDigits(attendanceRate)}%</h3>
+                            <p class="text-[11px] text-taupe-500 mt-1">${toArabicDigits(presentToday)} من ${toArabicDigits(totalStudents)} طالب</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full medallion-terra flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('fees')" class="maknoon-card p-5 rounded-3xl flex items-center justify-between cursor-pointer hover:border-terra-500 transition">
+                        <div>
+                            <p class="text-xs font-bold text-taupe-500 mb-1">متأخرون في الرسوم</p>
+                            <h3 class="text-2xl font-extrabold text-status-absent">${toArabicDigits(unpaidStudents.length)}</h3>
+                            <p class="text-[11px] text-taupe-500 mt-1">شهر ${MONTHS_AR[new Date().getMonth()]}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full medallion-gold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Tracks Overview -->
+                <div class="maknoon-card rounded-3xl p-6 mb-7 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-amiri font-bold text-2xl text-umber-900 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-ochre-500 text-lg"></i>
+                            المسارات التعليمية الخمسة
+                        </h3>
+                        <button onclick="switchTab('students')" class="text-xs font-bold text-terra-600 hover:text-umber-900 px-3 py-1.5 rounded-full bg-ochre-100 border border-ochre-200 transition">
+                            عرض جميع الطلاب <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        ${TRACKS.map((track, idx) => {
+                            const count = state.students.filter(s => s.tracks.includes(track.id)).length;
+                            return `
+                                <div onclick="uiFilters.studentTrack='${track.id}'; switchTab('students');" class="p-4 rounded-2xl border border-ochre-200 bg-ivory-100/70 hover:bg-ochre-100/60 cursor-pointer hover:shadow-md transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="w-9 h-9 rounded-full ${idx % 2 === 0 ? 'medallion-terra' : 'medallion-gold'} flex items-center justify-center font-amiri font-bold text-base">
+                                            ${toArabicDigits(idx + 1)}
+                                        </span>
+                                        <span class="text-xl font-extrabold text-umber-900">${toArabicDigits(count)}</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-umber-900 leading-snug">${track.name}</h4>
+                                        <p class="text-[11px] text-taupe-500 mt-1">${count === 1 ? 'طالب واحد' : toArabicDigits(count) + ' طلاب'}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="openStudentModal()" class="p-4 rounded-3xl maknoon-sidebar hover:opacity-95 text-ivory-50 flex items-center gap-4 shadow-md transition text-right border border-ochre-500/40">
+                        <div class="w-11 h-11 rounded-full medallion-gold flex items-center justify-center text-umber-900 text-lg flex-shrink-0">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-ochre-300">إضافة طالب جديد</div>
+                            <div class="text-xs text-ivory-200/80">تحديد المسارات وعدد الحصص الأسبوعية</div>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('daily')" class="p-4 rounded-3xl maknoon-card hover:bg-ochre-100/40 flex items-center gap-4 transition text-right">
+                        <div class="w-11 h-11 rounded-full medallion-terra flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-umber-900">تسجيل حضور اليوم</div>
+                            <div class="text-xs text-taupe-500">رصد الحضور وتقييم الحصص اليومية</div>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('monthly')" class="p-4 rounded-3xl maknoon-card hover:bg-ochre-100/40 flex items-center gap-4 transition text-right">
+                        <div class="w-11 h-11 rounded-full medallion-gold flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-umber-900">إصدار التقارير (PDF)</div>
+                            <div class="text-xs text-taupe-500">تقارير يومية وشهرية مزخرفة</div>
+                        </div>
+                    </button>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 7. TAB 2: STUDENTS, TRACKS & WEEKLY SESSIONS
+        // =========================================================================
+        function renderStudents(container) {
+            const filtered = state.students.filter(s => {
+                const matchName = s.name.toLowerCase().includes(uiFilters.studentSearch.toLowerCase()) || (s.phone && s.phone.includes(uiFilters.studentSearch));
+                const matchTrack = uiFilters.studentTrack === 'all' || s.tracks.includes(uiFilters.studentTrack);
+                const matchTeacher = uiFilters.studentTeacher === 'all' || s.teacherId === uiFilters.studentTeacher;
+                return matchName && matchTrack && matchTeacher;
+            });
+
+            container.innerHTML = `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-amiri font-bold text-3xl text-umber-900">إدارة الطلاب والمسارات والحصص</h2>
+                        <p class="text-sm text-taupe-500 mt-1">تحديد المسارات الخمسة وعدد الحصص الأسبوعية لكل طالب</p>
+                    </div>
+                    <button onclick="openStudentModal()" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 font-bold text-sm flex items-center justify-center gap-2 shadow-md transition border border-ochre-500/40">
+                        <i class="fa-solid fa-plus text-ochre-300"></i>
+                        <span>إضافة طالب جديد</span>
+                    </button>
+                </div>
+
+                <!-- Filters Bar -->
+                <div class="maknoon-card p-4 rounded-3xl mb-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-3.5 text-taupe-400 text-sm"></i>
+                        <input type="text" value="${uiFilters.studentSearch}" oninput="uiFilters.studentSearch=this.value; renderCurrentTab();" placeholder="ابحث باسم الطالب أو رقم الهاتف..." class="w-full pr-10 pl-4 py-2.5 rounded-full border border-ochre-200 bg-ivory-50 text-sm focus:outline-none focus:border-terra-600">
+                    </div>
+                    <select onchange="uiFilters.studentTrack=this.value; renderCurrentTab();" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm focus:outline-none focus:border-terra-600 bg-ivory-50">
+                        <option value="all" ${uiFilters.studentTrack==='all'?'selected':''}>جميع المسارات (٥)</option>
+                        ${TRACKS.map(t => `<option value="${t.id}" ${uiFilters.studentTrack===t.id?'selected':''}>${t.name}</option>`).join('')}
+                    </select>
+                    <select onchange="uiFilters.studentTeacher=this.value; renderCurrentTab();" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm focus:outline-none focus:border-terra-600 bg-ivory-50">
+                        <option value="all" ${uiFilters.studentTeacher==='all'?'selected':''}>جميع المعلمين</option>
+                        ${state.teachers.map(t => `<option value="${t.id}" ${uiFilters.studentTeacher===t.id?'selected':''}>${t.name}</option>`).join('')}
+                    </select>
+                </div>
+
+                <!-- Students Table -->
+                <div class="maknoon-card rounded-3xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-ivory-200/80 text-umber-900 text-xs font-extrabold border-b border-ochre-200">
+                                    <th class="p-4">الطالب</th>
+                                    <th class="p-4">المسارات المختارة</th>
+                                    <th class="p-4">الحصص الأسبوعية</th>
+                                    <th class="p-4">المعلم المسؤول</th>
+                                    <th class="p-4">الرسوم الشهرية</th>
+                                    <th class="p-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-ochre-200/50 text-sm">
+                                ${filtered.length === 0 ? `
+                                    <tr><td colspan="6" class="p-8 text-center text-taupe-400">لا يوجد طلاب مطابقون للبحث الحالي</td></tr>
+                                ` : filtered.map(s => {
+                                    const ws = Number(s.weeklySessions || 2);
+                                    return `
+                                    <tr class="hover:bg-ivory-100/80 transition">
+                                        <td class="p-4">
+                                            <div class="font-bold text-umber-900">${s.name}</div>
+                                            <div class="text-xs text-taupe-500 mt-0.5 flex items-center gap-1.5">
+                                                <i class="fa-brands fa-whatsapp text-status-present"></i> ${s.phone || 'غير مسجل'}
+                                            </div>
+                                        </td>
+                                        <td class="p-4">
+                                            <div class="flex flex-wrap gap-1.5">
+                                                ${s.tracks.map(tid => {
+                                                    const tr = getTrackObj(tid);
+                                                    return `<span class="px-3 py-1 rounded-full text-xs font-bold border ${tr.color}">${tr.name}</span>`;
+                                                }).join('')}
+                                            </div>
+                                        </td>
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="w-9 h-9 rounded-full medallion-terra flex items-center justify-center font-amiri font-bold text-base flex-shrink-0">
+                                                    ${toArabicDigits(ws)}
+                                                </span>
+                                                <div>
+                                                    <div class="text-xs font-bold text-umber-900">${formatWeeklySessionsLabel(ws)}</div>
+                                                    <div class="text-[11px] text-taupe-500">${toArabicDigits(ws * 4)} حصة/شهر</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 font-semibold text-umber-800">${getTeacherName(s.teacherId)}</td>
+                                        <td class="p-4 font-extrabold text-terra-600">${formatMoney(s.fee, s.currency)}</td>
+                                        <td class="p-4">
+                                            <div class="flex items-center justify-center gap-2">
+                                                <button onclick="openStudentModal('${s.id}')" title="تعديل" class="p-2 rounded-full bg-ochre-100 text-umber-800 hover:bg-ochre-200 transition border border-ochre-200">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </button>
+                                                <button onclick="deleteStudent('${s.id}')" title="حذف" class="p-2 rounded-full bg-red-50 text-status-absent hover:bg-red-100 transition border border-red-200">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `}).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectWeeklySessionsBtn(val) {
+            document.getElementById('std-weekly-sessions').value = val;
+            document.querySelectorAll('.ws-pill-btn').forEach(btn => {
+                if (Number(btn.dataset.val) === Number(val)) {
+                    btn.classList.add('medallion-terra', 'scale-105');
+                    btn.classList.remove('bg-ivory-100', 'text-umber-900', 'border-ochre-300');
+                } else {
+                    btn.classList.remove('medallion-terra', 'scale-105');
+                    btn.classList.add('bg-ivory-100', 'text-umber-900', 'border-ochre-300');
+                }
+            });
+            const preview = document.getElementById('ws-monthly-preview');
+            if (preview) {
+                preview.textContent = `المستهدف الشهري التقريبي: ${toArabicDigits(val * 4)} حصة شهرياً`;
+            }
+        }
+
+        function openStudentModal(studentId = null) {
+            const s = studentId ? state.students.find(x => x.id === studentId) : null;
+            const currentWS = s ? Number(s.weeklySessions || 2) : 3;
+            const title = s ? '<i class="fa-solid fa-user-pen text-ochre-400"></i> تعديل بيانات الطالب' : '<i class="fa-solid fa-user-plus text-ochre-400"></i> إضافة طالب جديد';
+
+            const html = `
+                <form onsubmit="saveStudentForm(event, '${studentId || ''}')" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">اسم الطالب *</label>
+                            <input type="text" id="std-name" required value="${s ? s.name : ''}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm focus:outline-none focus:border-terra-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">رقم الهاتف / واتساب ولي الأمر</label>
+                            <input type="text" id="std-phone" value="${s ? s.phone : ''}" placeholder="مثال: 01012345678" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm focus:outline-none focus:border-terra-600">
+                        </div>
+                    </div>
+
+                    <!-- Weekly Sessions Interactive Selector (1 to 7 + Custom) -->
+                    <div class="p-4 rounded-2xl bg-ivory-100 border border-ochre-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <label class="text-xs font-extrabold text-umber-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-week text-terra-600"></i>
+                                عدد الحصص الأسبوعية للطالب *
+                            </label>
+                            <span id="ws-monthly-preview" class="text-[11px] font-bold text-terra-600 bg-ochre-100 px-3 py-1 rounded-full border border-ochre-300">
+                                المستهدف الشهري التقريبي: ${toArabicDigits(currentWS * 4)} حصة شهرياً
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            ${[1, 2, 3, 4, 5, 6, 7].map(n => `
+                                <button type="button" data-val="${n}" onclick="selectWeeklySessionsBtn(${n})"
+                                    class="ws-pill-btn w-10 h-10 rounded-full font-amiri font-bold text-lg border transition flex items-center justify-center ${currentWS === n ? 'medallion-terra scale-105' : 'bg-ivory-100 text-umber-900 border-ochre-300 hover:bg-ochre-100'}">
+                                    ${toArabicDigits(n)}
+                                </button>
+                            `).join('')}
+                            <div class="flex items-center gap-1.5 mr-auto">
+                                <span class="text-xs font-bold text-taupe-500">أو مخصص:</span>
+                                <input type="number" id="std-weekly-sessions" required min="1" max="21" value="${currentWS}"
+                                    oninput="selectWeeklySessionsBtn(this.value)"
+                                    class="w-16 text-center px-2 py-1.5 rounded-full border border-ochre-300 bg-white text-sm font-bold text-umber-900 focus:outline-none focus:border-terra-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">المعلم المسؤول</label>
+                            <select id="std-teacher" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white focus:outline-none focus:border-terra-600">
+                                <option value="">-- اختر المعلم --</option>
+                                ${state.teachers.map(t => `<option value="${t.id}" ${s && s.teacherId===t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">الرسوم الشهرية *</label>
+                            <input type="number" id="std-fee" required min="0" step="any" value="${s ? s.fee : 500}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm focus:outline-none focus:border-terra-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">العملة *</label>
+                            <select id="std-currency" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white focus:outline-none focus:border-terra-600">
+                                ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${s && s.currency===c.code ? 'selected' : ''}>${c.name} (${c.code})</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-umber-900 mb-2">تحديد المسارات (يمكن اختيار أكثر من مسار) *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${TRACKS.map(t => {
+                                const checked = s ? s.tracks.includes(t.id) : (t.id === 'hifz_rev');
+                                return `
+                                    <label class="flex items-center gap-2.5 p-3 rounded-2xl border border-ochre-200 bg-white hover:bg-ochre-100/50 cursor-pointer transition">
+                                        <input type="checkbox" name="std-tracks" value="${t.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-terra-600 rounded">
+                                        <span class="text-sm font-bold text-umber-900">${t.name}</span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-umber-900 mb-1.5">ملاحظات إضافية</label>
+                        <textarea id="std-notes" rows="2" class="w-full px-4 py-2.5 rounded-2xl border border-ochre-200 bg-white text-sm focus:outline-none focus:border-terra-600">${s ? (s.notes || '') : ''}</textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-2 pt-3 border-t border-ochre-200">
+                        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-ivory-200 hover:bg-ivory-300 text-umber-900 font-bold text-sm">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 font-bold text-sm shadow-md">حفظ البيانات</button>
+                    </div>
+                </form>
+            `;
+            openModal(title, html);
+        }
+
+        function saveStudentForm(e, studentId) {
+            e.preventDefault();
+            const checkedTracks = Array.from(document.querySelectorAll('input[name="std-tracks"]:checked')).map(cb => cb.value);
+            if (checkedTracks.length === 0) {
+                showToast('يرجى اختيار مسار واحد على الأقل للطالب', 'error');
+                return;
+            }
+
+            const data = {
+                name: document.getElementById('std-name').value.trim(),
+                phone: document.getElementById('std-phone').value.trim(),
+                weeklySessions: Math.max(1, Number(document.getElementById('std-weekly-sessions').value) || 2),
+                teacherId: document.getElementById('std-teacher').value,
+                fee: Number(document.getElementById('std-fee').value) || 0,
+                currency: document.getElementById('std-currency').value,
+                tracks: checkedTracks,
+                notes: document.getElementById('std-notes').value.trim()
+            };
+
+            if (studentId) {
+                const idx = state.students.findIndex(x => x.id === studentId);
+                if (idx !== -1) state.students[idx] = { ...state.students[idx], ...data };
+                showToast('تم تحديث بيانات الطالب بنجاح');
+            } else {
+                state.students.push({ id: generateId('std'), ...data });
+                showToast('تمت إضافة الطالب بنجاح');
+            }
+
+            saveState();
+            closeModal();
+            renderCurrentTab();
+        }
+
+        function deleteStudent(studentId) {
+            const s = state.students.find(x => x.id === studentId);
+            if (!s) return;
+            openConfirm('حذف طالب', `هل أنت متأكد من حذف الطالب "${s.name}"؟`, () => {
+                state.students = state.students.filter(x => x.id !== studentId);
+                saveState();
+                showToast('تم حذف الطالب بنجاح');
+                renderCurrentTab();
+            });
+        }
+
+        // =========================================================================
+        // 8. TAB 3: DAILY ATTENDANCE & EVALUATION
+        // =========================================================================
+        function renderDaily(container) {
+            const date = uiFilters.dailyDate;
+            const dayRecords = state.attendance[date] || {};
+            const students = state.students.filter(s => {
+                const matchTrack = uiFilters.dailyTrack === 'all' || s.tracks.includes(uiFilters.dailyTrack);
+                const matchTeacher = uiFilters.dailyTeacher === 'all' || s.teacherId === uiFilters.dailyTeacher;
+                return matchTrack && matchTeacher;
+            });
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="font-amiri font-bold text-3xl text-umber-900">الحضور والتقييم اليومي (بالحصة)</h2>
+                    <p class="text-sm text-taupe-500 mt-1">سجّل حالة الحضور وتقييم الحصة وصدّر التقرير اليومي PDF</p>
+                </div>
+
+                <!-- Date, Track & Teacher Filter -->
+                <div class="maknoon-card p-4 rounded-3xl mb-6 flex flex-col lg:flex-row gap-3 items-center justify-between">
+                    <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-umber-800 whitespace-nowrap">التاريخ:</label>
+                            <input type="date" value="${date}" onchange="uiFilters.dailyDate=this.value; renderCurrentTab();" class="px-4 py-2 rounded-full border border-ochre-200 bg-ivory-50 text-sm focus:outline-none focus:border-terra-600">
+                        </div>
+                        <select onchange="uiFilters.dailyTrack=this.value; renderCurrentTab();" class="px-4 py-2 rounded-full border border-ochre-200 text-sm bg-ivory-50 focus:outline-none focus:border-terra-600">
+                            <option value="all" ${uiFilters.dailyTrack==='all'?'selected':''}>جميع المسارات</option>
+                            ${TRACKS.map(t => `<option value="${t.id}" ${uiFilters.dailyTrack===t.id?'selected':''}>${t.name}</option>`).join('')}
+                        </select>
+                        <select onchange="uiFilters.dailyTeacher=this.value; renderCurrentTab();" class="px-4 py-2 rounded-full border border-ochre-200 text-sm bg-ivory-50 focus:outline-none focus:border-terra-600">
+                            <option value="all" ${uiFilters.dailyTeacher==='all'?'selected':''}>جميع المعلمين</option>
+                            ${state.teachers.map(t => `<option value="${t.id}" ${uiFilters.dailyTeacher===t.id?'selected':''}>${t.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="text-xs font-bold text-umber-900 bg-ochre-100 border border-ochre-300 px-4 py-2 rounded-full">
+                        عدد الطلاب المعروضين: ${toArabicDigits(students.length)}
+                    </div>
+                </div>
+
+                <!-- Students Daily Cards -->
+                <div class="space-y-4">
+                    ${students.length === 0 ? `
+                        <div class="maknoon-card p-10 rounded-3xl text-center text-taupe-400">لا يوجد طلاب مطابقون للفلتر الحالي</div>
+                    ` : students.map(s => {
+                        const rec = dayRecords[s.id] || { status: '', newLesson: '', revision: '', score: '', notes: '' };
+                        const grade = getGradeLabel(rec.score);
+                        return `
+                            <div class="maknoon-card rounded-3xl p-5">
+                                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-ochre-200/60">
+                                    <div>
+                                        <div class="flex items-center gap-2.5 flex-wrap">
+                                            <h3 class="font-bold text-base text-umber-900">${s.name}</h3>
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-ochre-100 text-umber-800 border border-ochre-300">${formatWeeklySessionsLabel(s.weeklySessions || 2)}</span>
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${grade.cls}">${rec.score !== '' ? rec.score + '/100 - ' + grade.text : grade.text}</span>
+                                        </div>
+                                        <p class="text-xs text-taupe-500 mt-1">المعلم: ${getTeacherName(s.teacherId)}</p>
+                                    </div>
+
+                                    <!-- 4 Attendance Buttons -->
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        ${Object.entries(ATTENDANCE_STATUS).map(([key, st]) => {
+                                            const active = rec.status === key;
+                                            return `
+                                                <button onclick="setDailyStatus('${s.id}', '${key}')" class="px-3.5 py-2 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${active ? st.bg + ' text-white border-transparent shadow-sm' : 'bg-ivory-100 text-umber-800 border-ochre-200 hover:bg-ochre-100'}">
+                                                    <i class="fa-solid ${st.icon}"></i>
+                                                    <span>${st.label}</span>
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                        <button onclick="openDailyReportPreview('${s.id}', '${date}')" class="px-4 py-2 rounded-full text-xs font-bold bg-ochre-100 text-umber-900 hover:bg-ochre-200 border border-ochre-400 transition flex items-center gap-1.5 mr-1">
+                                            <i class="fa-solid fa-file-pdf text-terra-600"></i>
+                                            <span>تقرير PDF</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Session Evaluation Inputs -->
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-taupe-500 mb-1">مقرر الحفظ الجديد / الدرس</label>
+                                        <input type="text" value="${rec.newLesson || ''}" onchange="updateDailyField('${s.id}', 'newLesson', this.value)" placeholder="مثال: سورة البقرة 1-15" class="w-full px-3.5 py-2 rounded-full border border-ochre-200 bg-white text-xs focus:outline-none focus:border-terra-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-taupe-500 mb-1">مقدار المراجعة</label>
+                                        <input type="text" value="${rec.revision || ''}" onchange="updateDailyField('${s.id}', 'revision', this.value)" placeholder="مثال: جزء عمّ" class="w-full px-3.5 py-2 rounded-full border border-ochre-200 bg-white text-xs focus:outline-none focus:border-terra-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-taupe-500 mb-1">الدرجة (من 100)</label>
+                                        <input type="number" min="0" max="100" value="${rec.score !== undefined ? rec.score : ''}" onchange="updateDailyField('${s.id}', 'score', this.value)" placeholder="0 - 100" class="w-full px-3.5 py-2 rounded-full border border-ochre-200 bg-white text-xs focus:outline-none focus:border-terra-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-taupe-500 mb-1">ملاحظات المعلم</label>
+                                        <input type="text" value="${rec.notes || ''}" onchange="updateDailyField('${s.id}', 'notes', this.value)" placeholder="ملاحظات الحصة..." class="w-full px-3.5 py-2 rounded-full border border-ochre-200 bg-white text-xs focus:outline-none focus:border-terra-600">
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function ensureDailyRecord(date, studentId) {
+            if (!state.attendance[date]) state.attendance[date] = {};
+            if (!state.attendance[date][studentId]) {
+                state.attendance[date][studentId] = { status: 'present', newLesson: '', revision: '', score: '', notes: '' };
+            }
+            return state.attendance[date][studentId];
+        }
+
+        function setDailyStatus(studentId, status) {
+            const rec = ensureDailyRecord(uiFilters.dailyDate, studentId);
+            rec.status = status;
+            saveState();
+            renderCurrentTab();
+        }
+
+        function updateDailyField(studentId, field, value) {
+            const rec = ensureDailyRecord(uiFilters.dailyDate, studentId);
+            rec[field] = value;
+            saveState();
+            if (field === 'score') renderCurrentTab();
+        }
+
+        // =========================================================================
+        // 9. TAB 4: MONTHLY EVALUATION & PDF REPORTS
+        // =========================================================================
+        function getStudentMonthlyStats(studentId, year, month) {
+            const prefix = getMonthKey(year, month);
+            let counts = { present: 0, absent: 0, excused: 0, late: 0 };
+            let scores = [];
+            let sessions = [];
+
+            Object.entries(state.attendance).forEach(([date, records]) => {
+                if (date.startsWith(prefix) && records[studentId]) {
+                    const r = records[studentId];
+                    if (r.status && counts[r.status] !== undefined) counts[r.status]++;
+                    if (r.score !== '' && r.score !== null && !isNaN(r.score)) scores.push(Number(r.score));
+                    sessions.push({ date, ...r });
+                }
+            });
+
+            sessions.sort((a, b) => a.date.localeCompare(b.date));
+            const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+            return { counts, avgScore, sessionsCount: sessions.length, sessions };
+        }
+
+        function renderMonthly(container) {
+            if (!uiFilters.monthlyStudentId && state.students.length > 0) {
+                uiFilters.monthlyStudentId = state.students[0].id;
+            }
+            const student = state.students.find(s => s.id === uiFilters.monthlyStudentId);
+            const mKey = getMonthKey(uiFilters.monthlyYear, uiFilters.monthlyMonth);
+            const evalKey = student ? `${student.id}_${mKey}` : '';
+            const mEval = (student && state.monthlyEvals[evalKey]) ? state.monthlyEvals[evalKey] : { examScore: '', commitment: 'ممتاز', notes: '' };
+            const stats = student ? getStudentMonthlyStats(student.id, uiFilters.monthlyYear, uiFilters.monthlyMonth) : null;
+            const expectedMonthly = student ? Number(student.weeklySessions || 2) * 4 : 0;
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="font-amiri font-bold text-3xl text-umber-900">التقييم الشهري وتقارير PDF</h2>
+                    <p class="text-sm text-taupe-500 mt-1">مقارنة الحضور الفعلي بالمستهدف الشهري وإصدار التقارير المزخرفة</p>
+                </div>
+
+                <!-- Selection Bar -->
+                <div class="maknoon-card p-4 rounded-3xl mb-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-umber-800 mb-1">اختر الطالب</label>
+                        <select onchange="uiFilters.monthlyStudentId=this.value; renderCurrentTab();" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-ivory-50 focus:outline-none focus:border-terra-600">
+                            ${state.students.map(s => `<option value="${s.id}" ${uiFilters.monthlyStudentId===s.id?'selected':''}>${s.name} (${toArabicDigits(s.weeklySessions || 2)} حصص/أسبوع)</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-800 mb-1">الشهر</label>
+                        <select onchange="uiFilters.monthlyMonth=Number(this.value); renderCurrentTab();" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-ivory-50 focus:outline-none focus:border-terra-600">
+                            ${MONTHS_AR.map((m, idx) => `<option value="${idx+1}" ${uiFilters.monthlyMonth===(idx+1)?'selected':''}>${m}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-800 mb-1">السنة</label>
+                        <input type="number" value="${uiFilters.monthlyYear}" onchange="uiFilters.monthlyYear=Number(this.value); renderCurrentTab();" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-ivory-50 text-sm focus:outline-none focus:border-terra-600">
+                    </div>
+                </div>
+
+                ${!student ? `<div class="maknoon-card p-8 rounded-3xl text-center text-taupe-400">يرجى إضافة طالب أولاً</div>` : `
+                    <!-- Auto Attendance Summary + Expected Target -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+                        <div class="maknoon-card p-4 rounded-2xl text-center bg-ochre-100/60">
+                            <div class="text-xs font-bold text-umber-800 mb-1">المستهدف الشهري</div>
+                            <div class="text-2xl font-extrabold text-umber-900">${toArabicDigits(expectedMonthly)}</div>
+                            <div class="text-[10px] text-taupe-500">${formatWeeklySessionsLabel(student.weeklySessions || 2)}</div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-center">
+                            <div class="text-xs font-bold text-status-present mb-1">حاضر</div>
+                            <div class="text-2xl font-extrabold text-status-present">${toArabicDigits(stats.counts.present)}</div>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 p-4 rounded-2xl text-center">
+                            <div class="text-xs font-bold text-status-absent mb-1">غائب</div>
+                            <div class="text-2xl font-extrabold text-status-absent">${toArabicDigits(stats.counts.absent)}</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-center">
+                            <div class="text-xs font-bold text-status-excused mb-1">مستأذن</div>
+                            <div class="text-2xl font-extrabold text-status-excused">${toArabicDigits(stats.counts.excused)}</div>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 p-4 rounded-2xl text-center">
+                            <div class="text-xs font-bold text-status-late mb-1">متأخر</div>
+                            <div class="text-2xl font-extrabold text-status-late">${toArabicDigits(stats.counts.late)}</div>
+                        </div>
+                        <div class="maknoon-card p-4 rounded-2xl text-center">
+                            <div class="text-xs font-bold text-terra-600 mb-1">متوسط الحصص</div>
+                            <div class="text-2xl font-extrabold text-umber-900">${toArabicDigits(stats.avgScore)}%</div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Evaluation Form -->
+                    <div class="maknoon-card rounded-3xl p-6 mb-6">
+                        <h3 class="font-amiri font-bold text-2xl text-umber-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-star text-ochre-500 text-base"></i> التقييم الشهري الشامل (${MONTHS_AR[uiFilters.monthlyMonth-1]} ${uiFilters.monthlyYear})
+                        </h3>
+                        <form onsubmit="saveMonthlyEval(event, '${evalKey}')" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-umber-900 mb-1.5">درجة الاختبار الشهري (من 100)</label>
+                                    <input type="number" id="me-score" min="0" max="100" value="${mEval.examScore}" placeholder="مثال: 95" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm focus:outline-none focus:border-terra-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-umber-900 mb-1.5">تقييم الالتزام والأداء</label>
+                                    <select id="me-commitment" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white focus:outline-none focus:border-terra-600">
+                                        ${['ممتاز', 'جيد جداً', 'جيد', 'يحتاج متابعة'].map(opt => `<option value="${opt}" ${mEval.commitment===opt?'selected':''}>${opt}</option>`).join('')}
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-umber-900 mb-1.5">ملاحظات وتوصيات للشهر القادم</label>
+                                <textarea id="me-notes" rows="3" placeholder="اكتب ملاحظاتك وتوجيهاتك للطالب وولي الأمر..." class="w-full px-4 py-2.5 rounded-2xl border border-ochre-200 bg-white text-sm focus:outline-none focus:border-terra-600">${mEval.notes || ''}</textarea>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 font-bold text-sm shadow-md transition">
+                                    <i class="fa-solid fa-floppy-disk ml-1.5 text-ochre-300"></i> حفظ التقييم الشهري
+                                </button>
+                                <button type="button" onclick="openMonthlyReportPreview('${student.id}', ${uiFilters.monthlyYear}, ${uiFilters.monthlyMonth})" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-ochre-600 to-ochre-400 hover:opacity-95 text-umber-900 font-extrabold text-sm shadow-md transition flex items-center gap-2">
+                                    <i class="fa-solid fa-file-pdf"></i> معاينة وتصدير التقرير الشهري PDF
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                `}
+            `;
+        }
+
+        function saveMonthlyEval(e, evalKey) {
+            e.preventDefault();
+            state.monthlyEvals[evalKey] = {
+                examScore: document.getElementById('me-score').value,
+                commitment: document.getElementById('me-commitment').value,
+                notes: document.getElementById('me-notes').value.trim()
+            };
+            saveState();
+            showToast('تم حفظ التقييم الشهري بنجاح');
+        }
+
+        // =========================================================================
+        // ORNATE MAKNOON PDF REPORT GENERATOR (DAILY & MONTHLY)
+        // =========================================================================
+        function openDailyReportPreview(studentId, date) {
+            const student = state.students.find(s => s.id === studentId);
+            if (!student) return;
+            const rec = (state.attendance[date] && state.attendance[date][studentId]) || { status: 'present', newLesson: '-', revision: '-', score: '-', notes: '-' };
+            const stObj = ATTENDANCE_STATUS[rec.status] || { label: 'غير مسجل' };
+            const grade = getGradeLabel(rec.score);
+
+            const reportHTML = `
+                <div id="pdf-export-node" dir="rtl" style="position:relative; font-family: 'Tajawal', sans-serif; padding: 34px 28px; background: #FFFDF9; color: #4A281A; border: 2px solid #8C472B; border-radius: 16px; overflow:hidden;">
+                    ${cornerOrnamentSVG('top-right', 64)}
+                    ${cornerOrnamentSVG('top-left', 64)}
+                    ${cornerOrnamentSVG('bottom-right', 56)}
+                    ${cornerOrnamentSVG('bottom-left', 56)}
+
+                    <div style="text-align:center; border-bottom: 2px solid #C49A52; padding-bottom: 14px; margin-bottom: 20px; position:relative; z-index:2;">
+                        <h2 style="margin:0; font-family:'Amiri', serif; font-size:26px; font-weight:700; color:#5C3422;">${state.settings.academyName}</h2>
+                        <p style="margin:4px 0 0; font-size:13px; color:#8C472B; font-weight:700;">التقرير اليومي لمتابعة الحصة — ${date}</p>
+                    </div>
+
+                    <div style="background:#FAF6F0; border:1px solid #D9C3A3; padding:14px; border-radius:12px; margin-bottom:18px; display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:13px; position:relative; z-index:2;">
+                        <div><strong>اسم الطالب:</strong> ${student.name}</div>
+                        <div><strong>المعلم المسؤول:</strong> ${getTeacherName(student.teacherId)}</div>
+                        <div><strong>الحصص الأسبوعية:</strong> ${formatWeeklySessionsLabel(student.weeklySessions || 2)}</div>
+                        <div><strong>المسارات:</strong> ${student.tracks.map(t => getTrackObj(t).name).join(' ، ')}</div>
+                    </div>
+
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:13px; position:relative; z-index:2;">
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; width:35%; color:#5C3422;">حالة الحضور</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3; font-weight:700;">${stObj.label}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; color:#5C3422;">مقرر الحفظ الجديد / الدرس</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3;">${rec.newLesson || '—'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; color:#5C3422;">مقدار المراجعة</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3;">${rec.revision || '—'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; color:#5C3422;">التقييم والدرجة</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3; font-weight:700;">${rec.score !== '' ? rec.score + ' / 100 (' + grade.text + ')' : 'لم يُقيّم'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; color:#5C3422;">ملاحظات المعلم</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3;">${rec.notes || 'لا توجد ملاحظات'}</td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align:center; font-family:'Amiri', serif; font-size:14px; color:#7A6A5C; border-top:1px dashed #C49A52; padding-top:12px; position:relative; z-index:2;">
+                        نسأل الله للطالب التوفيق والسداد وأن يجعله من أهل القرآن وخاصته
+                    </div>
+                </div>
+            `;
+
+            showReportModal(`التقرير اليومي - ${student.name}`, reportHTML, `تقرير_يومي_${student.name}_${date}.pdf`);
+        }
+
+        function openMonthlyReportPreview(studentId, year, month) {
+            const student = state.students.find(s => s.id === studentId);
+            if (!student) return;
+            const mKey = getMonthKey(year, month);
+            const mEval = state.monthlyEvals[`${studentId}_${mKey}`] || { examScore: '-', commitment: 'ممتاز', notes: 'لا توجد ملاحظات' };
+            const stats = getStudentMonthlyStats(studentId, year, month);
+            const monthName = MONTHS_AR[month - 1];
+            const expectedMonthly = Number(student.weeklySessions || 2) * 4;
+
+            const reportHTML = `
+                <div id="pdf-export-node" dir="rtl" style="position:relative; font-family: 'Tajawal', sans-serif; padding: 34px 28px; background: #FFFDF9; color: #4A281A; border: 2px solid #8C472B; border-radius: 16px; overflow:hidden;">
+                    ${cornerOrnamentSVG('top-right', 64)}
+                    ${cornerOrnamentSVG('top-left', 64)}
+                    ${cornerOrnamentSVG('bottom-right', 56)}
+                    ${cornerOrnamentSVG('bottom-left', 56)}
+
+                    <div style="text-align:center; border-bottom: 2px solid #C49A52; padding-bottom: 14px; margin-bottom: 20px; position:relative; z-index:2;">
+                        <h2 style="margin:0; font-family:'Amiri', serif; font-size:26px; font-weight:700; color:#5C3422;">${state.settings.academyName}</h2>
+                        <p style="margin:4px 0 0; font-size:13px; color:#8C472B; font-weight:700;">التقرير الشهري الشامل لأداء الطالب — شهر ${monthName} ${year}</p>
+                    </div>
+
+                    <div style="background:#FAF6F0; border:1px solid #D9C3A3; padding:14px; border-radius:12px; margin-bottom:18px; display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:13px; position:relative; z-index:2;">
+                        <div><strong>اسم الطالب:</strong> ${student.name}</div>
+                        <div><strong>المعلم المسؤول:</strong> ${getTeacherName(student.teacherId)}</div>
+                        <div><strong>الحصص الأسبوعية:</strong> ${formatWeeklySessionsLabel(student.weeklySessions || 2)} (${toArabicDigits(expectedMonthly)} حصة/شهر)</div>
+                        <div><strong>المسارات:</strong> ${student.tracks.map(t => getTrackObj(t).name).join(' ، ')}</div>
+                    </div>
+
+                    <h4 style="margin:0 0 10px; font-family:'Amiri', serif; font-size:17px; font-weight:700; color:#5C3422; position:relative; z-index:2;">ملخص الحضور والالتزام</h4>
+                    <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:8px; margin-bottom:18px; text-align:center; font-size:12px; position:relative; z-index:2;">
+                        <div style="background:#ecfdf5; padding:10px; border-radius:10px; border:1px solid #a7f3d0; color:#2F6F4E;"><div>حاضر</div><strong style="font-size:16px;">${toArabicDigits(stats.counts.present)}</strong></div>
+                        <div style="background:#fef2f2; padding:10px; border-radius:10px; border:1px solid #fecaca; color:#9E332B;"><div>غائب</div><strong style="font-size:16px;">${toArabicDigits(stats.counts.absent)}</strong></div>
+                        <div style="background:#fffbeb; padding:10px; border-radius:10px; border:1px solid #fde68a; color:#B87D28;"><div>مستأذن</div><strong style="font-size:16px;">${toArabicDigits(stats.counts.excused)}</strong></div>
+                        <div style="background:#fff7ed; padding:10px; border-radius:10px; border:1px solid #fed7aa; color:#C25E28;"><div>متأخر</div><strong style="font-size:16px;">${toArabicDigits(stats.counts.late)}</strong></div>
+                        <div style="background:#F4ECE1; padding:10px; border-radius:10px; border:1px solid #C49A52; color:#5C3422;"><div>متوسط الحصص</div><strong style="font-size:16px;">${toArabicDigits(stats.avgScore)}%</strong></div>
+                    </div>
+
+                    <h4 style="margin:0 0 10px; font-family:'Amiri', serif; font-size:17px; font-weight:700; color:#5C3422; position:relative; z-index:2;">التقييم الشهري</h4>
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:18px; font-size:13px; position:relative; z-index:2;">
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; width:35%; color:#5C3422;">درجة الاختبار الشهري</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3; font-weight:700;">${mEval.examScore ? mEval.examScore + ' / 100' : 'غير مسجلة'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; color:#5C3422;">تقييم الالتزام والأداء</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3; font-weight:700;">${mEval.commitment}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #D9C3A3; background:#F4ECE1; font-weight:700; color:#5C3422;">ملاحظات وتوصيات</td>
+                            <td style="padding:10px; border:1px solid #D9C3A3;">${mEval.notes || 'لا توجد ملاحظات'}</td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align:center; font-family:'Amiri', serif; font-size:14px; color:#7A6A5C; border-top:1px dashed #C49A52; padding-top:12px; position:relative; z-index:2;">
+                        بارك الله في همتكم ونفع بكم — إدارة ${state.settings.academyName}
+                    </div>
+                </div>
+            `;
+
+            showReportModal(`التقرير الشهري - ${student.name}`, reportHTML, `تقرير_شهري_${student.name}_${monthName}_${year}.pdf`);
+        }
+
+        function showReportModal(title, reportHTML, filename) {
+            const modalBody = `
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-ivory-200/70 p-3 rounded-2xl border border-ochre-200">
+                    <span class="text-xs font-bold text-umber-800">معاينة التقرير قبل التصدير:</span>
+                    <div class="flex gap-2">
+                        <button onclick="downloadPDF('${filename}')" class="px-4 py-2 rounded-full bg-umber-800 hover:bg-umber-900 text-ivory-50 font-bold text-xs flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-download text-ochre-300"></i> تحميل PDF
+                        </button>
+                        <button onclick="printReport()" class="px-4 py-2 rounded-full bg-ochre-500 hover:bg-ochre-600 text-umber-900 font-bold text-xs flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-print"></i> طباعة / حفظ PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto border border-ochre-200 rounded-2xl p-2 bg-ivory-200/50">
+                    ${reportHTML}
+                </div>
+            `;
+            openModal(`<i class="fa-solid fa-file-pdf text-ochre-400"></i> ${title}`, modalBody, 'max-w-3xl');
+        }
+
+        function downloadPDF(filename) {
+            const element = document.getElementById('pdf-export-node');
+            if (!element) return;
+            showToast('جاري تجهيز ملف PDF...', 'info');
+            const opt = {
+                margin: 10,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            if (typeof html2pdf !== 'undefined') {
+                html2pdf().set(opt).from(element).save().then(() => {
+                    showToast('تم تحميل التقرير بنجاح');
+                }).catch(() => {
+                    showToast('يمكنك استخدام زر "طباعة / حفظ PDF" كبديل مضمون', 'error');
+                });
+            } else {
+                printReport();
+            }
+        }
+
+        function printReport() {
+            const element = document.getElementById('pdf-export-node');
+            if (!element) return;
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = element.outerHTML;
+            printArea.classList.remove('hidden');
+            window.print();
+            printArea.classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 10. TAB 5: MONTHLY STUDENT FEES
+        // =========================================================================
+        function renderFees(container) {
+            const mKey = getMonthKey(uiFilters.feesYear, uiFilters.feesMonth);
+
+            container.innerHTML = `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-amiri font-bold text-3xl text-umber-900">الرسوم الشهرية للطلاب</h2>
+                        <p class="text-sm text-taupe-500 mt-1">متابعة سداد الرسوم وترحيل الدفعات تلقائياً لبوابة المدير</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select onchange="uiFilters.feesMonth=Number(this.value); renderCurrentTab();" class="px-4 py-2 rounded-full border border-ochre-200 text-sm bg-ivory-50 focus:outline-none focus:border-terra-600">
+                            ${MONTHS_AR.map((m, idx) => `<option value="${idx+1}" ${uiFilters.feesMonth===(idx+1)?'selected':''}>${m}</option>`).join('')}
+                        </select>
+                        <input type="number" value="${uiFilters.feesYear}" onchange="uiFilters.feesYear=Number(this.value); renderCurrentTab();" class="w-24 px-3 py-2 rounded-full border border-ochre-200 bg-ivory-50 text-sm focus:outline-none focus:border-terra-600">
+                    </div>
+                </div>
+
+                <div class="maknoon-card rounded-3xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-ivory-200/80 text-umber-900 text-xs font-extrabold border-b border-ochre-200">
+                                    <th class="p-4">الطالب</th>
+                                    <th class="p-4">الحصص الأسبوعية</th>
+                                    <th class="p-4">الرسوم المطلوبة</th>
+                                    <th class="p-4">المدفوع للشهر</th>
+                                    <th class="p-4">الحالة</th>
+                                    <th class="p-4 text-center">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-ochre-200/50 text-sm">
+                                ${state.students.map(s => {
+                                    const fee = Number(s.fee || 0);
+                                    const paid = getStudentPaidForMonth(s.id, mKey);
+                                    let statusBadge = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-status-absent border border-red-200">غير مدفوع</span>';
+                                    if (paid >= fee && fee > 0) {
+                                        statusBadge = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-status-present border border-emerald-200">مدفوع بالكامل</span>';
+                                    } else if (paid > 0 && paid < fee) {
+                                        statusBadge = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-status-excused border border-amber-200">مدفوع جزئياً</span>';
+                                    }
+                                    return `
+                                        <tr class="hover:bg-ivory-100/80">
+                                            <td class="p-4 font-bold text-umber-900">${s.name}</td>
+                                            <td class="p-4 text-xs font-bold text-taupe-600">${formatWeeklySessionsLabel(s.weeklySessions || 2)}</td>
+                                            <td class="p-4 font-bold text-umber-800">${formatMoney(fee, s.currency)}</td>
+                                            <td class="p-4 font-extrabold text-status-present">${formatMoney(paid, s.currency)}</td>
+                                            <td class="p-4">${statusBadge}</td>
+                                            <td class="p-4 text-center">
+                                                <button onclick="openRecordFeeModal('${s.id}', '${mKey}')" class="px-4 py-2 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 text-xs font-bold transition shadow-sm">
+                                                    <i class="fa-solid fa-hand-holding-dollar ml-1 text-ochre-300"></i> تسجيل سداد
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openRecordFeeModal(studentId, monthKey) {
+            const s = state.students.find(x => x.id === studentId);
+            if (!s) return;
+            const remaining = Math.max(0, Number(s.fee || 0) - getStudentPaidForMonth(studentId, monthKey));
+
+            const html = `
+                <form onsubmit="saveStudentFeePayment(event, '${studentId}', '${monthKey}')" class="space-y-4">
+                    <div class="p-3.5 rounded-2xl bg-ochre-100 border border-ochre-300 text-sm text-umber-900">
+                        <strong>الطالب:</strong> ${s.name} — <strong>الشهر:</strong> ${monthKey}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">المبلغ المدفوع *</label>
+                            <input type="number" id="fee-amount" required min="1" step="any" value="${remaining || s.fee}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">العملة *</label>
+                            <select id="fee-currency" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${s.currency===c.code?'selected':''}>${c.name} (${c.code})</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">طريقة الدفع *</label>
+                            <select id="fee-method" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${PAYMENT_METHODS.map(m => `<option value="${m}">${m}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">تاريخ الدفع *</label>
+                            <input type="date" id="fee-date" required value="${todayStr}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-900 mb-1.5">ملاحظات</label>
+                        <input type="text" id="fee-notes" placeholder="رقم الحوالة أو ملاحظة..." class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-3 border-t border-ochre-200">
+                        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-ivory-200 text-umber-900 font-bold text-sm">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 font-bold text-sm shadow-md">تأكيد وترحيل الدفعة</button>
+                    </div>
+                </form>
+            `;
+            openModal('<i class="fa-solid fa-money-bill-trend-up text-ochre-400"></i> تسجيل دفعة رسوم شهرية', html);
+        }
+
+        function saveStudentFeePayment(e, studentId, monthKey) {
+            e.preventDefault();
+            const s = state.students.find(x => x.id === studentId);
+            state.payments.unshift({
+                id: generateId('pay'),
+                date: document.getElementById('fee-date').value,
+                type: 'income',
+                studentId: studentId,
+                monthKey: monthKey,
+                title: `رسوم شهرية - ${s ? s.name : 'طالب'}`,
+                amount: Number(document.getElementById('fee-amount').value),
+                currency: document.getElementById('fee-currency').value,
+                method: document.getElementById('fee-method').value,
+                notes: document.getElementById('fee-notes').value.trim()
+            });
+            saveState();
+            closeModal();
+            showToast('تم تسجيل الدفعة وترحيلها لبوابة المدير بنجاح');
+            renderCurrentTab();
+        }
+
+        // =========================================================================
+        // 11. TAB 6: DIRECTOR PANEL (بوابة المدير - محمية برمز مرور)
+        // =========================================================================
+        function renderDirector(container) {
+            if (!directorUnlocked) {
+                container.innerHTML = `
+                    <div class="max-w-md mx-auto mt-10 maknoon-card rounded-3xl overflow-hidden relative">
+                        <div class="maknoon-sidebar p-8 text-center text-ivory-50 relative">
+                            <div class="w-16 h-16 rounded-full medallion-gold flex items-center justify-center mx-auto mb-4 text-umber-900 text-2xl">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h2 class="font-amiri font-bold text-2xl text-ochre-300">بوابة مدير المؤسسة</h2>
+                            <p class="text-xs text-ivory-200/80 mt-1">هذا القسم خاص بالإدارة العليا ومحمي برمز مرور</p>
+                        </div>
+                        <form onsubmit="unlockDirector(event)" class="p-6 space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-umber-900 mb-2 text-center">أدخل رمز المرور (PIN)</label>
+                                <input type="password" id="director-pin-input" required autofocus placeholder="••••" class="w-full text-center tracking-widest text-2xl font-bold px-4 py-3 rounded-full border border-ochre-300 bg-white focus:outline-none focus:border-terra-600">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 font-bold text-sm shadow-md transition">
+                                <i class="fa-solid fa-lock-open ml-1.5 text-ochre-300"></i> فتح بوابة المدير
+                            </button>
+                            <p class="text-center text-xs text-taupe-500 pt-2">
+                                رمز المرور الافتراضي هو <strong class="text-terra-600">1234</strong> (يمكن تغييره من الإعدادات)
+                            </p>
+                        </form>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-amiri font-bold text-3xl text-umber-900 flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield text-terra-600 text-2xl"></i> بوابة مدير المؤسسة
+                        </h2>
+                        <p class="text-sm text-taupe-500 mt-1">إدارة أجور ونسب المعلمين، وسجل المدفوعات المالية متعدد العملات</p>
+                    </div>
+                    <button onclick="lockDirector()" class="px-5 py-2.5 rounded-full bg-red-50 hover:bg-red-100 text-status-absent border border-red-200 font-bold text-xs flex items-center gap-2 transition">
+                        <i class="fa-solid fa-lock"></i> قفل التبويب فوراً
+                    </button>
+                </div>
+
+                <!-- Sub-navigation -->
+                <div class="flex flex-wrap gap-2 mb-6 maknoon-card p-2 rounded-full">
+                    <button onclick="directorSubTab='teachers'; renderCurrentTab();" class="px-5 py-2.5 rounded-full text-sm font-bold transition ${directorSubTab==='teachers' ? 'bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 shadow' : 'text-umber-800 hover:bg-ivory-200'}">
+                        <i class="fa-solid fa-chalkboard-user ml-1.5 text-ochre-400"></i> المعلمون وأجورهم ونسبتهم %
+                    </button>
+                    <button onclick="directorSubTab='payments'; renderCurrentTab();" class="px-5 py-2.5 rounded-full text-sm font-bold transition ${directorSubTab==='payments' ? 'bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 shadow' : 'text-umber-800 hover:bg-ivory-200'}">
+                        <i class="fa-solid fa-coins ml-1.5 text-ochre-400"></i> سجل المدفوعات والفلاتر المالية
+                    </button>
+                    <button onclick="directorSubTab='settings'; renderCurrentTab();" class="px-5 py-2.5 rounded-full text-sm font-bold transition ${directorSubTab==='settings' ? 'bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 shadow' : 'text-umber-800 hover:bg-ivory-200'}">
+                        <i class="fa-solid fa-gear ml-1.5 text-ochre-400"></i> الإعدادات والأمان
+                    </button>
+                </div>
+
+                <div id="director-sub-content"></div>
+            `;
+
+            const subContainer = document.getElementById('director-sub-content');
+            if (directorSubTab === 'teachers') renderDirectorTeachers(subContainer);
+            else if (directorSubTab === 'payments') renderDirectorPayments(subContainer);
+            else renderDirectorSettings(subContainer);
+        }
+
+        function unlockDirector(e) {
+            e.preventDefault();
+            const pin = document.getElementById('director-pin-input').value.trim();
+            if (pin === state.settings.pin) {
+                directorUnlocked = true;
+                showToast('تم فتح بوابة مدير المؤسسة');
+                switchTab('director');
+            } else {
+                showToast('رمز المرور غير صحيح!', 'error');
+            }
+        }
+
+        function lockDirector() {
+            directorUnlocked = false;
+            showToast('تم قفل بوابة المدير بنجاح', 'info');
+            switchTab('dashboard');
+        }
+
+        // --- Director Sub-tab A: Teachers & Salaries ---
+        function calculateTeacherDues(teacher, monthKey) {
+            const teacherStudents = state.students.filter(s => s.teacherId === teacher.id);
+            if (teacher.payType === 'fixed') {
+                return { amount: Number(teacher.payValue || 0), detail: 'راتب شهري ثابت' };
+            }
+            if (teacher.payType === 'percentage') {
+                const studentIds = teacherStudents.map(s => s.id);
+                const collected = state.payments
+                    .filter(p => p.type === 'income' && p.monthKey === monthKey && studentIds.includes(p.studentId) && p.currency === teacher.currency)
+                    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+                const due = Math.round((collected * Number(teacher.payValue || 0)) / 100);
+                return { amount: due, detail: `${teacher.payValue}% من تحصيلات (${formatMoney(collected, teacher.currency)})` };
+            }
+            if (teacher.payType === 'per_session') {
+                const studentIds = teacherStudents.map(s => s.id);
+                let sessionsCount = 0;
+                Object.entries(state.attendance).forEach(([date, records]) => {
+                    if (date.startsWith(monthKey)) {
+                        studentIds.forEach(sid => {
+                            if (records[sid] && (records[sid].status === 'present' || records[sid].status === 'late')) {
+                                sessionsCount++;
+                            }
+                        });
+                    }
+                });
+                return { amount: sessionsCount * Number(teacher.payValue || 0), detail: `${toArabicDigits(sessionsCount)} حصة × ${formatMoney(teacher.payValue, teacher.currency)}` };
+            }
+            return { amount: 0, detail: '-' };
+        }
+
+        function renderDirectorTeachers(container) {
+            const mKey = uiFilters.teacherCalcMonth;
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-umber-800">حساب المستحقات لشهر:</label>
+                        <input type="month" value="${mKey}" onchange="uiFilters.teacherCalcMonth=this.value; renderCurrentTab();" class="px-4 py-2 rounded-full border border-ochre-200 text-sm bg-ivory-50">
+                    </div>
+                    <button onclick="openTeacherModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 font-bold text-xs flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-plus text-ochre-300"></i> إضافة معلم جديد
+                    </button>
+                </div>
+
+                <div class="maknoon-card rounded-3xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-ivory-200/80 text-umber-900 text-xs font-extrabold border-b border-ochre-200">
+                                    <th class="p-4">المعلم والتخصص</th>
+                                    <th class="p-4">الطلاب والحصص الأسبوعية</th>
+                                    <th class="p-4">نظام الأجر / النسبة</th>
+                                    <th class="p-4">المستحق التلقائي (${mKey})</th>
+                                    <th class="p-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-ochre-200/50 text-sm">
+                                ${state.teachers.length === 0 ? `
+                                    <tr><td colspan="5" class="p-8 text-center text-taupe-400">لا يوجد معلمون مسجلون</td></tr>
+                                ` : state.teachers.map(t => {
+                                    const tStudents = state.students.filter(s => s.teacherId === t.id);
+                                    const weeklyLoad = tStudents.reduce((sum, s) => sum + Number(s.weeklySessions || 2), 0);
+                                    const dues = calculateTeacherDues(t, mKey);
+                                    const payLabel = t.payType === 'fixed' ? `راتب ثابت: ${formatMoney(t.payValue, t.currency)}` :
+                                                     t.payType === 'percentage' ? `نسبة مئوية: ${t.payValue}% (${t.currency})` :
+                                                     `بالحصة: ${formatMoney(t.payValue, t.currency)}`;
+                                    return `
+                                        <tr class="hover:bg-ivory-100/80">
+                                            <td class="p-4">
+                                                <div class="font-bold text-umber-900">${t.name}</div>
+                                                <div class="text-xs text-taupe-500">${t.specialty || ''}</div>
+                                            </td>
+                                            <td class="p-4">
+                                                <div class="font-bold text-umber-900">${toArabicDigits(tStudents.length)} طلاب</div>
+                                                <div class="text-xs text-terra-600 font-semibold">${toArabicDigits(weeklyLoad)} حصة أسبوعياً</div>
+                                            </td>
+                                            <td class="p-4 text-xs font-bold text-umber-800">${payLabel}</td>
+                                            <td class="p-4">
+                                                <div class="font-extrabold text-terra-600">${formatMoney(dues.amount, t.currency)}</div>
+                                                <div class="text-[11px] text-taupe-500">${dues.detail}</div>
+                                            </td>
+                                            <td class="p-4">
+                                                <div class="flex items-center justify-center gap-1.5">
+                                                    <button onclick="openPayoutModal('${t.id}', ${dues.amount}, '${mKey}')" class="px-3.5 py-1.5 rounded-full bg-ochre-100 text-umber-900 hover:bg-ochre-200 border border-ochre-300 text-xs font-bold transition">صرف أجر</button>
+                                                    <button onclick="openTeacherModal('${t.id}')" class="p-2 rounded-full bg-ivory-200 text-umber-800 hover:bg-ochre-200"><i class="fa-solid fa-pen"></i></button>
+                                                    <button onclick="deleteTeacher('${t.id}')" class="p-2 rounded-full bg-red-50 text-status-absent hover:bg-red-100"><i class="fa-solid fa-trash"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openTeacherModal(teacherId = null) {
+            const t = teacherId ? state.teachers.find(x => x.id === teacherId) : null;
+            const html = `
+                <form onsubmit="saveTeacherForm(event, '${teacherId || ''}')" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">اسم المعلم *</label>
+                            <input type="text" id="tch-name" required value="${t ? t.name : ''}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">التخصص / المسارات</label>
+                            <input type="text" id="tch-spec" value="${t ? (t.specialty || '') : ''}" placeholder="مثال: الحفظ والتجويد" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">نوع الأجر *</label>
+                            <select id="tch-paytype" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                <option value="percentage" ${t && t.payType==='percentage'?'selected':''}>نسبة مئوية % من رسوم طلابه</option>
+                                <option value="fixed" ${t && t.payType==='fixed'?'selected':''}>راتب شهري ثابت</option>
+                                <option value="per_session" ${t && t.payType==='per_session'?'selected':''}>أجر بالحصة</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">قيمة الأجر أو النسبة % *</label>
+                            <input type="number" id="tch-payval" required min="0" step="any" value="${t ? t.payValue : 50}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">العملة *</label>
+                            <select id="tch-curr" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${t && t.currency===c.code?'selected':''}>${c.name} (${c.code})</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-3 border-t border-ochre-200">
+                        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-ivory-200 text-umber-900 font-bold text-sm">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 font-bold text-sm">حفظ المعلم</button>
+                    </div>
+                </form>
+            `;
+            openModal(t ? 'تعديل بيانات المعلم' : 'إضافة معلم جديد', html);
+        }
+
+        function saveTeacherForm(e, teacherId) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('tch-name').value.trim(),
+                specialty: document.getElementById('tch-spec').value.trim(),
+                payType: document.getElementById('tch-paytype').value,
+                payValue: Number(document.getElementById('tch-payval').value),
+                currency: document.getElementById('tch-curr').value
+            };
+            if (teacherId) {
+                const idx = state.teachers.findIndex(x => x.id === teacherId);
+                if (idx !== -1) state.teachers[idx] = { ...state.teachers[idx], ...data };
+                showToast('تم تحديث بيانات المعلم');
+            } else {
+                state.teachers.push({ id: generateId('tch'), ...data });
+                showToast('تمت إضافة المعلم بنجاح');
+            }
+            saveState();
+            closeModal();
+            renderCurrentTab();
+        }
+
+        function deleteTeacher(teacherId) {
+            openConfirm('حذف معلم', 'هل أنت متأكد من حذف هذا المعلم؟', () => {
+                state.teachers = state.teachers.filter(x => x.id !== teacherId);
+                saveState();
+                showToast('تم حذف المعلم');
+                renderCurrentTab();
+            });
+        }
+
+        function openPayoutModal(teacherId, suggestedAmount, monthKey) {
+            const t = state.teachers.find(x => x.id === teacherId);
+            if (!t) return;
+            const html = `
+                <form onsubmit="saveTeacherPayout(event, '${teacherId}', '${monthKey}')" class="space-y-4">
+                    <div class="p-3.5 rounded-2xl bg-ochre-100 border border-ochre-300 text-sm text-umber-900">
+                        صرف مستحقات المعلم: <strong>${t.name}</strong> عن شهر <strong>${monthKey}</strong>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">المبلغ *</label>
+                            <input type="number" id="po-amount" required min="1" step="any" value="${suggestedAmount}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">العملة *</label>
+                            <select id="po-curr" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${t.currency===c.code?'selected':''}>${c.name} (${c.code})</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">طريقة الدفع *</label>
+                            <select id="po-method" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${PAYMENT_METHODS.map(m => `<option value="${m}">${m}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">تاريخ الصرف *</label>
+                            <input type="date" id="po-date" required value="${todayStr}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-3 border-t border-ochre-200">
+                        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-ivory-200 text-umber-900 font-bold text-sm">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 font-bold text-sm">تسجيل الصرف في المدفوعات</button>
+                    </div>
+                </form>
+            `;
+            openModal('صرف مستحقات معلم', html);
+        }
+
+        function saveTeacherPayout(e, teacherId, monthKey) {
+            e.preventDefault();
+            const t = state.teachers.find(x => x.id === teacherId);
+            state.payments.unshift({
+                id: generateId('pay'),
+                date: document.getElementById('po-date').value,
+                type: 'expense',
+                teacherId: teacherId,
+                monthKey: monthKey,
+                title: `مستحقات المعلم - ${t ? t.name : ''}`,
+                amount: Number(document.getElementById('po-amount').value),
+                currency: document.getElementById('po-curr').value,
+                method: document.getElementById('po-method').value,
+                notes: `صرف أجر شهر ${monthKey}`
+            });
+            saveState();
+            closeModal();
+            showToast('تم تسجيل صرف المستحقات في سجل المدفوعات');
+            renderCurrentTab();
+        }
+
+        // --- Director Sub-tab B: Payments & Financial Filters ---
+        function renderDirectorPayments(container) {
+            const filtered = state.payments.filter(p => {
+                const matchCurr = uiFilters.payCurrency === 'all' || p.currency === uiFilters.payCurrency;
+                const matchMethod = uiFilters.payMethod === 'all' || p.method === uiFilters.payMethod;
+                const matchType = uiFilters.payType === 'all' || p.type === uiFilters.payType;
+                const matchMonth = !uiFilters.payMonth || (p.date && p.date.startsWith(uiFilters.payMonth));
+                const matchSearch = !uiFilters.paySearch || (p.title && p.title.toLowerCase().includes(uiFilters.paySearch.toLowerCase()));
+                return matchCurr && matchMethod && matchType && matchMonth && matchSearch;
+            });
+
+            const totalsByCurrency = {};
+            Object.keys(CURRENCIES).forEach(code => {
+                totalsByCurrency[code] = { income: 0, expense: 0 };
+            });
+            filtered.forEach(p => {
+                if (!totalsByCurrency[p.currency]) totalsByCurrency[p.currency] = { income: 0, expense: 0 };
+                if (p.type === 'income') totalsByCurrency[p.currency].income += Number(p.amount || 0);
+                else totalsByCurrency[p.currency].expense += Number(p.amount || 0);
+            });
+
+            container.innerHTML = `
+                <!-- Currency Summary Cards (EGP, USD, EUR, SAR) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                    ${Object.values(CURRENCIES).map(c => {
+                        const t = totalsByCurrency[c.code];
+                        const net = t.income - t.expense;
+                        return `
+                            <div class="maknoon-card p-4 rounded-3xl">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-taupe-500">${c.name}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-ochre-100 border border-ochre-300 text-umber-900 text-xs font-extrabold">${c.code}</span>
+                                </div>
+                                <div class="text-xl font-extrabold text-umber-900 mb-2">${formatMoney(net, c.code)}</div>
+                                <div class="flex justify-between text-[11px] font-bold pt-2 border-t border-ochre-200/60">
+                                    <span class="text-status-present">وارد: ${t.income.toLocaleString('ar-EG')}</span>
+                                    <span class="text-status-absent">منصرف: ${t.expense.toLocaleString('ar-EG')}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <!-- Live Multi-Filter Bar -->
+                <div class="maknoon-card p-4 rounded-3xl mb-6 flex flex-col lg:flex-row gap-3 items-center justify-between">
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 w-full lg:w-auto flex-1">
+                        <input type="text" value="${uiFilters.paySearch}" oninput="uiFilters.paySearch=this.value; renderCurrentTab();" placeholder="بحث في البيان..." class="px-3.5 py-2 rounded-full border border-ochre-200 text-xs bg-ivory-50">
+                        <select onchange="uiFilters.payCurrency=this.value; renderCurrentTab();" class="px-3 py-2 rounded-full border border-ochre-200 text-xs bg-ivory-50">
+                            <option value="all" ${uiFilters.payCurrency==='all'?'selected':''}>جميع العملات</option>
+                            ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${uiFilters.payCurrency===c.code?'selected':''}>${c.name} (${c.code})</option>`).join('')}
+                        </select>
+                        <select onchange="uiFilters.payMethod=this.value; renderCurrentTab();" class="px-3 py-2 rounded-full border border-ochre-200 text-xs bg-ivory-50">
+                            <option value="all" ${uiFilters.payMethod==='all'?'selected':''}>جميع طرق الدفع</option>
+                            ${PAYMENT_METHODS.map(m => `<option value="${m}" ${uiFilters.payMethod===m?'selected':''}>${m}</option>`).join('')}
+                        </select>
+                        <select onchange="uiFilters.payType=this.value; renderCurrentTab();" class="px-3 py-2 rounded-full border border-ochre-200 text-xs bg-ivory-50">
+                            <option value="all" ${uiFilters.payType==='all'?'selected':''}>الكل (إيراد ومصروف)</option>
+                            <option value="income" ${uiFilters.payType==='income'?'selected':''}>إيرادات (وارد)</option>
+                            <option value="expense" ${uiFilters.payType==='expense'?'selected':''}>مصروفات (منصرف)</option>
+                        </select>
+                        <input type="month" value="${uiFilters.payMonth}" onchange="uiFilters.payMonth=this.value; renderCurrentTab();" class="px-3 py-2 rounded-full border border-ochre-200 text-xs bg-ivory-50">
+                    </div>
+                    <button onclick="openManualPaymentModal()" class="w-full lg:w-auto px-5 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 hover:opacity-95 text-ivory-50 font-bold text-xs flex items-center justify-center gap-2 shadow">
+                        <i class="fa-solid fa-plus text-ochre-300"></i> إضافة دفعة
+                    </button>
+                </div>
+
+                <!-- Payments Table -->
+                <div class="maknoon-card rounded-3xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-ivory-200/80 text-umber-900 text-xs font-extrabold border-b border-ochre-200">
+                                    <th class="p-4">التاريخ</th>
+                                    <th class="p-4">البيان</th>
+                                    <th class="p-4">النوع</th>
+                                    <th class="p-4">المبلغ والعملة</th>
+                                    <th class="p-4">طريقة الدفع</th>
+                                    <th class="p-4 text-center">حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-ochre-200/50 text-sm">
+                                ${filtered.length === 0 ? `
+                                    <tr><td colspan="6" class="p-8 text-center text-taupe-400">لا توجد مدفوعات مطابقة للفلاتر المحددة</td></tr>
+                                ` : filtered.map(p => `
+                                    <tr class="hover:bg-ivory-100/80">
+                                        <td class="p-4 text-xs text-taupe-600 font-bold">${p.date}</td>
+                                        <td class="p-4">
+                                            <div class="font-bold text-umber-900">${p.title}</div>
+                                            ${p.notes ? `<div class="text-xs text-taupe-500">${p.notes}</div>` : ''}
+                                        </td>
+                                        <td class="p-4">
+                                            ${p.type === 'income'
+                                                ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-status-present border border-emerald-200">إيراد (وارد)</span>'
+                                                : '<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-status-absent border border-red-200">مصروف (منصرف)</span>'}
+                                        </td>
+                                        <td class="p-4 font-extrabold ${p.type==='income' ? 'text-status-present' : 'text-status-absent'}">
+                                            ${p.type==='income' ? '+' : '-'} ${formatMoney(p.amount, p.currency)}
+                                        </td>
+                                        <td class="p-4 text-xs font-bold text-umber-800">${p.method}</td>
+                                        <td class="p-4 text-center">
+                                            <button onclick="deletePayment('${p.id}')" class="p-2 rounded-full bg-red-50 text-status-absent hover:bg-red-100"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openManualPaymentModal() {
+            const html = `
+                <form onsubmit="saveManualPayment(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">نوع العملية *</label>
+                            <select id="mp-type" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                <option value="income">إيراد (وارد)</option>
+                                <option value="expense">مصروف (منصرف)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">التاريخ *</label>
+                            <input type="date" id="mp-date" required value="${todayStr}" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-900 mb-1.5">البيان / الوصف *</label>
+                        <input type="text" id="mp-title" required placeholder="مثال: اشتراك زووم شهري / تبرع..." class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">المبلغ *</label>
+                            <input type="number" id="mp-amount" required min="1" step="any" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">العملة *</label>
+                            <select id="mp-curr" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${Object.values(CURRENCIES).map(c => `<option value="${c.code}">${c.name} (${c.code})</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-umber-900 mb-1.5">طريقة الدفع *</label>
+                            <select id="mp-method" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 text-sm bg-white">
+                                ${PAYMENT_METHODS.map(m => `<option value="${m}">${m}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-3 border-t border-ochre-200">
+                        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-ivory-200 text-umber-900 font-bold text-sm">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 font-bold text-sm">حفظ العملية</button>
+                    </div>
+                </form>
+            `;
+            openModal('إضافة عملية دفع يدوياً', html);
+        }
+
+        function saveManualPayment(e) {
+            e.preventDefault();
+            state.payments.unshift({
+                id: generateId('pay'),
+                date: document.getElementById('mp-date').value,
+                type: document.getElementById('mp-type').value,
+                title: document.getElementById('mp-title').value.trim(),
+                amount: Number(document.getElementById('mp-amount').value),
+                currency: document.getElementById('mp-curr').value,
+                method: document.getElementById('mp-method').value,
+                notes: ''
+            });
+            saveState();
+            closeModal();
+            showToast('تمت إضافة العملية المالية بنجاح');
+            renderCurrentTab();
+        }
+
+        function deletePayment(payId) {
+            openConfirm('حذف عملية دفع', 'هل أنت متأكد من حذف هذه العملية من السجل المالي؟', () => {
+                state.payments = state.payments.filter(p => p.id !== payId);
+                saveState();
+                showToast('تم حذف العملية المالية');
+                renderCurrentTab();
+            });
+        }
+
+        // --- Director Sub-tab C: Settings & Reset ---
+        function renderDirectorSettings(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="maknoon-card p-6 rounded-3xl">
+                        <h3 class="font-amiri font-bold text-xl text-umber-900 mb-4">تغيير رمز المرور واسم الأكاديمية</h3>
+                        <form onsubmit="saveDirectorSettings(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-umber-900 mb-1.5">اسم الأكاديمية / المنصة</label>
+                                <input type="text" id="set-name" value="${state.settings.academyName}" required class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-umber-900 mb-1.5">رمز المرور الجديد (PIN)</label>
+                                <input type="text" id="set-pin" value="${state.settings.pin}" required minlength="4" class="w-full px-4 py-2.5 rounded-full border border-ochre-200 bg-white text-sm">
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-umber-800 to-terra-600 text-ivory-50 font-bold text-sm shadow">حفظ الإعدادات</button>
+                        </form>
+                    </div>
+
+                    <div class="maknoon-card p-6 rounded-3xl border-red-200 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-amiri font-bold text-xl text-status-absent mb-2">إدارة البيانات التجريبية</h3>
+                            <p class="text-xs text-taupe-600 leading-relaxed mb-4">
+                                يمكنك مسح جميع البيانات التجريبية للبدء من الصفر ببيانات منصتك الحقيقية، أو إعادة تحميل البيانات التجريبية للاختبار.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="clearAllData()" class="px-5 py-2.5 rounded-full bg-status-absent hover:opacity-90 text-white font-bold text-xs transition">
+                                <i class="fa-solid fa-trash-can ml-1"></i> مسح جميع البيانات والبدء من الصفر
+                            </button>
+                            <button onclick="resetToSampleData()" class="px-5 py-2.5 rounded-full bg-ivory-200 hover:bg-ivory-300 text-umber-900 font-bold text-xs transition">
+                                <i class="fa-solid fa-rotate-left ml-1"></i> استعادة البيانات التجريبية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveDirectorSettings(e) {
+            e.preventDefault();
+            state.settings.academyName = document.getElementById('set-name').value.trim();
+            state.settings.pin = document.getElementById('set-pin').value.trim();
+            saveState();
+            showToast('تم حفظ الإعدادات بنجاح');
+        }
+
+        function clearAllData() {
+            openConfirm('مسح جميع البيانات', 'سيتم حذف جميع الطلاب والمعلمين والحضور والمدفوعات للبدء من الصفر. هل أنت متأكد؟', () => {
+                state.teachers = [];
+                state.students = [];
+                state.attendance = {};
+                state.monthlyEvals = {};
+                state.payments = [];
+                uiFilters.monthlyStudentId = '';
+                saveState();
+                showToast('تم مسح جميع البيانات بنجاح، يمكنك البدء الآن');
+                renderCurrentTab();
+            });
+        }
+
+        function resetToSampleData() {
+            openConfirm('استعادة البيانات التجريبية', 'سيتم استبدال البيانات الحالية ببيانات تجريبية عربية مرتبة. هل تريد المتابعة؟', () => {
+                state = createSampleData();
+                saveState();
+                uiFilters.monthlyStudentId = state.students[0].id;
+                showToast('تمت استعادة البيانات التجريبية بنجاح');
+                renderCurrentTab();
+            });
+        }
+
+        // =========================================================================
+        // 12. JSON BACKUP & RESTORE
+        // =========================================================================
+        function exportBackupJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute('href', dataStr);
+            a.setAttribute('download', `نسخة_احتياطية_أكاديمية_مكنون_${todayStr}.json`);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('تم تصدير النسخة الاحتياطية بنجاح');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && Array.isArray(imported.students)) {
+                        state = imported;
+                        saveState();
+                        showToast('تم استيراد النسخة الاحتياطية بنجاح');
+                        renderCurrentTab();
+                    } else {
+                        showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+                    }
+                } catch (err) {
+                    showToast('خطأ في قراءة الملف', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // =========================================================================
+        // 13. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            switchTab('dashboard');
+        });
+    </script>
+</body>
+</html>
+```
