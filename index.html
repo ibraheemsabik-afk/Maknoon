@@ -6,47 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة مكنون لتحفيظ القرآن الكريم</title>
 
-    <!-- Google Fonts: Tajawal (Fallback) & Amiri Quran (Mushaf) -->
+    <!-- Fallback Arabic Font (non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- html2pdf.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Hacen', 'Hacen Tunisia', 'Hacen Promoter', 'Tajawal', 'sans-serif'],
-                        quran: ['Amiri Quran', 'UthmanTaha', 'serif']
-                    },
-                    colors: {
-                        cream: { 50: '#FDFBF7', 100: '#F8F4EC', 200: '#EFE8DA', 300: '#E2D5BE' },
-                        emeraldDeep: { 950: '#022C22', 900: '#064E3B', 800: '#065F46', 700: '#047857', 100: '#D1FAE5', 50: '#ECFDF5' },
-                        gold: { 700: '#92400E', 600: '#B45309', 500: '#D97706', 400: '#F59E0B', 300: '#FCD34D', 200: '#FDE68A', 100: '#FEF3C7', 50: '#FFFBEB' }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- PDF.js for Photographed PDF Mushaf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
     <style>
         :root {
-            --main-font: 'Hacen', 'Hacen Tunisia', 'Hacen Promoter', 'Tajawal', sans-serif;
-            --primary: #065F46;
-            --primary-dark: #044634;
-            --accent: #D97706;
-            --accent-dark: #B45309;
-            --bg-main: #F8F4EC;
-            --header-bg: #022C22;
+            --primary: #0f5132;
+            --primary-dark: #0a3622;
+            --accent: #c59d5f;
+            --accent-dark: #a67f42;
+            --header-bg: #082f1d;
+            --bg-main: #faf8f5;
+            --main-font: 'Hacen', 'Hacen Tunisia', 'Hacen Promoter', 'Tajawal', Tahoma, sans-serif;
         }
 
         @font-face {
@@ -55,86 +34,56 @@
                  url('./hacen.woff2') format('woff2'),
                  url('./hacen.ttf') format('truetype'),
                  url('./hacen.otf') format('opentype');
-            font-weight: 400 700;
+            font-weight: 400 800;
             font-style: normal;
             font-display: swap;
         }
 
-        body, button, input, select, textarea, table, th, td, h1, h2, h3, h4, h5, h6, p, span, div, a, label {
+        * { box-sizing: border-box; }
+        body, button, input, select, textarea, table, th, td {
             font-family: var(--main-font);
         }
 
-        .fa, .fa-solid, .fa-regular, .fa-brands {
-            font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands' !important;
-        }
-        .fa-brands { font-family: 'Font Awesome 6 Brands' !important; }
-
         body {
             background-color: var(--bg-main);
-            background-image: radial-gradient(rgba(217, 119, 6, 0.08) 1.5px, transparent 1.5px);
-            background-size: 28px 28px;
-            color: #022C22;
+            background-image: radial-gradient(rgba(197, 157, 95, 0.12) 1.2px, transparent 1.2px);
+            background-size: 26px 26px;
+            color: #132a1e;
         }
 
-        .maknoon-topbar { background-color: var(--header-bg) !important; }
-        .maknoon-sidebar { background: linear-gradient(180deg, var(--header-bg) 0%, var(--primary) 100%) !important; }
-        .maknoon-card {
-            background-color: #FDFBF7;
-            border: 1px solid #E2D5BE;
-            box-shadow: 0 4px 16px -4px rgba(2, 44, 34, 0.06);
+        .mk-header { background-color: var(--header-bg); }
+        .mk-sidebar { background: linear-gradient(180deg, var(--header-bg) 0%, var(--primary) 100%); }
+        .mk-btn-primary { background-color: var(--primary); color: #ffffff; }
+        .mk-btn-primary:hover { background-color: var(--primary-dark); }
+        .mk-btn-gold { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #ffffff; }
+        .mk-btn-gold:hover { filter: brightness(0.95); }
+        .mk-card {
+            background: #ffffff;
+            border: 1px solid #e7dfd1;
+            box-shadow: 0 4px 14px -4px rgba(15, 81, 50, 0.08);
         }
-        .emerald-btn { background-color: var(--primary) !important; color: #FDFBF7 !important; }
-        .emerald-btn:hover { background-color: var(--primary-dark) !important; }
-        .gold-badge { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%) !important; color: #FFFFFF !important; }
+        .mk-text-primary { color: var(--primary); }
+        .mk-text-accent { color: var(--accent-dark); }
 
-        @keyframes pulseRing {
+        @keyframes pulseLive {
             0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-            70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
             100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
-        .live-pulse { animation: pulseRing 2s infinite; }
+        .live-dot { animation: pulseLive 1.8s infinite; }
 
-        /* Quran Reader Styling */
-        .mushaf-text {
-            font-family: 'Amiri Quran', serif !important;
-            line-height: 2.35;
-            text-align: justify;
-            text-align-last: center;
-            word-spacing: 2px;
+        /* Photographed & PDF Mushaf Filters */
+        .mushaf-filter-normal { filter: none; }
+        .mushaf-filter-warm { filter: sepia(0.24) contrast(1.03) brightness(0.98); }
+        .mushaf-filter-night { filter: invert(0.91) hue-rotate(180deg) contrast(0.95); }
+        .mushaf-frame {
+            border: 3px double var(--accent);
+            border-radius: 14px;
+            background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 10px 28px -8px rgba(8, 47, 29, 0.25);
         }
-        .mushaf-ayah-num {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--main-font) !important;
-            font-size: 0.5em;
-            color: #92400E;
-            background: #FEF3C7;
-            border: 1.5px solid #D97706;
-            border-radius: 9999px;
-            min-width: 1.85em;
-            height: 1.85em;
-            padding: 0 0.35em;
-            margin: 0 0.25em;
-            vertical-align: middle;
-        }
-        .mushaf-theme-cream { background-color: #FCF8EC !important; color: #1F2937 !important; border-color: #D97706 !important; }
-        .mushaf-theme-white { background-color: #FFFFFF !important; color: #111827 !important; border-color: #CBD5E1 !important; }
-        .mushaf-theme-night { background-color: #0F172A !important; color: #F1F5F9 !important; border-color: #334155 !important; }
-        .mushaf-theme-night .mushaf-ayah-num { background: #1E293B; color: #FCD34D; border-color: #D97706; }
-
-        .tj-madd-lazim { color: #B91C1C; font-weight: 700; }
-        .tj-madd-wajib { color: #EA580C; font-weight: 700; }
-        .tj-ghunnah { color: #059669; font-weight: 700; }
-        .tj-qalqalah { color: #2563EB; font-weight: 700; }
-        .tj-silent { color: #9CA3AF; }
-        .mushaf-theme-night .tj-madd-lazim { color: #F87171; }
-        .mushaf-theme-night .tj-madd-wajib { color: #FB923C; }
-        .mushaf-theme-night .tj-ghunnah { color: #34D399; }
-        .mushaf-theme-night .tj-qalqalah { color: #60A5FA; }
-        .mushaf-theme-night .tj-silent { color: #64748B; }
-
-        .mushaf-fullscreen-wrap {
+        .mushaf-fullscreen {
             position: fixed !important;
             inset: 0 !important;
             z-index: 60 !important;
@@ -142,182 +91,162 @@
             background: var(--bg-main) !important;
             padding: 1rem !important;
         }
-
-        @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
-            #print-area {
-                position: absolute;
-                left: 0; top: 0; width: 100%;
-                padding: 0; margin: 0;
-                background: #FDFBF7 !important;
-            }
-            .no-print { display: none !important; }
-        }
     </style>
-    <style id="custom-hacen-font-style"></style>
+    <style id="custom-hacen-style"></style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
     <!-- Top Portal Switcher Bar -->
-    <header class="maknoon-topbar text-cream-50 border-b border-gold-500/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 no-print shadow-md">
+    <header class="mk-header text-white border-b border-amber-400/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 shadow-md">
         <div class="flex items-center gap-2.5">
-            <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-xl bg-emeraldDeep-900 text-gold-300 border border-gold-500/30">
-                <i class="fa-solid fa-bars"></i>
+            <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-xl bg-white/10 text-amber-300 hover:bg-white/20" aria-label="القائمة">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <div id="topbar-logo-wrap" class="w-9 h-9 rounded-full gold-badge flex items-center justify-center shadow overflow-hidden flex-shrink-0">
-                <i class="fa-solid fa-book-quran text-sm"></i>
+            <div id="topbar-logo" class="w-9 h-9 rounded-full mk-btn-gold flex items-center justify-center shadow overflow-hidden flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </div>
             <div>
-                <span id="topbar-academy-name" class="font-extrabold text-base md:text-lg text-gold-300">منصة مكنون</span>
-                <span class="hidden sm:inline text-xs text-emeraldDeep-100/75 mr-1">| لتحفيظ القرآن الكريم</span>
+                <span id="topbar-title" class="font-extrabold text-base md:text-lg text-amber-300">منصة مكنون</span>
+                <span class="hidden sm:inline text-xs text-emerald-100/80 mr-1">| لتحفيظ القرآن الكريم</span>
             </div>
         </div>
 
-        <div class="flex items-center bg-emeraldDeep-900/90 p-1 rounded-full border border-gold-500/30">
+        <div class="flex items-center bg-black/25 p-1 rounded-full border border-amber-400/30">
             <button onclick="switchPortal('admin')" id="btn-portal-admin" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                 <span>لوحة المعلم والإدارة</span>
             </button>
             <button onclick="switchPortal('student')" id="btn-portal-student" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
-                <i class="fa-solid fa-user-graduate"></i>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
                 <span>بوابة الطالب</span>
             </button>
         </div>
     </header>
 
-    <!-- Main Layout -->
+    <!-- Main App Layout -->
     <div class="flex-1 flex flex-col md:flex-row relative">
-        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-emeraldDeep-950/60 z-30 hidden md:hidden no-print"></div>
+        <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
 
-        <aside id="sidebar" class="maknoon-sidebar text-cream-50 w-72 flex-shrink-0 fixed md:sticky top-14 right-0 h-[calc(100vh-3.5rem)] z-30 transform translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-2xl no-print border-l border-gold-500/25">
+        <aside id="sidebar" class="mk-sidebar text-white w-68 md:w-64 flex-shrink-0 fixed md:sticky top-14 right-0 h-[calc(100vh-3.5rem)] z-30 transform translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-xl border-l border-amber-400/20">
             <div class="p-4 overflow-y-auto flex-1">
-                <div class="flex items-center justify-between mb-5 pb-3 border-b border-gold-500/25">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-amber-400/20">
                     <div>
-                        <h2 id="sidebar-portal-title" class="font-extrabold text-lg text-gold-300">لوحة المعلم والإدارة</h2>
-                        <p id="sidebar-portal-sub" class="text-[11px] text-emeraldDeep-100/75 mt-0.5">منصة مكنون لتحفيظ القرآن الكريم</p>
+                        <h2 id="sidebar-heading" class="font-extrabold text-base text-amber-300">لوحة المعلم والإدارة</h2>
+                        <p id="sidebar-sub" class="text-[11px] text-emerald-100/75 mt-0.5">منصة مكنون لتحفيظ القرآن الكريم</p>
                     </div>
-                    <button onclick="toggleSidebar()" class="md:hidden text-gold-300 hover:text-white p-1">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
+                    <button onclick="toggleMobileSidebar()" class="md:hidden text-amber-300 p-1">✕</button>
                 </div>
                 <nav id="sidebar-nav" class="space-y-1.5"></nav>
             </div>
-            <div id="sidebar-footer" class="p-4 border-t border-gold-500/25 bg-emeraldDeep-950/60"></div>
+            <div id="sidebar-footer" class="p-3.5 border-t border-amber-400/20 bg-black/25 text-xs"></div>
         </aside>
 
-        <main class="flex-1 min-w-0 p-4 md:p-7 overflow-y-auto no-print">
+        <main class="flex-1 min-w-0 p-4 md:p-6 overflow-y-auto">
             <div id="app-content" class="max-w-7xl mx-auto"></div>
         </main>
     </div>
 
     <!-- Reusable Modal -->
-    <div id="modal-container" class="fixed inset-0 bg-emeraldDeep-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
-        <div id="modal-box" class="bg-cream-50 rounded-3xl shadow-2xl border border-cream-300 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="px-6 py-4 maknoon-sidebar text-cream-50 flex items-center justify-between border-b border-gold-500/30">
-                <h3 id="modal-title" class="font-bold text-lg flex items-center gap-2 text-gold-300"></h3>
-                <button onclick="closeModal()" class="text-gold-300 hover:text-white p-1.5 rounded-full hover:bg-emeraldDeep-900 transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#faf8f5] rounded-3xl shadow-2xl border border-[#e7dfd1] w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-3.5 mk-sidebar text-white flex items-center justify-between border-b border-amber-400/30">
+                <h3 id="modal-title" class="font-bold text-base text-amber-300"></h3>
+                <button onclick="closeModal()" class="text-amber-300 hover:text-white px-2 py-1 rounded-full hover:bg-white/10 font-bold">✕</button>
             </div>
-            <div id="modal-body" class="p-6 overflow-y-auto flex-1"></div>
+            <div id="modal-body" class="p-5 overflow-y-auto flex-1"></div>
         </div>
     </div>
 
-    <!-- Custom Confirm Modal -->
-    <div id="confirm-modal" class="fixed inset-0 bg-emeraldDeep-950/70 z-50 hidden items-center justify-center p-4 no-print">
-        <div class="bg-cream-50 rounded-3xl shadow-2xl border border-cream-300 w-full max-w-md p-6 text-center space-y-4">
-            <div class="w-14 h-14 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto text-2xl">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <h3 id="confirm-title" class="font-extrabold text-xl text-emeraldDeep-950">تأكيد الإجراء</h3>
-            <p id="confirm-message" class="text-sm text-gray-600"></p>
+    <!-- Custom Confirm Modal (No browser confirm()) -->
+    <div id="confirm-backdrop" class="fixed inset-0 bg-black/65 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-[#e7dfd1] w-full max-w-md p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto font-extrabold text-xl">!</div>
+            <h3 id="confirm-title" class="font-extrabold text-lg text-gray-900">تأكيد الإجراء</h3>
+            <p id="confirm-msg" class="text-sm text-gray-600"></p>
             <div class="flex justify-center gap-3 pt-2">
-                <button onclick="closeConfirm()" class="px-6 py-2 rounded-full bg-cream-200 hover:bg-cream-300 font-bold text-sm">إلغاء</button>
-                <button onclick="executeConfirm()" class="px-6 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm">تأكيد</button>
+                <button onclick="closeConfirm()" class="px-5 py-2 rounded-full bg-gray-100 hover:bg-gray-200 font-bold text-xs">إلغاء</button>
+                <button onclick="runConfirmAction()" class="px-5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs">تأكيد</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
-
-    <!-- Print Area for Clean Arabic PDF -->
-    <div id="print-area" class="hidden"></div>
+    <!-- Toast Notifications -->
+    <div id="toast-box" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
-        // =========================================================================
-        // 1. CONSTANTS & REFERENCE DATA
-        // =========================================================================
-        const STORAGE_KEY = 'maknoon_academy_v3_db';
-        const STUDENT_SESSION_KEY = 'maknoon_student_session_id';
+    (function() {
+        'use strict';
 
-        const nowDate = new Date();
-        const todayStr = nowDate.toISOString().split('T')[0];
-        const currentYear = nowDate.getFullYear();
-        const currentMonth = nowDate.getMonth() + 1;
-        const currentMonthStr = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
+        // =========================================================================
+        // 1. CONSTANTS & STATIC DATA
+        // =========================================================================
+        const STORAGE_KEY = 'maknoon_academy_v4_db';
+        const STUDENT_SESSION_KEY = 'maknoon_student_session_v4';
+        const FONT_STORAGE_KEY = 'maknoon_hacen_font_v4';
+        const IDB_NAME = 'MaknoonMushafPDF_v4';
+        const IDB_STORE = 'pdfs';
+
+        const now = new Date();
+        const todayStr = now.toISOString().split('T')[0];
+        const curYear = now.getFullYear();
+        const curMonth = now.getMonth() + 1;
+        const curMonthKey = `${curYear}-${String(curMonth).padStart(2, '0')}`;
 
         const TRACKS = [
-            { id: 'tafseer', name: 'مسار التفسير', icon: 'fa-book-open-reader', color: 'bg-teal-50 text-teal-800 border-teal-200' },
-            { id: 'tajweed', name: 'مسار متون التجويد', icon: 'fa-microphone-lines', color: 'bg-amber-50 text-amber-800 border-amber-200' },
-            { id: 'qiraat', name: 'مسار القراءات والإجازات', icon: 'fa-scroll', color: 'bg-purple-50 text-purple-800 border-purple-200' },
-            { id: 'hifz_rev', name: 'مسار الحفظ والمراجعة', icon: 'fa-book-quran', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-            { id: 'revision', name: 'مسار المراجعة', icon: 'fa-rotate', color: 'bg-blue-50 text-blue-800 border-blue-200' }
+            { id: 'tafseer', name: 'مسار التفسير', cls: 'bg-teal-50 text-teal-800 border-teal-200' },
+            { id: 'tajweed', name: 'مسار متون التجويد', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+            { id: 'qiraat', name: 'مسار القراءات والإجازات', cls: 'bg-purple-50 text-purple-800 border-purple-200' },
+            { id: 'hifz_rev', name: 'مسار الحفظ والمراجعة', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+            { id: 'revision', name: 'مسار المراجعة', cls: 'bg-blue-50 text-blue-800 border-blue-200' }
         ];
 
-        const RATINGS = [
-            { value: 'ممتاز', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-            { value: 'جيد جداً', cls: 'bg-teal-100 text-teal-800 border-teal-300' },
-            { value: 'جيد', cls: 'bg-amber-100 text-amber-800 border-amber-300' },
-            { value: 'مقبول', cls: 'bg-orange-100 text-orange-800 border-orange-300' }
-        ];
+        const GRADES = ['ممتاز', 'جيد جداً', 'جيد', 'مقبول'];
 
-        const ATTENDANCE_STATUS = {
-            present: { label: 'حاضر', bg: 'bg-emerald-700', light: 'bg-emerald-50 text-emerald-800 border-emerald-200', icon: 'fa-check' },
-            absent: { label: 'غائب', bg: 'bg-red-700', light: 'bg-red-50 text-red-800 border-red-200', icon: 'fa-xmark' },
-            excused: { label: 'مستأذن', bg: 'bg-amber-600', light: 'bg-amber-50 text-amber-800 border-amber-200', icon: 'fa-envelope-open-text' },
-            late: { label: 'متأخر', bg: 'bg-orange-600', light: 'bg-orange-50 text-orange-800 border-orange-200', icon: 'fa-clock' }
+        const ATT_STATUS = {
+            present: { label: 'حاضر', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300', btn: 'bg-emerald-700 text-white' },
+            absent: { label: 'غائب', cls: 'bg-red-100 text-red-800 border-red-300', btn: 'bg-red-700 text-white' },
+            excused: { label: 'مستأذن', cls: 'bg-amber-100 text-amber-800 border-amber-300', btn: 'bg-amber-600 text-white' },
+            late: { label: 'متأخر', cls: 'bg-orange-100 text-orange-800 border-orange-300', btn: 'bg-orange-600 text-white' }
         };
 
         const CURRENCIES = {
-            EGP: { code: 'EGP', name: 'جنيه مصري', symbol: 'ج.م' },
-            USD: { code: 'USD', name: 'دولار أمريكي', symbol: '$' },
-            EUR: { code: 'EUR', name: 'يورو', symbol: '€' },
-            SAR: { code: 'SAR', name: 'ريال سعودي', symbol: 'ر.س' }
+            EGP: { code: 'EGP', name: 'جنيه مصري', sym: 'ج.م' },
+            USD: { code: 'USD', name: 'دولار أمريكي', sym: '$' },
+            EUR: { code: 'EUR', name: 'يورو', sym: '€' },
+            SAR: { code: 'SAR', name: 'ريال سعودي', sym: 'ر.س' }
         };
 
-        const PAYMENT_METHODS = ['تحويل بنكي', 'فودافون كاش', 'إنستاباي', 'نقدي', 'STC Pay', 'PayPal'];
+        const PAY_METHODS = ['تحويل بنكي', 'فودافون كاش / محفظة', 'نقدي', 'إنستاباي', 'باي بال'];
         const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
         const WEEK_DAYS = [
             { id: 'sat', jsDay: 6, name: 'السبت' },
             { id: 'sun', jsDay: 0, name: 'الأحد' },
-            { id: 'mon', jsDay: 1, name: 'الاثنين' },
+            { id: 'mon', jsDay: 1, name: 'الإثنين' },
             { id: 'tue', jsDay: 2, name: 'الثلاثاء' },
             { id: 'wed', jsDay: 3, name: 'الأربعاء' },
             { id: 'thu', jsDay: 4, name: 'الخميس' },
             { id: 'fri', jsDay: 5, name: 'الجمعة' }
         ];
 
-        const SUPERVISOR_PERMISSIONS = [
-            { id: 'view_teachers', label: 'الاطلاع على المعلمين وأجورهم ونسبهم' },
-            { id: 'edit_teachers', label: 'إضافة وتعديل المعلمين وصرف مستحقاتهم' },
-            { id: 'view_payments', label: 'الاطلاع على قائمة المدفوعات والعملات' },
+        const SUP_PERMS = [
+            { id: 'view_teachers', label: 'الاطلاع على المعلمين والأجور' },
+            { id: 'edit_teachers', label: 'تعديل وإضافة المعلمين' },
+            { id: 'view_payments', label: 'الاطلاع على سجل المدفوعات' },
             { id: 'edit_payments', label: 'إضافة وتعديل المدفوعات' },
-            { id: 'manage_students_fees', label: 'متابعة وتعديل الرسوم الشهرية للطلاب' },
-            { id: 'manage_branding', label: 'تعديل الهوية البصرية والشعار والألوان' }
+            { id: 'view_branding', label: 'الهوية البصرية والألوان' },
+            { id: 'view_settings', label: 'الإعدادات والنسخ الاحتياطي' }
         ];
 
         const THEME_PRESETS = [
-            { name: 'الزمردي والذهبي (الافتراضي)', primary: '#065F46', accent: '#D97706', bgMain: '#F8F4EC', headerBg: '#022C22' },
-            { name: 'الأزرق الملكي والذهبي', primary: '#1E3A8A', accent: '#D97706', bgMain: '#F1F5F9', headerBg: '#0F172A' },
-            { name: 'البني التراثي والكريمي', primary: '#78350F', accent: '#B45309', bgMain: '#FAF5EE', headerBg: '#451A03' },
-            { name: 'الأخضر الزيتوني والبرونزي', primary: '#3F6212', accent: '#A16207', bgMain: '#F7F8F3', headerBg: '#1A2E05' }
+            { name: 'الزمردي والذهبي (الافتراضي)', primary: '#0f5132', accent: '#c59d5f', headerBg: '#082f1d', bgMain: '#faf8f5' },
+            { name: 'الأزرق الملكي والذهبي', primary: '#1e3a8a', accent: '#d97706', headerBg: '#0f172a', bgMain: '#f1f5f9' },
+            { name: 'البني التراثي والكريمي', primary: '#78350f', accent: '#b45309', headerBg: '#451a03', bgMain: '#faf5ee' },
+            { name: 'الأخضر الزيتوني والبرونزي', primary: '#3f6212', accent: '#a16207', headerBg: '#1a2e05', bgMain: '#f7f8f3' }
         ];
 
-        // 30 Juzs: [juzNumber, juzName, startSurah, madinaPage(604), shamarlyPage(522)]
-        const JUZ_PAGES = [
+        // 30 Juzs: [num, name, startSurah, madinaPage(604), shamarlyPage(522)]
+        const JUZ_LIST = [
             [1,'الم','الفاتحة',1,1],[2,'سيقول','البقرة',22,19],[3,'تلك الرسل','البقرة',42,36],[4,'لن تنالوا','آل عمران',62,53],[5,'والمحصنات','النساء',82,71],
             [6,'لا يحب الله','النساء',102,88],[7,'وإذا سمعوا','المائدة',121,106],[8,'ولو أننا','الأنعام',142,123],[9,'قال الملأ','الأعراف',162,140],[10,'واعلموا','الأنفال',182,158],
             [11,'يعتذرون','التوبة',201,175],[12,'وما من دابة','هود',222,192],[13,'وما أبرئ','يوسف',242,209],[14,'ربما','الحجر',262,227],[15,'سبحان الذي','الإسراء',282,244],
@@ -326,7 +255,7 @@
             [26,'حم','الأحقاف',502,434],[27,'قال فما خطبكم','الذاريات',522,452],[28,'قد سمع الله','المجادلة',542,469],[29,'تبارك الذي','الملك',562,487],[30,'عمّ','النبأ',582,504]
         ];
 
-        // 114 Surahs: [number, name, type, ayahsCount, madinaPage(604), shamarlyPage(522)]
+        // 114 Surahs: [num, name, type, ayahs, madinaPage(604), shamarlyPage(522)]
         const SURAHS = [
             [1,'الفاتحة','مكية',7,1,1],[2,'البقرة','مدنية',286,2,2],[3,'آل عمران','مدنية',200,50,43],[4,'النساء','مدنية',176,77,66],[5,'المائدة','مدنية',120,106,91],
             [6,'الأنعام','مكية',165,128,110],[7,'الأعراف','مكية',206,151,130],[8,'الأنفال','مدنية',75,177,153],[9,'التوبة','مدنية',129,187,161],[10,'يونس','مكية',109,208,179],
@@ -339,4 +268,2173 @@
             [41,'فصلت','مكية',54,477,412],[42,'الشورى','مكية',53,483,417],[43,'الزخرف','مكية',89,489,423],[44,'الدخان','مكية',59,496,429],[45,'الجاثية','مكية',37,499,431],
             [46,'الأحقاف','مكية',35,502,434],[47,'محمد','مدنية',38,507,438],[48,'الفتح','مدنية',29,511,442],[49,'الحجرات','مدنية',18,515,445],[50,'ق','مكية',45,518,448],
             [51,'الذاريات','مكية',60,520,450],[52,'الطور','مكية',49,523,452],[53,'النجم','مكية',62,526,455],[54,'القمر','مكية',55,528,457],[55,'الرحمن','مدنية',78,531,459],
-            [56,'الواقعة','مكية',96,534,462],[57,'الحديد','مدنية',29,537,465],[58,'المجادلة','مدنية',22,542,469],[59,'الحشر','م
+            [56,'الواقعة','مكية',96,534,462],[57,'الحديد','مدنية',29,537,465],[58,'المجادلة','مدنية',22,542,469],[59,'الحشر','مدنية',24,545,472],[60,'الممتحنة','مدنية',13,549,475],
+            [61,'الصف','مدنية',14,551,477],[62,'الجمعة','مدنية',11,553,478],[63,'المنافقون','مدنية',11,554,479],[64,'التغابن','مدنية',18,556,481],[65,'الطلاق','مدنية',12,558,483],
+            [66,'التحريم','مدنية',12,560,484],[67,'الملك','مكية',30,562,486],[68,'القلم','مكية',52,564,488],[69,'الحاقة','مكية',52,566,490],[70,'المعارج','مكية',44,568,491],
+            [71,'نوح','مكية',28,570,493],[72,'الجن','مكية',28,572,495],[73,'المزمل','مكية',20,574,496],[74,'المدثر','مكية',56,575,497],[75,'القيامة','مكية',40,577,499],
+            [76,'الإنسان','مدنية',31,578,500],[77,'المرسلات','مكية',50,580,502],[78,'النبأ','مكية',40,582,504],[79,'النازعات','مكية',46,583,504],[80,'عبس','مكية',42,585,506],
+            [81,'التكوير','مكية',29,586,507],[82,'الانفطار','مكية',19,587,507],[83,'المطففين','مكية',36,587,508],[84,'الانشقاق','مكية',25,589,509],[85,'البروج','مكية',22,590,510],
+            [86,'الطارق','مكية',17,591,511],[87,'الأعلى','مكية',19,591,511],[88,'الغاشية','مكية',26,592,512],[89,'الفجر','مكية',30,593,513],[90,'البلد','مكية',20,594,514],
+            [91,'الشمس','مكية',15,595,514],[92,'الليل','مكية',21,595,515],[93,'الضحى','مكية',11,596,515],[94,'الشرح','مكية',8,596,516],[95,'التين','مكية',8,597,516],
+            [96,'العلق','مكية',19,597,516],[97,'القدر','مكية',5,598,517],[98,'البينة','مدنية',8,598,517],[99,'الزلزلة','مدنية',8,599,518],[100,'العاديات','مكية',11,599,518],
+            [101,'القارعة','مكية',11,600,518],[102,'التكاثر','مكية',8,600,519],[103,'العصر','مكية',3,601,519],[104,'الهمزة','مكية',9,601,519],[105,'الفيل','مكية',5,601,519],
+            [106,'قريش','مكية',4,602,520],[107,'الماعون','مكية',7,602,520],[108,'الكوثر','مكية',3,602,520],[109,'الكافرون','مكية',6,603,520],[110,'النصر','مدنية',3,603,521],
+            [111,'المسد','مكية',5,603,521],[112,'الإخلاص','مكية',4,604,521],[113,'الفلق','مكية',5,604,522],[114,'الناس','مكية',6,604,522]
+        ];
+
+        // =========================================================================
+        // 2. RUNTIME STATE & UI FILTERS
+        // =========================================================================
+        let state = null;
+        let portal = 'admin';
+        let adminTab = 'dashboard';
+        let studentTab = 'overview';
+        let loggedStudentId = null;
+        let dirUnlocked = false;
+        let dirRole = null; // 'director' | 'supervisor'
+        let loggedSupId = null;
+        let dirLoginMode = 'director';
+        let dirSubTab = 'teachers';
+        let pendingConfirmFn = null;
+
+        const pdfDocsCache = { madina: null, shamarly: null };
+        const pdfMetaCache = { madina: null, shamarly: null };
+        let pdfRenderSeq = 0;
+
+        const ui = {
+            stdSearch: '',
+            stdTrack: 'all',
+            dailyDate: todayStr,
+            dailyOnlyToday: true,
+            monthlyStdId: '',
+            monthlyYear: curYear,
+            monthlyMonth: curMonth,
+            feesYear: curYear,
+            feesMonth: curMonth,
+            payCurrency: 'all',
+            payMethod: 'all',
+            paySearch: '',
+            mushafType: 'madina',
+            pageMadina: 1,
+            pageShamarly: 1,
+            zoom: 1.0,
+            twoPage: false,
+            filter: 'normal',
+            fullscreen: false,
+            indexOpen: true,
+            indexTab: 'surahs',
+            surahSearch: ''
+        };
+
+        // =========================================================================
+        // 3. UTILITIES, STATE MIGRATION & STORAGE
+        // =========================================================================
+        function uid(p = 'id') { return `${p}_${Date.now()}_${Math.floor(Math.random() * 9999)}`; }
+        function esc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function getDayFromDate(dateStr) {
+            try {
+                const d = new Date(dateStr + 'T12:00:00');
+                return WEEK_DAYS.find(w => w.jsDay === d.getDay()) || WEEK_DAYS[0];
+            } catch (e) { return WEEK_DAYS[0]; }
+        }
+        function fmtTime12(t24) {
+            if (!t24 || !t24.includes(':')) return t24 || '';
+            const [hs, ms] = t24.split(':');
+            let h = parseInt(hs, 10);
+            if (isNaN(h)) return t24;
+            const ap = h >= 12 ? 'م' : 'ص';
+            h = h % 12 || 12;
+            return `${h}:${ms} ${ap}`;
+        }
+        function fmtMoney(amount, code) {
+            const c = CURRENCIES[code] || CURRENCIES.EGP;
+            return `${Number(amount || 0).toLocaleString('en-US')} ${c.sym}`;
+        }
+        function getTrack(id) { return TRACKS.find(t => t.id === id) || TRACKS[3]; }
+        function getTeacherName(id) {
+            const t = state.teachers.find(x => x.id === id);
+            return t ? t.name : 'غير محدد';
+        }
+        function getStudentSchedule(std) {
+            if (std && std.schedule && typeof std.schedule === 'object' && !Array.isArray(std.schedule)) return std.schedule;
+            return {};
+        }
+        function formatScheduleSummary(sched) {
+            const entries = WEEK_DAYS.filter(d => sched[d.name]).map(d => `${d.name} ${fmtTime12(sched[d.name])}`);
+            return entries.length ? entries.join(' | ') : 'لم يحدد جدول';
+        }
+
+        function createDemoState() {
+            const todayName = getDayFromDate(todayStr).name;
+            return {
+                settings: { pin: '1234', academyName: 'منصة مكنون لتحفيظ القرآن الكريم' },
+                branding: {
+                    logo: '',
+                    extractedColors: [],
+                    theme: { ...THEME_PRESETS[0] }
+                },
+                sheikhLive: {
+                    online: true,
+                    time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                    message: 'السلام عليكم يا أبطال القرآن، الشيخ متواجد الآن في الحلقة، نرجو الاستعداد وتجهيز المصحف.'
+                },
+                quran: {
+                    lastPage: { madina: 1, shamarly: 1 },
+                    bookmarks: { madina: [1, 2], shamarly: [1] },
+                    offsets: { madina: 0, shamarly: 0 }
+                },
+                teachers: [
+                    { id: 't1', name: 'الشيخ عبد الرحمن المنشاوي', tracks: ['hifz_rev', 'qiraat'], baseSalary: 1500, commission: 50, currency: 'EGP', paidStatus: 'مدفوع' },
+                    { id: 't2', name: 'الأستاذة فاطمة الزهراء', tracks: ['hifz_rev', 'tajweed', 'tafseer'], baseSalary: 800, commission: 40, currency: 'SAR', paidStatus: 'قيد الصرف' }
+                ],
+                supervisors: [
+                    { id: 'sup1', name: 'أ. عبد الله المشرف', code: 'SUP-101', active: true, permissions: ['view_teachers', 'view_payments'] }
+                ],
+                students: [
+                    { id: 's1', code: 'MK-101', name: 'أحمد محمد علي', phone: '01012345678', teacherId: 't1', fee: 600, currency: 'EGP', tracks: ['hifz_rev', 'tajweed'], schedule: { [todayName]: '16:00', 'السبت': '16:00', 'الإثنين': '17:30', 'الأربعاء': '18:00' } },
+                    { id: 's2', code: 'MK-102', name: 'سارة خالد العتيبي', phone: '0501234567', teacherId: 't2', fee: 300, currency: 'SAR', tracks: ['hifz_rev', 'tafseer'], schedule: { [todayName]: '18:30', 'الأحد': '17:00', 'الثلاثاء': '19:00' } },
+                    { id: 's3', code: 'MK-103', name: 'عمر يوسف إبراهيم', phone: '01122334455', teacherId: 't1', fee: 55, currency: 'USD', tracks: ['qiraat', 'revision'], schedule: { 'الأحد': '20:00', 'الخميس': '21:00' } }
+                ],
+                attendance: {
+                    [todayStr]: {
+                        s1: { status: 'present', newGrade: 'ممتاز', newScore: 10, newNotes: 'البقرة 1-20', revGrade: 'ممتاز', revScore: 9.5, revNotes: 'جزء عمّ', tajweedScore: 9.5, homework: 'حفظ الآيات 21-35 من البقرة' },
+                        s2: { status: 'present', newGrade: 'جيد جداً', newScore: 9, newNotes: 'آل عمران 1-15', revGrade: 'ممتاز', revScore: 10, revNotes: 'سورة البقرة', tajweedScore: 9, homework: 'مراجعة ربع إن الله اصطفى' }
+                    }
+                },
+                monthlyNotes: {
+                    [`s1_${curMonthKey}`]: 'أداء متميز والتزام رائع طوال الشهر ما شاء الله.',
+                    [`s2_${curMonthKey}`]: 'تقدم ملحوظ في أحكام التجويد والحفظ.'
+                },
+                homework: [
+                    { id: 'hw1', studentId: 's1', date: todayStr, title: 'حفظ الآيات 21-35 من سورة البقرة', done: false },
+                    { id: 'hw2', studentId: 's2', date: todayStr, title: 'مراجعة ربع إن الله اصطفى', done: true }
+                ],
+                certificates: [
+                    { id: 'c1', studentId: 's1', title: 'وسام التميز في إتقان جزء عمّ', type: 'شهادة تقدير', date: todayStr, notes: 'تقديراً لالتزامه وحسن تلاوته في منصة مكنون' }
+                ],
+                payments: [
+                    { id: 'p1', date: todayStr, type: 'income', studentId: 's1', monthKey: curMonthKey, title: 'رسوم شهرية - أحمد محمد علي', amount: 600, currency: 'EGP', method: 'إنستاباي' },
+                    { id: 'p2', date: todayStr, type: 'income', studentId: 's2', monthKey: curMonthKey, title: 'رسوم شهرية - سارة خالد العتيبي', amount: 300, currency: 'SAR', method: 'تحويل بنكي' },
+                    { id: 'p3', date: todayStr, type: 'income', studentId: 's3', monthKey: curMonthKey, title: 'رسوم شهرية - عمر يوسف إبراهيم', amount: 55, currency: 'USD', method: 'باي بال' },
+                    { id: 'p4', date: todayStr, type: 'income', studentId: '', monthKey: curMonthKey, title: 'دعم واشتراك أوروبي', amount: 45, currency: 'EUR', method: 'باي بال' }
+                ]
+            };
+        }
+
+        function migrateAndSanitizeState(raw) {
+            const def = createDemoState();
+            if (!raw || typeof raw !== 'object') return def;
+            const s = {
+                settings: { ...def.settings, ...(raw.settings || {}) },
+                branding: {
+                    logo: raw.branding?.logo || '',
+                    extractedColors: Array.isArray(raw.branding?.extractedColors) ? raw.branding.extractedColors : [],
+                    theme: { ...def.branding.theme, ...(raw.branding?.theme || {}) }
+                },
+                sheikhLive: { ...def.sheikhLive, ...(raw.sheikhLive || {}) },
+                quran: {
+                    lastPage: { ...def.quran.lastPage, ...(raw.quran?.lastPage || {}) },
+                    bookmarks: {
+                        madina: Array.isArray(raw.quran?.bookmarks?.madina) ? raw.quran.bookmarks.madina : [],
+                        shamarly: Array.isArray(raw.quran?.bookmarks?.shamarly) ? raw.quran.bookmarks.shamarly : []
+                    },
+                    offsets: { ...def.quran.offsets, ...(raw.quran?.offsets || {}) }
+                },
+                teachers: Array.isArray(raw.teachers) ? raw.teachers : def.teachers,
+                supervisors: Array.isArray(raw.supervisors) ? raw.supervisors : def.supervisors,
+                students: Array.isArray(raw.students) ? raw.students : def.students,
+                attendance: (raw.attendance && typeof raw.attendance === 'object') ? raw.attendance : {},
+                monthlyNotes: (raw.monthlyNotes && typeof raw.monthlyNotes === 'object') ? raw.monthlyNotes : {},
+                homework: Array.isArray(raw.homework) ? raw.homework : def.homework,
+                certificates: Array.isArray(raw.certificates) ? raw.certificates : def.certificates,
+                payments: Array.isArray(raw.payments) ? raw.payments : def.payments
+            };
+            s.students = s.students.map((st, idx) => ({
+                id: st.id || uid('s'),
+                code: st.code || `MK-${101 + idx}`,
+                name: st.name || 'طالب',
+                phone: st.phone || '',
+                teacherId: st.teacherId || '',
+                fee: Number(st.fee) || 0,
+                currency: CURRENCIES[st.currency] ? st.currency : 'EGP',
+                tracks: Array.isArray(st.tracks) && st.tracks.length ? st.tracks : ['hifz_rev'],
+                schedule: getStudentSchedule(st)
+            }));
+            return s;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                state = raw ? migrateAndSanitizeState(JSON.parse(raw)) : createDemoState();
+                saveState();
+            } catch (e) {
+                state = createDemoState();
+            }
+            ui.pageMadina = Number(state.quran.lastPage.madina) || 1;
+            ui.pageShamarly = Number(state.quran.lastPage.shamarly) || 1;
+            if (!ui.monthlyStdId && state.students.length) ui.monthlyStdId = state.students[0].id;
+            try {
+                loggedStudentId = localStorage.getItem(STUDENT_SESSION_KEY) || null;
+                if (loggedStudentId && !state.students.some(s => s.id === loggedStudentId)) {
+                    loggedStudentId = null;
+                    localStorage.removeItem(STUDENT_SESSION_KEY);
+                }
+            } catch (e) { loggedStudentId = null; }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        // =========================================================================
+        // 4. UI HELPERS (TOAST, MODAL, CONFIRM, THEME, CLIPBOARD)
+        // =========================================================================
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            const el = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-700' : (type === 'info' ? 'bg-amber-700' : 'bg-emerald-800');
+            el.className = `${bg} text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold border border-white/20 transition-opacity`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+        }
+
+        function openModal(title, html) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = html;
+            const m = document.getElementById('modal-backdrop');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeModal() {
+            const m = document.getElementById('modal-backdrop');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function openConfirm(title, msg, fn) {
+            pendingConfirmFn = fn;
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            const m = document.getElementById('confirm-backdrop');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeConfirm() {
+            pendingConfirmFn = null;
+            const m = document.getElementById('confirm-backdrop');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function runConfirmAction() {
+            const fn = pendingConfirmFn;
+            closeConfirm();
+            if (typeof fn === 'function') fn();
+        }
+
+        function copyText(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast(`تم النسخ: ${text}`);
+            } catch (e) { showToast('تعذر النسخ', 'error'); }
+        }
+
+        function shadeHex(hex, pct) {
+            try {
+                let n = parseInt(hex.replace('#', ''), 16), a = Math.round(2.55 * pct);
+                let r = Math.max(0, Math.min(255, (n >> 16) + a));
+                let g = Math.max(0, Math.min(255, ((n >> 8) & 255) + a));
+                let b = Math.max(0, Math.min(255, (n & 255) + a));
+                return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+            } catch (e) { return hex; }
+        }
+
+        function applyTheme() {
+            const th = state.branding.theme || THEME_PRESETS[0];
+            const r = document.documentElement.style;
+            r.setProperty('--primary', th.primary);
+            r.setProperty('--primary-dark', shadeHex(th.primary, -15));
+            r.setProperty('--accent', th.accent);
+            r.setProperty('--accent-dark', shadeHex(th.accent, -15));
+            r.setProperty('--header-bg', th.headerBg);
+            r.setProperty('--bg-main', th.bgMain);
+        }
+
+        function renderBrandHeader() {
+            const titleEl = document.getElementById('topbar-title');
+            if (titleEl) titleEl.textContent = (state.settings.academyName || 'منصة مكنون').split(' لتحفيظ')[0];
+            const logoEl = document.getElementById('topbar-logo');
+            if (!logoEl) return;
+            if (state.branding.logo) {
+                logoEl.className = 'w-9 h-9 rounded-full bg-white flex items-center justify-center shadow overflow-hidden border border-amber-400';
+                logoEl.innerHTML = `<img src="${state.branding.logo}" class="w-full h-full object-contain p-0.5" alt="شعار">`;
+            } else {
+                logoEl.className = 'w-9 h-9 rounded-full mk-btn-gold flex items-center justify-center shadow';
+                logoEl.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`;
+            }
+        }
+
+        // =========================================================================
+        // 5. NAVIGATION & SIDEBAR
+        // =========================================================================
+        function toggleMobileSidebar() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            sb.classList.toggle('translate-x-full');
+            ov.classList.toggle('hidden');
+        }
+        function closeMobileSidebar() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            if (window.innerWidth < 768) {
+                sb.classList.add('translate-x-full');
+                ov.classList.add('hidden');
+            }
+        }
+
+        function switchPortal(mode) {
+            portal = mode;
+            const bAdmin = document.getElementById('btn-portal-admin');
+            const bStd = document.getElementById('btn-portal-student');
+            bAdmin.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${mode === 'admin' ? 'mk-btn-gold shadow' : 'text-emerald-100 hover:bg-white/10'}`;
+            bStd.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${mode === 'student' ? 'mk-btn-gold shadow' : 'text-emerald-100 hover:bg-white/10'}`;
+            renderSidebar();
+            renderView();
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            const heading = document.getElementById('sidebar-heading');
+            const sub = document.getElementById('sidebar-sub');
+            const footer = document.getElementById('sidebar-footer');
+
+            if (portal === 'admin') {
+                heading.textContent = 'لوحة المعلم والإدارة';
+                sub.textContent = state.settings.academyName;
+                const items = [
+                    { id: 'dashboard', label: 'لوحة التحكم' },
+                    { id: 'students', label: 'الطلاب والمسارات والجدول' },
+                    { id: 'daily', label: 'الحضور والتقييم اليومي' },
+                    { id: 'monthly', label: 'التقييم الشهري والشهادات' },
+                    { id: 'fees', label: 'الرسوم الشهرية' },
+                    { id: 'mushaf', label: 'المصحف المصور / PDF' },
+                    { id: 'director', label: 'بوابة المدير والمشرفين' }
+                ];
+                nav.innerHTML = items.map(it => `
+                    <button onclick="setAdminTab('${it.id}')" class="w-full text-right px-3.5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center justify-between ${adminTab === it.id ? 'mk-btn-gold shadow' : 'text-emerald-50 hover:bg-white/10'}">
+                        <span>${it.label}</span>
+                        ${it.id === 'director' && dirUnlocked ? '<span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">مفتوح</span>' : ''}
+                    </button>
+                `).join('');
+                footer.innerHTML = `
+                    <div class="flex items-center justify-between text-emerald-100/80">
+                        <span>الطلاب: <strong>${state.students.length}</strong></span>
+                        <span>المعلمون: <strong>${state.teachers.length}</strong></span>
+                    </div>
+                `;
+            } else {
+                const std = state.students.find(s => s.id === loggedStudentId);
+                heading.textContent = 'بوابة الطالب';
+                sub.textContent = std ? std.name : 'تسجيل الدخول برمز الطالب';
+                if (!std) {
+                    nav.innerHTML = `<div class="p-3 rounded-2xl bg-white/10 text-xs text-emerald-100">أدخل رمز الطالب للدخول إلى صفحتك.</div>`;
+                    footer.innerHTML = `<div class="text-center text-emerald-100/75">للتجربة: MK-101 أو MK-102</div>`;
+                } else {
+                    const items = [
+                        { id: 'overview', label: 'الرئيسية وجدول حصصي' },
+                        { id: 'attendance', label: 'سجل الحضور اليومي' },
+                        { id: 'daily', label: 'التقييم اليومي' },
+                        { id: 'monthly', label: 'التقييم الشهري' },
+                        { id: 'homework', label: 'الواجبات والتكليفات' },
+                        { id: 'certificates', label: 'المكافآت والشهادات' },
+                        { id: 'mushaf', label: 'المصحف المصور / PDF' }
+                    ];
+                    nav.innerHTML = items.map(it => `
+                        <button onclick="setStudentTab('${it.id}')" class="w-full text-right px-3.5 py-2.5 rounded-2xl text-xs font-bold transition ${studentTab === it.id ? 'mk-btn-gold shadow' : 'text-emerald-50 hover:bg-white/10'}">
+                            ${it.label}
+                        </button>
+                    `).join('');
+                    footer.innerHTML = `
+                        <button onclick="logoutStudent()" class="w-full py-2 rounded-full bg-red-600/80 hover:bg-red-600 text-white font-bold text-xs">تسجيل الخروج</button>
+                    `;
+                }
+            }
+        }
+
+        function setAdminTab(t) { adminTab = t; closeMobileSidebar(); renderSidebar(); renderView(); }
+        function setStudentTab(t) { studentTab = t; closeMobileSidebar(); renderSidebar(); renderView(); }
+
+        function renderView() {
+            const box = document.getElementById('app-content');
+            if (!box) return;
+            try {
+                if (portal === 'student') { renderStudentPortal(box); return; }
+                if (adminTab === 'dashboard') renderDashboard(box);
+                else if (adminTab === 'students') renderStudents(box);
+                else if (adminTab === 'daily') renderDaily(box);
+                else if (adminTab === 'monthly') renderMonthly(box);
+                else if (adminTab === 'fees') renderFees(box);
+                else if (adminTab === 'mushaf') renderMushafTab(box);
+                else if (adminTab === 'director') renderDirector(box);
+            } catch (err) {
+                box.innerHTML = `<div class="mk-card p-6 rounded-3xl text-center text-red-700 font-bold">حدث خطأ غير متوقع في العرض: ${esc(err.message)}</div>`;
+            }
+        }
+
+        // =========================================================================
+        // 6. ADMIN TAB 1: DASHBOARD
+        // =========================================================================
+        function renderDashboard(box) {
+            const todayName = getDayFromDate(todayStr).name;
+            const todaySessions = state.students
+                .filter(s => getStudentSchedule(s)[todayName])
+                .map(s => ({ ...s, time: getStudentSchedule(s)[todayName] }))
+                .sort((a, b) => a.time.localeCompare(b.time));
+
+            const todayAtt = state.attendance[todayStr] || {};
+            const presentCount = Object.values(todayAtt).filter(r => r.status === 'present' || r.status === 'late').length;
+            const paidThisMonth = state.payments.filter(p => p.type === 'income' && p.monthKey === curMonthKey).length;
+
+            const recent = [];
+            Object.entries(state.attendance).sort((a, b) => b[0].localeCompare(a[0])).forEach(([d, recs]) => {
+                Object.entries(recs).forEach(([sid, r]) => {
+                    const st = state.students.find(x => x.id === sid);
+                    if (st) recent.push({ date: d, student: st.name, ...r });
+                });
+            });
+
+            box.innerHTML = `
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h1 class="font-extrabold text-2xl mk-text-primary">لوحة التحكم — ${esc(state.settings.academyName)}</h1>
+                        <p class="text-xs text-gray-500 mt-0.5">اليوم: ${todayName} (${todayStr})</p>
+                    </div>
+                    <button onclick="toggleSheikhLive()" class="px-4 py-2 rounded-full text-xs font-bold shadow flex items-center gap-2 ${state.sheikhLive.online ? 'bg-emerald-700 text-white' : 'bg-white border border-amber-400 text-amber-800'}">
+                        <span class="w-2.5 h-2.5 rounded-full ${state.sheikhLive.online ? 'bg-emerald-300 live-dot' : 'bg-gray-400'}"></span>
+                        <span>${state.sheikhLive.online ? 'الشيخ متواجد في الحلقة الآن (إيقاف التنبيه)' : 'تفعيل تنبيه: الشيخ دخل الحلقة الآن'}</span>
+                    </button>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <div class="mk-card p-4 rounded-3xl">
+                        <div class="text-xs text-gray-500 font-bold">إجمالي الطلاب</div>
+                        <div class="text-2xl font-extrabold mk-text-primary mt-1">${state.students.length}</div>
+                    </div>
+                    <div class="mk-card p-4 rounded-3xl">
+                        <div class="text-xs text-gray-500 font-bold">الحضور اليوم</div>
+                        <div class="text-2xl font-extrabold text-emerald-700 mt-1">${presentCount}</div>
+                    </div>
+                    <div class="mk-card p-4 rounded-3xl">
+                        <div class="text-xs text-gray-500 font-bold">حصص اليوم (${todayName})</div>
+                        <div class="text-2xl font-extrabold mk-text-accent mt-1">${todaySessions.length}</div>
+                    </div>
+                    <div class="mk-card p-4 rounded-3xl">
+                        <div class="text-xs text-gray-500 font-bold">دفعات الرسوم هذا الشهر</div>
+                        <div class="text-2xl font-extrabold text-blue-800 mt-1">${paidThisMonth}</div>
+                    </div>
+                </div>
+
+                <!-- Today's Sessions Widget -->
+                <div class="mk-card p-5 rounded-3xl mb-5 border-2 border-amber-300/60">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-extrabold text-base mk-text-primary">حصص اليوم (${todayName})</h2>
+                        <span class="text-xs text-gray-500 font-bold">مرتبة حسب الوقت</span>
+                    </div>
+                    ${todaySessions.length ? `
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${todaySessions.map(s => {
+                                const rec = todayAtt[s.id];
+                                const stObj = rec ? ATT_STATUS[rec.status] : null;
+                                return `
+                                    <div class="p-3.5 rounded-2xl bg-[#faf8f5] border border-[#e7dfd1] flex items-center justify-between gap-2">
+                                        <div>
+                                            <div class="font-bold text-sm">${esc(s.name)}</div>
+                                            <div class="text-xs mk-text-accent font-bold mt-0.5">الساعة: ${fmtTime12(s.time)}</div>
+                                            <div class="text-[11px] text-gray-500">${esc(getTeacherName(s.teacherId))}</div>
+                                        </div>
+                                        <div class="flex flex-col items-end gap-1.5">
+                                            ${stObj ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${stObj.cls}">${stObj.label}</span>` : ''}
+                                            <button onclick="quickAttend('${s.id}')" class="px-3 py-1 rounded-full mk-btn-primary text-[11px] font-bold">تحضير سريع</button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : `<p class="text-xs text-gray-500 py-4 text-center">لا توجد حصص مجدولة ليوم ${todayName}.</p>`}
+                </div>
+
+                <!-- Recent Attendance & Evaluations -->
+                <div class="mk-card rounded-3xl overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-[#e7dfd1] flex items-center justify-between">
+                        <h2 class="font-extrabold text-base mk-text-primary">أحدث سجلات الحضور والتقييم</h2>
+                        <button onclick="setAdminTab('daily')" class="text-xs font-bold mk-text-accent hover:underline">عرض الكل</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-[#faf8f5] border-b border-[#e7dfd1] font-bold text-gray-600">
+                                <tr><th class="p-3">التاريخ</th><th class="p-3">الطالب</th><th class="p-3">الحالة</th><th class="p-3">الحفظ الجديد</th><th class="p-3">المراجعة</th><th class="p-3">التجويد</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#f0eae0]">
+                                ${recent.slice(0, 8).map(r => {
+                                    const st = ATT_STATUS[r.status] || { label: '—', cls: '' };
+                                    return `
+                                        <tr>
+                                            <td class="p-3 font-bold">${r.date}</td>
+                                            <td class="p-3 font-bold">${esc(r.student)}</td>
+                                            <td class="p-3"><span class="px-2 py-0.5 rounded-full border font-bold ${st.cls}">${st.label}</span></td>
+                                            <td class="p-3">${esc(r.newGrade || '—')} (${r.newScore ?? '—'})</td>
+                                            <td class="p-3">${esc(r.revGrade || '—')} (${r.revScore ?? '—'})</td>
+                                            <td class="p-3 font-bold">${r.tajweedScore ?? '—'}/10</td>
+                                        </tr>
+                                    `;
+                                }).join('') || '<tr><td colspan="6" class="p-6 text-center text-gray-400">لا توجد سجلات بعد</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleSheikhLive() {
+            state.sheikhLive.online = !state.sheikhLive.online;
+            state.sheikhLive.time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            saveState();
+            showToast(state.sheikhLive.online ? 'تم إرسال تنبيه دخول الشيخ إلى بوابة الطالب' : 'تم إيقاف تنبيه دخول الشيخ', 'info');
+            renderView();
+        }
+
+        function quickAttend(studentId) {
+            ui.dailyDate = todayStr;
+            ui.dailyOnlyToday = true;
+            setAdminTab('daily');
+            setTimeout(() => openDailyEvalModal(studentId, todayStr), 50);
+        }
+
+        // =========================================================================
+        // 7. ADMIN TAB 2: STUDENTS, TRACKS & MULTI-DAY/MULTI-TIME SCHEDULE
+        // =========================================================================
+        function renderStudents(box) {
+            const q = ui.stdSearch.trim().toLowerCase();
+            const list = state.students.filter(s =>
+                (!q || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)) &&
+                (ui.stdTrack === 'all' || s.tracks.includes(ui.stdTrack))
+            );
+
+            box.innerHTML = `
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <h1 class="font-extrabold text-2xl mk-text-primary">الطلاب والمسارات وجدول الحصص</h1>
+                    <button onclick="openStudentModal()" class="px-4 py-2 rounded-full mk-btn-primary text-xs font-bold shadow">+ إضافة طالب جديد</button>
+                </div>
+
+                <div class="mk-card p-3.5 rounded-3xl mb-4 flex flex-wrap gap-2 items-center">
+                    <input type="text" value="${esc(ui.stdSearch)}" oninput="ui.stdSearch=this.value; renderView();" placeholder="بحث بالاسم أو رمز الطالب..." class="flex-1 min-w-[200px] px-4 py-2 rounded-full border border-[#e7dfd1] text-xs">
+                    <select onchange="ui.stdTrack=this.value; renderView();" class="px-4 py-2 rounded-full border border-[#e7dfd1] text-xs font-bold bg-white">
+                        <option value="all">كل المسارات (5)</option>
+                        ${TRACKS.map(t => `<option value="${t.id}" ${ui.stdTrack === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    ${list.map(s => {
+                        const sched = getStudentSchedule(s);
+                        return `
+                            <div class="mk-card p-4 rounded-3xl space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="font-extrabold text-base mk-text-primary">${esc(s.name)}</div>
+                                        <div class="text-xs text-gray-500 mt-0.5">المعلم: <strong>${esc(getTeacherName(s.teacherId))}</strong> | الرسوم: <strong>${fmtMoney(s.fee, s.currency)}</strong></div>
+                                    </div>
+                                    <button onclick="copyText('${esc(s.code)}')" class="px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-xs" title="نسخ رمز الدخول">
+                                        ${esc(s.code)} 📋
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${s.tracks.map(tid => { const t = getTrack(tid); return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${t.cls}">${t.name}</span>`; }).join('')}
+                                </div>
+                                <div class="p-2.5 rounded-2xl bg-[#faf8f5] border border-[#e7dfd1] text-xs">
+                                    <span class="font-bold text-gray-600">جدول الحصص:</span>
+                                    <span class="font-bold mk-text-primary mr-1">${esc(formatScheduleSummary(sched))}</span>
+                                </div>
+                                <div class="flex justify-end gap-2 pt-1">
+                                    <button onclick="openStudentModal('${s.id}')" class="px-3.5 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold">تعديل</button>
+                                    <button onclick="deleteStudent('${s.id}')" class="px-3.5 py-1.5 rounded-full bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold">حذف</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('') || '<div class="lg:col-span-2 mk-card p-8 rounded-3xl text-center text-gray-400 text-sm">لا يوجد طلاب مطابقون للبحث</div>'}
+                </div>
+            `;
+        }
+
+        function openStudentModal(id = null) {
+            const s = id ? state.students.find(x => x.id === id) : null;
+            const code = s ? s.code : `MK-${101 + state.students.length + Math.floor(Math.random() * 400)}`;
+            const sched = s ? getStudentSchedule(s) : {};
+
+            openModal(s ? 'تعديل بيانات الطالب' : 'إضافة طالب جديد', `
+                <form onsubmit="saveStudentForm(event, '${id || ''}')" class="space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold mb-1">اسم الطالب *</label>
+                            <input type="text" id="st-name" required value="${s ? esc(s.name) : ''}" class="w-full px-3.5 py-2 rounded-full border border-[#e7dfd1] bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">رمز بوابة الطالب *</label>
+                            <input type="text" id="st-code" required value="${esc(code)}" class="w-full px-3 py-2 rounded-full border border-amber-400 bg-amber-50 font-extrabold text-center uppercase">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block font-bold mb-1">المعلم</label>
+                            <select id="st-teacher" class="w-full px-3 py-2 rounded-full border border-[#e7dfd1] bg-white">
+                                <option value="">-- اختر المعلم --</option>
+                                ${state.teachers.map(t => `<option value="${t.id}" ${s && s.teacherId === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">الرسوم الشهرية</label>
+                            <input type="number" id="st-fee" min="0" value="${s ? s.fee : 500}" class="w-full px-3 py-2 rounded-full border border-[#e7dfd1] bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">العملة</label>
+                            <select id="st-curr" class="w-full px-3 py-2 rounded-full border border-[#e7dfd1] bg-white">
+                                ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${s && s.currency === c.code ? 'selected' : ''}>${c.name}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 5 Tracks -->
+                    <div class="p-3 rounded-2xl bg-white border border-[#e7dfd1]">
+                        <div class="font-extrabold mb-2">المسارات (يمكن اختيار أكثر من مسار):</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${TRACKS.map(t => `
+                                <label class="flex items-center gap-2 p-2 rounded-xl bg-[#faf8f5] border border-[#e7dfd1] cursor-pointer">
+                                    <input type="checkbox" name="st-tracks" value="${t.id}" ${(s ? s.tracks.includes(t.id) : t.id === 'hifz_rev') ? 'checked' : ''} class="accent-emerald-700">
+                                    <span class="font-bold">${t.name}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Multi-Day / Multi-Time Schedule -->
+                    <div class="p-3 rounded-2xl bg-white border border-[#e7dfd1] space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-extrabold">جدول الحصص (وقت مستقل لكل يوم):</span>
+                            <div class="flex items-center gap-1.5">
+                                <input type="time" id="st-bulk-time" value="17:00" class="px-2 py-1 rounded-full border border-amber-400 text-xs">
+                                <button type="button" onclick="applyBulkScheduleTime()" class="px-3 py-1 rounded-full mk-btn-gold font-bold text-[11px]">تطبيق نفس الوقت على الأيام المحددة</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${WEEK_DAYS.map(d => {
+                                const has = Boolean(sched[d.name]);
+                                return `
+                                    <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#faf8f5] border border-[#e7dfd1]">
+                                        <label class="flex items-center gap-2 cursor-pointer font-bold">
+                                            <input type="checkbox" class="st-day-chk accent-emerald-700" data-day="${d.name}" ${has ? 'checked' : ''} onchange="toggleDayTimeInput(this)">
+                                            <span>${d.name}</span>
+                                        </label>
+                                        <input type="time" class="st-day-time px-2 py-1 rounded-full border border-[#e7dfd1] bg-white text-xs ${has ? '' : 'opacity-40 pointer-events-none'}" data-day="${d.name}" value="${sched[d.name] || '17:00'}">
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ الطالب</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function toggleDayTimeInput(chk) {
+            const inp = document.querySelector(`.st-day-time[data-day="${chk.dataset.day}"]`);
+            if (!inp) return;
+            inp.classList.toggle('opacity-40', !chk.checked);
+            inp.classList.toggle('pointer-events-none', !chk.checked);
+        }
+
+        function applyBulkScheduleTime() {
+            const val = document.getElementById('st-bulk-time').value || '17:00';
+            document.querySelectorAll('.st-day-chk:checked').forEach(chk => {
+                const inp = document.querySelector(`.st-day-time[data-day="${chk.dataset.day}"]`);
+                if (inp) inp.value = val;
+            });
+            showToast('تم تطبيق الوقت على الأيام المحددة');
+        }
+
+        function saveStudentForm(e, id) {
+            e.preventDefault();
+            const tracks = Array.from(document.querySelectorAll('input[name="st-tracks"]:checked')).map(c => c.value);
+            if (!tracks.length) return showToast('اختر مساراً واحداً على الأقل', 'error');
+            const schedule = {};
+            document.querySelectorAll('.st-day-chk:checked').forEach(chk => {
+                const inp = document.querySelector(`.st-day-time[data-day="${chk.dataset.day}"]`);
+                schedule[chk.dataset.day] = (inp && inp.value) ? inp.value : '17:00';
+            });
+            const data = {
+                name: document.getElementById('st-name').value.trim(),
+                code: document.getElementById('st-code').value.trim().toUpperCase(),
+                teacherId: document.getElementById('st-teacher').value,
+                fee: Number(document.getElementById('st-fee').value) || 0,
+                currency: document.getElementById('st-curr').value,
+                tracks,
+                schedule
+            };
+            if (id) {
+                const idx = state.students.findIndex(x => x.id === id);
+                if (idx !== -1) state.students[idx] = { ...state.students[idx], ...data };
+            } else {
+                state.students.push({ id: uid('s'), phone: '', ...data });
+            }
+            saveState(); closeModal(); showToast('تم حفظ بيانات الطالب'); renderSidebar(); renderView();
+        }
+
+        function deleteStudent(id) {
+            openConfirm('حذف طالب', 'هل أنت متأكد من حذف هذا الطالب من المنصة؟', () => {
+                state.students = state.students.filter(s => s.id !== id);
+                saveState(); showToast('تم حذف الطالب', 'info'); renderSidebar(); renderView();
+            });
+        }
+
+        // =========================================================================
+        // 8. ADMIN TAB 3: DAILY ATTENDANCE & EVALUATION + PDF REPORT
+        // =========================================================================
+        function renderDaily(box) {
+            const dayName = getDayFromDate(ui.dailyDate).name;
+            const dayRecs = state.attendance[ui.dailyDate] || {};
+            const list = state.students.filter(s => !ui.dailyOnlyToday || Boolean(getStudentSchedule(s)[dayName]));
+
+            box.innerHTML = `
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h1 class="font-extrabold text-2xl mk-text-primary">الحضور والتقييم اليومي</h1>
+                        <p class="text-xs text-gray-500">اليوم المحدد: <strong>${dayName} (${ui.dailyDate})</strong></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="date" value="${ui.dailyDate}" onchange="ui.dailyDate=this.value; renderView();" class="px-3.5 py-1.5 rounded-full border border-[#e7dfd1] bg-white text-xs font-bold">
+                        <button onclick="ui.dailyOnlyToday=!ui.dailyOnlyToday; renderView();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${ui.dailyOnlyToday ? 'mk-btn-primary border-transparent' : 'bg-white border-[#e7dfd1]'}">
+                            ${ui.dailyOnlyToday ? '✓ طلاب حصص اليوم فقط' : 'عرض كل الطلاب'}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    ${list.map(s => {
+                        const r = dayRecs[s.id] || {};
+                        const time = getStudentSchedule(s)[dayName];
+                        return `
+                            <div class="mk-card p-4 rounded-3xl flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-extrabold text-sm mk-text-primary">${esc(s.name)} ${time ? `<span class="text-xs mk-text-accent mr-1">(${fmtTime12(time)})</span>` : ''}</div>
+                                    <div class="text-xs text-gray-500 mt-1">
+                                        الحفظ: <strong>${esc(r.newGrade || '—')} (${r.newScore ?? '—'})</strong> |
+                                        المراجعة: <strong>${esc(r.revGrade || '—')} (${r.revScore ?? '—'})</strong> |
+                                        التجويد: <strong>${r.tajweedScore ?? '—'}/10</strong>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${Object.entries(ATT_STATUS).map(([k, v]) => `
+                                        <button onclick="setQuickStatus('${s.id}', '${k}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${r.status === k ? v.btn + ' border-transparent' : 'bg-white border-[#e7dfd1] hover:bg-gray-50'}">${v.label}</button>
+                                    `).join('')}
+                                    <button onclick="openDailyEvalModal('${s.id}', '${ui.dailyDate}')" class="px-3 py-1 rounded-full mk-btn-primary text-xs font-bold">تقييم الحصة</button>
+                                    <button onclick="printDailyReportPDF('${s.id}', '${ui.dailyDate}')" class="px-3 py-1 rounded-full mk-btn-gold text-xs font-bold">تقرير PDF</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('') || '<div class="mk-card p-8 rounded-3xl text-center text-gray-400 text-sm">لا يوجد طلاب مجدولون لهذا اليوم. يمكنك إيقاف فلتر «طلاب حصص اليوم فقط» لعرض الجميع.</div>'}
+                </div>
+            `;
+        }
+
+        function setQuickStatus(studentId, status) {
+            if (!state.attendance[ui.dailyDate]) state.attendance[ui.dailyDate] = {};
+            state.attendance[ui.dailyDate][studentId] = { ...(state.attendance[ui.dailyDate][studentId] || {}), status };
+            saveState(); renderView();
+        }
+
+        function openDailyEvalModal(studentId, dateStr) {
+            const s = state.students.find(x => x.id === studentId);
+            if (!s) return;
+            const r = (state.attendance[dateStr] && state.attendance[dateStr][studentId]) || {};
+            openModal(`تقييم الحصة — ${s.name} (${dateStr})`, `
+                <form onsubmit="saveDailyEvalForm(event, '${studentId}', '${dateStr}')" class="space-y-3 text-xs">
+                    <div>
+                        <label class="block font-bold mb-1">حالة الحضور</label>
+                        <select id="ev-status" class="w-full px-3 py-2 rounded-full border border-[#e7dfd1] bg-white font-bold">
+                            ${Object.entries(ATT_STATUS).map(([k, v]) => `<option value="${k}" ${(r.status || 'present') === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                        <div class="font-extrabold text-emerald-900">تقييم الحفظ الجديد</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="ev-ng" class="px-3 py-1.5 rounded-full border bg-white">${GRADES.map(g => `<option ${r.newGrade === g ? 'selected' : ''}>${g}</option>`).join('')}</select>
+                            <input type="number" id="ev-ns" min="0" max="100" step="0.5" placeholder="الدرجة (مثلاً 10)" value="${r.newScore ?? 10}" class="px-3 py-1.5 rounded-full border bg-white">
+                        </div>
+                        <input type="text" id="ev-nn" placeholder="مقدار الحفظ / ملاحظات..." value="${esc(r.newNotes || '')}" class="w-full px-3 py-1.5 rounded-full border bg-white">
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                        <div class="font-extrabold text-amber-900">تقييم المراجعة</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="ev-rg" class="px-3 py-1.5 rounded-full border bg-white">${GRADES.map(g => `<option ${r.revGrade === g ? 'selected' : ''}>${g}</option>`).join('')}</select>
+                            <input type="number" id="ev-rs" min="0" max="100" step="0.5" placeholder="الدرجة (مثلاً 10)" value="${r.revScore ?? 10}" class="px-3 py-1.5 rounded-full border bg-white">
+                        </div>
+                        <input type="text" id="ev-rn" placeholder="مقدار المراجعة / ملاحظات..." value="${esc(r.revNotes || '')}" class="w-full px-3 py-1.5 rounded-full border bg-white">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold mb-1">التلاوة والتجويد (من 10)</label>
+                            <input type="number" id="ev-taj" min="0" max="10" step="0.5" value="${r.tajweedScore ?? 9.5}" class="w-full px-3 py-2 rounded-full border bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">الواجب / التكليف (يظهر للطالب)</label>
+                            <input type="text" id="ev-hw" value="${esc(r.homework || '')}" placeholder="مثال: حفظ الآيات 1-15" class="w-full px-3 py-2 rounded-full border bg-white">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ التقييم</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function saveDailyEvalForm(e, studentId, dateStr) {
+            e.preventDefault();
+            if (!state.attendance[dateStr]) state.attendance[dateStr] = {};
+            const hwText = document.getElementById('ev-hw').value.trim();
+            state.attendance[dateStr][studentId] = {
+                status: document.getElementById('ev-status').value,
+                newGrade: document.getElementById('ev-ng').value,
+                newScore: Number(document.getElementById('ev-ns').value) || 0,
+                newNotes: document.getElementById('ev-nn').value.trim(),
+                revGrade: document.getElementById('ev-rg').value,
+                revScore: Number(document.getElementById('ev-rs').value) || 0,
+                revNotes: document.getElementById('ev-rn').value.trim(),
+                tajweedScore: Number(document.getElementById('ev-taj').value) || 0,
+                homework: hwText
+            };
+            if (hwText) {
+                const exists = state.homework.find(h => h.studentId === studentId && h.date === dateStr);
+                if (exists) exists.title = hwText;
+                else state.homework.unshift({ id: uid('hw'), studentId, date: dateStr, title: hwText, done: false });
+            }
+            saveState(); closeModal(); showToast('تم حفظ التقييم اليومي بنجاح'); renderView();
+        }
+
+        // =========================================================================
+        // 9. ADMIN TAB 4: MONTHLY EVALUATION & CERTIFICATES
+        // =========================================================================
+        function getMonthlyStats(studentId, year, month) {
+            const prefix = `${year}-${String(month).padStart(2, '0')}-`;
+            const counts = { present: 0, absent: 0, excused: 0, late: 0 };
+            let nSum = 0, nCnt = 0, rSum = 0, rCnt = 0, tSum = 0, tCnt = 0;
+            Object.entries(state.attendance).forEach(([d, recs]) => {
+                if (!d.startsWith(prefix) || !recs[studentId]) return;
+                const rec = recs[studentId];
+                if (counts[rec.status] !== undefined) counts[rec.status]++;
+                if (rec.newScore != null) { nSum += Number(rec.newScore); nCnt++; }
+                if (rec.revScore != null) { rSum += Number(rec.revScore); rCnt++; }
+                if (rec.tajweedScore != null) { tSum += Number(rec.tajweedScore); tCnt++; }
+            });
+            return {
+                counts,
+                avgNew: nCnt ? (nSum / nCnt).toFixed(1) : '—',
+                avgRev: rCnt ? (rSum / rCnt).toFixed(1) : '—',
+                avgTaj: tCnt ? (tSum / tCnt).toFixed(1) : '—'
+            };
+        }
+
+        function renderMonthly(box) {
+            const s = state.students.find(x => x.id === ui.monthlyStdId) || state.students[0];
+            if (!s) { box.innerHTML = '<div class="mk-card p-6 rounded-3xl text-center">أضف طلاباً أولاً.</div>'; return; }
+            ui.monthlyStdId = s.id;
+            const mKey = `${ui.monthlyYear}-${String(ui.monthlyMonth).padStart(2, '0')}`;
+            const st = getMonthlyStats(s.id, ui.monthlyYear, ui.monthlyMonth);
+            const noteVal = state.monthlyNotes[`${s.id}_${mKey}`] || '';
+            const stdCerts = state.certificates.filter(c => c.studentId === s.id);
+
+            box.innerHTML = `
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <h1 class="font-extrabold text-2xl mk-text-primary">التقييم الشهري والشهادات</h1>
+                    <div class="flex flex-wrap gap-2">
+                        <select onchange="ui.monthlyStdId=this.value; renderView();" class="px-3.5 py-1.5 rounded-full border border-[#e7dfd1] bg-white text-xs font-bold">
+                            ${state.students.map(x => `<option value="${x.id}" ${x.id === s.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
+                        </select>
+                        <select onchange="ui.monthlyMonth=Number(this.value); renderView();" class="px-3 py-1.5 rounded-full border border-[#e7dfd1] bg-white text-xs font-bold">
+                            ${MONTHS_AR.map((m, i) => `<option value="${i + 1}" ${ui.monthlyMonth === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
+                        </select>
+                        <input type="number" value="${ui.monthlyYear}" onchange="ui.monthlyYear=Number(this.value); renderView();" class="w-20 px-3 py-1.5 rounded-full border border-[#e7dfd1] bg-white text-xs font-bold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                    <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">حضور / متأخر</div><div class="text-xl font-extrabold text-emerald-700 mt-1">${st.counts.present} / ${st.counts.late}</div></div>
+                    <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">غائب / مستأذن</div><div class="text-xl font-extrabold text-red-700 mt-1">${st.counts.absent} / ${st.counts.excused}</div></div>
+                    <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">متوسط الحفظ / المراجعة</div><div class="text-xl font-extrabold mk-text-primary mt-1">${st.avgNew} / ${st.avgRev}</div></div>
+                    <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">متوسط التجويد</div><div class="text-xl font-extrabold mk-text-accent mt-1">${st.avgTaj} / 10</div></div>
+                </div>
+
+                <div class="mk-card p-5 rounded-3xl mb-5 space-y-3">
+                    <label class="block text-xs font-extrabold mk-text-primary">ملخص وملاحظات المعلم لشهر ${MONTHS_AR[ui.monthlyMonth - 1]} ${ui.monthlyYear}:</label>
+                    <textarea id="monthly-note-input" rows="3" class="w-full p-3 rounded-2xl border border-[#e7dfd1] text-xs">${esc(noteVal)}</textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="saveMonthlyNote('${s.id}', '${mKey}')" class="px-4 py-2 rounded-full mk-btn-primary text-xs font-bold">حفظ الملاحظات</button>
+                        <button onclick="printMonthlyReportPDF('${s.id}', ${ui.monthlyYear}, ${ui.monthlyMonth})" class="px-4 py-2 rounded-full mk-btn-gold text-xs font-bold">تصدير التقرير الشهري PDF</button>
+                    </div>
+                </div>
+
+                <div class="mk-card p-5 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-extrabold text-base mk-text-primary">المكافآت وشهادات التقدير لـ ${esc(s.name)}</h2>
+                        <button onclick="openAddCertModal('${s.id}')" class="px-4 py-1.5 rounded-full mk-btn-primary text-xs font-bold">+ إصدار شهادة / مكافأة</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${stdCerts.map(c => `
+                            <div class="p-4 rounded-2xl bg-[#faf8f5] border border-amber-300 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${esc(c.type)}</span>
+                                    <div class="font-extrabold text-sm mt-1">${esc(c.title)}</div>
+                                    <div class="text-xs text-gray-500">${esc(c.date)}</div>
+                                </div>
+                                <button onclick="printCertificatePDF('${c.id}')" class="px-3 py-1.5 rounded-full mk-btn-gold text-xs font-bold">طباعة PDF</button>
+                            </div>
+                        `).join('') || '<p class="text-xs text-gray-400">لا توجد شهادات بعد لهذا الطالب.</p>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveMonthlyNote(sid, mKey) {
+            state.monthlyNotes[`${sid}_${mKey}`] = document.getElementById('monthly-note-input').value.trim();
+            saveState(); showToast('تم حفظ الملاحظات الشهرية');
+        }
+
+        function openAddCertModal(studentId) {
+            openModal('إصدار مكافأة أو شهادة تقدير', `
+                <form onsubmit="saveCertForm(event, '${studentId}')" class="space-y-3 text-xs">
+                    <div><label class="block font-bold mb-1">النوع</label><select id="c-type" class="w-full px-3 py-2 rounded-full border bg-white"><option>شهادة تقدير</option><option>مكافأة تشجيعية</option><option>وسام إتقان</option></select></div>
+                    <div><label class="block font-bold mb-1">العنوان *</label><input type="text" id="c-title" required placeholder="مثال: شهادة إتمام جزء عمّ" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                    <div><label class="block font-bold mb-1">نص الشهادة / الملاحظة</label><textarea id="c-notes" rows="2" class="w-full p-3 rounded-2xl border bg-white">تقديراً لجهده المتميز وحسن تلاوته في منصة مكنون.</textarea></div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button><button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">إصدار</button></div>
+                </form>
+            `);
+        }
+
+        function saveCertForm(e, studentId) {
+            e.preventDefault();
+            state.certificates.unshift({
+                id: uid('c'), studentId,
+                type: document.getElementById('c-type').value,
+                title: document.getElementById('c-title').value.trim(),
+                notes: document.getElementById('c-notes').value.trim(),
+                date: todayStr
+            });
+            saveState(); closeModal(); showToast('تم إصدار الشهادة وإضافتها لبوابة الطالب'); renderView();
+        }
+
+        // =========================================================================
+        // 10. CLEAN ARABIC RTL PRINT-TO-PDF ENGINE
+        // =========================================================================
+        function openPrintWindow(title, innerHtml) {
+            const th = state.branding.theme || THEME_PRESETS[0];
+            const logoHtml = state.branding.logo ? `<img src="${state.branding.logo}" style="height:58px;object-fit:contain;margin-bottom:6px;">` : '';
+            const customFont = document.getElementById('custom-hacen-style')?.textContent || '';
+            const w = window.open('', '_blank', 'width=860,height=920');
+            if (!w) { showToast('يرجى السماح بالنوافذ المنبثقة لتصدير PDF', 'error'); return; }
+            w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+                <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+                <style>
+                    ${customFont}
+                    body { font-family: 'Hacen', 'Tajawal', Tahoma, sans-serif; background:#fff; color:#132a1e; padding:24px; direction:rtl; }
+                    .hdr { background:${th.headerBg}; color:#fff; padding:18px; border-radius:16px; text-align:center; border-bottom:4px solid ${th.accent}; margin-bottom:20px; }
+                    .box { border:1px solid #ddd; border-radius:14px; padding:16px; margin-bottom:14px; }
+                    table { width:100%; border-collapse:collapse; font-size:13px; }
+                    th, td { border:1px solid #e2d8c5; padding:8px; text-align:right; }
+                    th { background:#faf8f5; color:${th.primary}; }
+                    .cert-frame { border:8px double ${th.accent}; padding:36px; border-radius:20px; text-align:center; background:#faf8f5; }
+                    @media print { .no-p { display:none; } body { padding:0; } }
+                </style></head><body>
+                <div class="no-p" style="text-align:left;margin-bottom:12px;">
+                    <button onclick="window.print()" style="background:${th.primary};color:#fff;border:none;padding:8px 20px;border-radius:99px;font-weight:bold;cursor:pointer;">حفظ كـ PDF / طباعة</button>
+                </div>
+                <div class="hdr">${logoHtml}<h2 style="margin:0;color:#fcd34d;">${esc(state.settings.academyName)}</h2><div style="font-size:13px;margin-top:4px;">${esc(title)}</div></div>
+                ${innerHtml}
+                <div style="text-align:center;font-size:11px;color:#666;margin-top:24px;">صادر عن ${esc(state.settings.academyName)} — بتاريخ ${todayStr}</div>
+                </body></html>`);
+            w.document.close();
+            setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 400);
+        }
+
+        function printDailyReportPDF(studentId, dateStr) {
+            const s = state.students.find(x => x.id === studentId);
+            if (!s) return;
+            const r = (state.attendance[dateStr] && state.attendance[dateStr][studentId]) || {};
+            const st = ATT_STATUS[r.status]?.label || 'لم يُسجل';
+            openPrintWindow(`التقرير اليومي للطالب — ${s.name}`, `
+                <div class="box">
+                    <p><strong>اسم الطالب:</strong> ${esc(s.name)} | <strong>التاريخ:</strong> ${dateStr} | <strong>المعلم:</strong> ${esc(getTeacherName(s.teacherId))}</p>
+                    <p><strong>حالة الحضور:</strong> ${st}</p>
+                </div>
+                <table>
+                    <tr><th>البند</th><th>التقدير</th><th>الدرجة</th><th>الملاحظات</th></tr>
+                    <tr><td>الحفظ الجديد</td><td>${esc(r.newGrade || '—')}</td><td>${r.newScore ?? '—'}</td><td>${esc(r.newNotes || '—')}</td></tr>
+                    <tr><td>المراجعة</td><td>${esc(r.revGrade || '—')}</td><td>${r.revScore ?? '—'}</td><td>${esc(r.revNotes || '—')}</td></tr>
+                    <tr><td>التلاوة والتجويد</td><td>—</td><td>${r.tajweedScore ?? '—'} / 10</td><td>—</td></tr>
+                </table>
+                ${r.homework ? `<div class="box" style="margin-top:14px;"><strong>الواجب / التكليف:</strong> ${esc(r.homework)}</div>` : ''}
+            `);
+        }
+
+        function printMonthlyReportPDF(studentId, year, month) {
+            const s = state.students.find(x => x.id === studentId);
+            if (!s) return;
+            const st = getMonthlyStats(studentId, year, month);
+            const mKey = `${year}-${String(month).padStart(2, '0')}`;
+            const note = state.monthlyNotes[`${studentId}_${mKey}`] || '—';
+            openPrintWindow(`التقرير الشهري — ${MONTHS_AR[month - 1]} ${year}`, `
+                <div class="box"><p><strong>اسم الطالب:</strong> ${esc(s.name)} | <strong>المعلم:</strong> ${esc(getTeacherName(s.teacherId))}</p></div>
+                <table>
+                    <tr><th>حاضر</th><th>متأخر</th><th>غائب</th><th>مستأذن</th></tr>
+                    <tr><td>${st.counts.present}</td><td>${st.counts.late}</td><td>${st.counts.absent}</td><td>${st.counts.excused}</td></tr>
+                </table>
+                <table style="margin-top:14px;">
+                    <tr><th>متوسط الحفظ الجديد</th><th>متوسط المراجعة</th><th>متوسط التلاوة والتجويد</th></tr>
+                    <tr><td>${st.avgNew}</td><td>${st.avgRev}</td><td>${st.avgTaj} / 10</td></tr>
+                </table>
+                <div class="box" style="margin-top:14px;"><strong>ملاحظات المعلم:</strong> ${esc(note)}</div>
+            `);
+        }
+
+        function printCertificatePDF(certId) {
+            const c = state.certificates.find(x => x.id === certId);
+            if (!c) return;
+            const s = state.students.find(x => x.id === c.studentId);
+            openPrintWindow(c.type, `
+                <div class="cert-frame">
+                    <div style="font-size:15px;color:#a67f42;font-weight:bold;">تتشرف ${esc(state.settings.academyName)} بمنح</div>
+                    <h1 style="font-size:28px;margin:14px 0;color:#0f5132;">${esc(c.title)}</h1>
+                    <div style="font-size:18px;margin:10px 0;">للطالب / الطالبة: <strong>${esc(s ? s.name : '')}</strong></div>
+                    <p style="font-size:15px;color:#444;max-width:560px;margin:12px auto;">${esc(c.notes)}</p>
+                    <div style="margin-top:24px;font-size:13px;color:#666;">التاريخ: ${esc(c.date)}</div>
+                </div>
+            `);
+        }
+
+        // =========================================================================
+        // 11. ADMIN TAB 5: MONTHLY FEES
+        // =========================================================================
+        function getStudentPaid(studentId, mKey) {
+            return state.payments
+                .filter(p => p.type === 'income' && p.studentId === studentId && p.monthKey === mKey)
+                .reduce((a, b) => a + Number(b.amount || 0), 0);
+        }
+
+        function renderFees(box) {
+            const mKey = `${ui.feesYear}-${String(ui.feesMonth).padStart(2, '0')}`;
+            box.innerHTML = `
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <h1 class="font-extrabold text-2xl mk-text-primary">الرسوم الشهرية للطلاب</h1>
+                    <div class="flex gap-2">
+                        <select onchange="ui.feesMonth=Number(this.value); renderView();" class="px-3 py-1.5 rounded-full border border-[#e7dfd1] bg-white text-xs font-bold">
+                            ${MONTHS_AR.map((m, i) => `<option value="${i + 1}" ${ui.feesMonth === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
+                        </select>
+                        <input type="number" value="${ui.feesYear}" onchange="ui.feesYear=Number(this.value); renderView();" class="w-20 px-3 py-1.5 rounded-full border border-[#e7dfd1] bg-white text-xs font-bold">
+                    </div>
+                </div>
+                <div class="mk-card rounded-3xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-[#faf8f5] border-b border-[#e7dfd1] font-bold">
+                                <tr><th class="p-3.5">الطالب</th><th class="p-3.5">المطلوب</th><th class="p-3.5">المدفوع</th><th class="p-3.5">الحالة</th><th class="p-3.5 text-center">إجراء</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#f0eae0]">
+                                ${state.students.map(s => {
+                                    const paid = getStudentPaid(s.id, mKey);
+                                    const ok = paid >= s.fee && s.fee > 0;
+                                    const badge = ok ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">مدفوع</span>'
+                                        : paid > 0 ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">جزئي</span>'
+                                        : '<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">غير مدفوع</span>';
+                                    return `
+                                        <tr>
+                                            <td class="p-3.5 font-bold">${esc(s.name)}</td>
+                                            <td class="p-3.5 font-bold">${fmtMoney(s.fee, s.currency)}</td>
+                                            <td class="p-3.5 font-extrabold text-emerald-700">${fmtMoney(paid, s.currency)}</td>
+                                            <td class="p-3.5">${badge}</td>
+                                            <td class="p-3.5 text-center"><button onclick="openFeePayModal('${s.id}', '${mKey}')" class="px-3.5 py-1.5 rounded-full mk-btn-primary font-bold">تسجيل سداد</button></td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openFeePayModal(studentId, mKey) {
+            const s = state.students.find(x => x.id === studentId);
+            if (!s) return;
+            const rem = Math.max(0, s.fee - getStudentPaid(studentId, mKey));
+            openModal(`تسجيل سداد — ${s.name}`, `
+                <form onsubmit="saveFeePay(event, '${studentId}', '${mKey}')" class="space-y-3 text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="block font-bold mb-1">المبلغ *</label><input type="number" id="fp-amt" required min="1" step="any" value="${rem || s.fee}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                        <div><label class="block font-bold mb-1">العملة</label><select id="fp-curr" class="w-full px-3 py-2 rounded-full border bg-white">${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${s.currency === c.code ? 'selected' : ''}>${c.name}</option>`).join('')}</select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="block font-bold mb-1">طريقة الدفع</label><select id="fp-meth" class="w-full px-3 py-2 rounded-full border bg-white">${PAY_METHODS.map(m => `<option>${m}</option>`).join('')}</select></div>
+                        <div><label class="block font-bold mb-1">التاريخ</label><input type="date" id="fp-date" required value="${todayStr}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                    </div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button><button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ وترحيل</button></div>
+                </form>
+            `);
+        }
+
+        function saveFeePay(e, studentId, mKey) {
+            e.preventDefault();
+            const s = state.students.find(x => x.id === studentId);
+            state.payments.unshift({
+                id: uid('p'), date: document.getElementById('fp-date').value, type: 'income',
+                studentId, monthKey: mKey, title: `رسوم شهرية - ${s.name}`,
+                amount: Number(document.getElementById('fp-amt').value) || 0,
+                currency: document.getElementById('fp-curr').value,
+                method: document.getElementById('fp-meth').value
+            });
+            saveState(); closeModal(); showToast('تم تسجيل السداد وترحيله لقائمة المدفوعات'); renderView();
+        }
+
+        // =========================================================================
+        // 12. PHOTOGRAPHED & PDF MUSHAF READER (NO TEXT MODE)
+        // =========================================================================
+        function openIDB() {
+            return new Promise((res, rej) => {
+                if (!window.indexedDB) return rej(new Error('No IDB'));
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = e => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+                };
+                req.onsuccess = () => res(req.result);
+                req.onerror = () => rej(req.error);
+            });
+        }
+        async function idbPutPdf(key, name, buf, pages) {
+            const db = await openIDB();
+            return new Promise((res, rej) => {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put({ key, name, data: buf, totalPages: pages });
+                tx.oncomplete = () => res();
+                tx.onerror = () => rej(tx.error);
+            });
+        }
+        async function idbGetPdf(key) {
+            try {
+                const db = await openIDB();
+                return await new Promise((res, rej) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const r = tx.objectStore(IDB_STORE).get(key);
+                    r.onsuccess = () => res(r.result || null);
+                    r.onerror = () => rej(r.error);
+                });
+            } catch (e) { return null; }
+        }
+        async function idbDelPdf(key) {
+            const db = await openIDB();
+            return new Promise((res, rej) => {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).delete(key);
+                tx.oncomplete = () => res();
+                tx.onerror = () => rej(tx.error);
+            });
+        }
+
+        async function loadPdfDocumentSafe(arrayBuffer) {
+            if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js unavailable');
+            return await pdfjsLib.getDocument({ data: arrayBuffer.slice(0), disableWorker: true }).promise;
+        }
+
+        async function handlePdfUpload(event, key) {
+            const file = event.target.files[0];
+            if (!file) return;
+            showToast('جاري قراءة وحفظ ملف الـ PDF...', 'info');
+            try {
+                const buf = await file.arrayBuffer();
+                const doc = await loadPdfDocumentSafe(buf);
+                await idbPutPdf(key, file.name, buf, doc.numPages);
+                pdfDocsCache[key] = doc;
+                pdfMetaCache[key] = { name: file.name, totalPages: doc.numPages };
+                showToast(`تم حفظ «${file.name}» (${doc.numPages} صفحة)`);
+                renderView();
+            } catch (err) {
+                showToast('تعذر قراءة ملف PDF، تأكد أنه سليم', 'error');
+            }
+            event.target.value = '';
+        }
+
+        function removeSavedPdf(key) {
+            openConfirm('حذف ملف PDF المحفوظ', 'هل تريد حذف ملف الـ PDF والعودة للعرض المصور؟', async () => {
+                try { await idbDelPdf(key); } catch (e) {}
+                pdfDocsCache[key] = null; pdfMetaCache[key] = null;
+                showToast('تم الحذف', 'info'); renderView();
+            });
+        }
+
+        async function ensurePdfDoc(key) {
+            if (pdfDocsCache[key]) return pdfDocsCache[key];
+            const rec = await idbGetPdf(key);
+            if (rec && rec.data) {
+                try {
+                    const doc = await loadPdfDocumentSafe(rec.data);
+                    pdfDocsCache[key] = doc;
+                    pdfMetaCache[key] = { name: rec.name, totalPages: doc.numPages };
+                    return doc;
+                } catch (e) { return null; }
+            }
+            return null;
+        }
+
+        function getSurahForPage(page, isMadina) {
+            const col = isMadina ? 4 : 5;
+            let f = SURAHS[0];
+            for (const s of SURAHS) { if (s[col] <= page) f = s; else break; }
+            return f;
+        }
+        function getJuzForPage(page, isMadina) {
+            const col = isMadina ? 3 : 4;
+            let f = JUZ_LIST[0];
+            for (const j of JUZ_LIST) { if (j[col] <= page) f = j; else break; }
+            return f;
+        }
+
+        function getImgFallbacks(key, page) {
+            const p = key === 'madina' ? page : Math.max(1, Math.min(604, Math.round((page / 522) * 604)));
+            const pad = String(p).padStart(3, '0');
+            if (key === 'madina') {
+                return [
+                    `https://quran.ksu.edu.sa/tajweed_png/${p}.png`,
+                    `https://android.quran.com/data/width_1024/page${pad}.png`
+                ];
+            }
+            return [`https://android.quran.com/data/width_1024/page${pad}.png`];
+        }
+
+        function onMushafImgErr(img, key) {
+            const list = JSON.parse(img.dataset.srcs || '[]');
+            const next = Number(img.dataset.idx || 0) + 1;
+            if (next < list.length) {
+                img.dataset.idx = String(next);
+                img.src = list[next];
+            } else if (img.parentElement) {
+                img.parentElement.innerHTML = `
+                    <div class="p-8 text-center space-y-3 bg-[#faf8f5]">
+                        <div class="text-sm font-extrabold mk-text-primary">تعذر تحميل صورة الصفحة من الإنترنت</div>
+                        <p class="text-xs text-gray-600">يمكنك رفع ملف الـ PDF الخاص بالمصحف ليُحفظ دائماً ويعمل بدقة عالية بدون إنترنت:</p>
+                        <label class="inline-block px-4 py-2 rounded-full mk-btn-primary text-xs font-bold cursor-pointer">
+                            رفع ملف PDF الآن
+                            <input type="file" accept="application/pdf" class="hidden" onchange="handlePdfUpload(event, '${key}')">
+                        </label>
+                    </div>
+                `;
+            }
+        }
+
+        async function renderMushafCanvasStage(key, pageNum) {
+            const stage = document.getElementById('mushaf-stage');
+            const badge = document.getElementById('mushaf-badge');
+            if (!stage) return;
+            const seq = ++pdfRenderSeq;
+            const maxP = key === 'madina' ? 604 : 522;
+            const fCls = ui.filter === 'night' ? 'mushaf-filter-night' : (ui.filter === 'warm' ? 'mushaf-filter-warm' : 'mushaf-filter-normal');
+            const twoP = ui.twoPage && window.innerWidth >= 1024 && pageNum < maxP;
+            const pages = twoP ? [pageNum, pageNum + 1] : [pageNum];
+
+            stage.innerHTML = `<div class="py-12 text-center text-xs font-bold text-gray-500">جاري تجهيز الصفحة المصورة ${pageNum}...</div>`;
+            const doc = await ensurePdfDoc(key);
+            if (seq !== pdfRenderSeq) return;
+
+            if (doc) {
+                const off = Number(state.quran.offsets[key] || 0);
+                if (badge) badge.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">PDF محفوظ: ${esc(pdfMetaCache[key]?.name || '')} (${doc.numPages} ص)</span>`;
+                stage.innerHTML = `
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-4 overflow-x-auto">
+                        ${pages.map((p, i) => `
+                            <div class="mushaf-frame inline-block">
+                                <canvas id="pdf-cv-${i}" class="block mx-auto ${fCls}"></canvas>
+                                <div class="py-1 text-center text-[11px] font-bold bg-[#faf8f5] border-t">صفحة ${p} (PDF: ${Math.max(1, Math.min(doc.numPages, p + off))})</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                for (let i = 0; i < pages.length; i++) {
+                    if (seq !== pdfRenderSeq) return;
+                    const cv = document.getElementById(`pdf-cv-${i}`);
+                    if (!cv) continue;
+                    const pNum = Math.max(1, Math.min(doc.numPages, pages[i] + off));
+                    const pg = await doc.getPage(pNum);
+                    const base = pg.getViewport({ scale: 1 });
+                    const targetW = Math.min(720, (stage.clientWidth || 640) / (twoP ? 2.1 : 1.05));
+                    const vp = pg.getViewport({ scale: (targetW / base.width) * ui.zoom });
+                    cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+                    await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+                }
+            } else {
+                if (badge) badge.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">عرض مصور فوري (يمكنك رفع ملف PDF للحفظ الدائم)</span>`;
+                const wPct = Math.min(100, Math.round(100 * ui.zoom));
+                stage.innerHTML = `
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-4 overflow-x-auto">
+                        ${pages.map(p => {
+                            const srcs = getImgFallbacks(key, p);
+                            return `
+                                <div class="mushaf-frame" style="width:${twoP ? '48%' : wPct + '%'};max-width:740px;">
+                                    <img src="${srcs[0]}" data-srcs='${JSON.stringify(srcs)}' data-idx="0" onerror="onMushafImgErr(this, '${key}')" alt="صفحة ${p}" class="w-full h-auto block mx-auto ${fCls}">
+                                    <div class="py-1 text-center text-[11px] font-bold bg-[#faf8f5] border-t">صفحة ${p} من ${maxP}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function renderMushafTab(box) {
+            const isMadina = ui.mushafType === 'madina';
+            const key = isMadina ? 'madina' : 'shamarly';
+            const maxP = isMadina ? 604 : 522;
+            const curP = isMadina ? ui.pageMadina : ui.pageShamarly;
+            const curSurah = getSurahForPage(curP, isMadina);
+            const curJuz = getJuzForPage(curP, isMadina);
+            const favs = state.quran.bookmarks[key] || [];
+            const isFav = favs.includes(curP);
+            const offset = Number(state.quran.offsets[key] || 0);
+            const sq = ui.surahSearch.trim();
+            const filteredSurahs = SURAHS.filter(s => !sq || s[1].includes(sq) || String(s[0]) === sq);
+
+            const indexHtml = `
+                <div class="mk-card rounded-3xl overflow-hidden border-2 border-amber-400/60 flex flex-col max-h-[75vh]">
+                    <div class="mk-sidebar text-white p-3 flex items-center justify-between text-xs font-bold">
+                        <span class="text-amber-300">فهرس ${isMadina ? 'المدينة بالتجويد (604)' : 'الشمرلي (522)'}</span>
+                        <button onclick="ui.indexOpen=false; renderView();" class="px-1.5">✕</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 p-2 bg-[#faf8f5] border-b text-[11px] font-bold">
+                        <button onclick="ui.indexTab='surahs'; renderView();" class="py-1.5 rounded-full ${ui.indexTab === 'surahs' ? 'mk-btn-primary' : ''}">السور (114)</button>
+                        <button onclick="ui.indexTab='juzs'; renderView();" class="py-1.5 rounded-full ${ui.indexTab === 'juzs' ? 'mk-btn-primary' : ''}">الأجزاء (30)</button>
+                        <button onclick="ui.indexTab='favs'; renderView();" class="py-1.5 rounded-full ${ui.indexTab === 'favs' ? 'mk-btn-primary' : ''}">العلامات (${favs.length})</button>
+                    </div>
+                    <div class="p-2.5 overflow-y-auto flex-1 space-y-1.5 bg-white">
+                        ${ui.indexTab === 'surahs' ? `
+                            <input type="text" value="${esc(ui.surahSearch)}" oninput="ui.surahSearch=this.value; renderView();" placeholder="ابحث باسم السورة..." class="w-full px-3 py-1.5 mb-1 rounded-full border text-xs">
+                            ${filteredSurahs.map(s => {
+                                const p = isMadina ? s[4] : s[5];
+                                const act = curSurah[0] === s[0];
+                                return `<button onclick="goMushafPage(${p})" class="w-full text-right p-2 rounded-xl border flex items-center justify-between text-xs ${act ? 'bg-emerald-50 border-emerald-500 font-bold' : 'border-[#eee] hover:border-amber-400'}">
+                                    <span>${s[0]}. سورة ${s[1]} <span class="text-[10px] text-gray-500">(${s[2]})</span></span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800">ص ${p}</span>
+                                </button>`;
+                            }).join('')}
+                        ` : ui.indexTab === 'juzs' ? `
+                            ${JUZ_LIST.map(j => {
+                                const p = isMadina ? j[3] : j[4];
+                                const act = curJuz[0] === j[0];
+                                return `<button onclick="goMushafPage(${p})" class="w-full text-right p-2 rounded-xl border flex items-center justify-between text-xs ${act ? 'bg-emerald-50 border-emerald-500 font-bold' : 'border-[#eee] hover:border-amber-400'}">
+                                    <span>الجزء ${j[0]} — ${j[1]} (${j[2]})</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800">ص ${p}</span>
+                                </button>`;
+                            }).join('')}
+                        ` : `
+                            <button onclick="toggleMushafBookmark()" class="w-full py-2 mb-2 rounded-full ${isFav ? 'bg-red-50 text-red-700' : 'mk-btn-gold'} text-xs font-bold">
+                                ${isFav ? `إزالة الصفحة الحالية (${curP})` : `حفظ الصفحة الحالية (${curP})`}
+                            </button>
+                            ${favs.map(p => `<div class="p-2 rounded-xl border flex items-center justify-between text-xs">
+                                <button onclick="goMushafPage(${p})" class="font-bold flex-1 text-right">صفحة ${p} — سورة ${getSurahForPage(p, isMadina)[1]}</button>
+                                <button onclick="delMushafBookmark(${p})" class="text-red-600 px-2 font-bold">✕</button>
+                            </div>`).join('') || '<p class="text-xs text-center text-gray-400 py-4">لا توجد علامات محفوظة</p>'}
+                        `}
+                    </div>
+                </div>
+            `;
+
+            box.innerHTML = `
+                <div class="${ui.fullscreen ? 'mushaf-fullscreen' : ''}">
+                    <div class="max-w-7xl mx-auto space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h1 class="font-extrabold text-xl mk-text-primary">المصحف الشريف المصور / PDF</h1>
+                                <div id="mushaf-badge" class="mt-1"></div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="ui.indexOpen=!ui.indexOpen; renderView();" class="px-3.5 py-1.5 rounded-full ${ui.indexOpen ? 'mk-btn-primary' : 'mk-btn-gold'} text-xs font-bold">الفهرس</button>
+                                <div class="flex bg-gray-100 p-1 rounded-full border">
+                                    <button onclick="ui.mushafType='madina'; renderView();" class="px-3 py-1 rounded-full text-xs font-bold ${isMadina ? 'mk-btn-primary' : ''}">المدينة بالتجويد (604)</button>
+                                    <button onclick="ui.mushafType='shamarly'; renderView();" class="px-3 py-1 rounded-full text-xs font-bold ${!isMadina ? 'mk-btn-primary' : ''}">الشمرلي - عثمان طه (522)</button>
+                                </div>
+                                <button onclick="ui.fullscreen=!ui.fullscreen; renderView();" class="px-3 py-1.5 rounded-full bg-gray-100 text-xs font-bold">${ui.fullscreen ? 'تصغير' : 'ملء الشاشة'}</button>
+                            </div>
+                        </div>
+
+                        <!-- PDF Upload & Offset Bar -->
+                        <div class="mk-card p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="px-4 py-1.5 rounded-full mk-btn-primary font-bold cursor-pointer">
+                                    رفع ملف PDF للمصحف (يُحفظ نهائياً)
+                                    <input type="file" accept="application/pdf" class="hidden" onchange="handlePdfUpload(event, '${key}')">
+                                </label>
+                                ${pdfMetaCache[key] ? `<button onclick="removeSavedPdf('${key}')" class="px-3 py-1.5 rounded-full bg-red-50 text-red-700 font-bold">حذف الـ PDF</button>` : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-gray-600">فرق صفحات المقدمة (Offset):</span>
+                                <input type="number" min="-5" max="30" value="${offset}" onchange="setMushafOffset('${key}', this.value)" class="w-14 text-center py-1 rounded-full border font-bold">
+                            </div>
+                        </div>
+
+                        <!-- Controls Bar -->
+                        <div class="mk-card p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-3 py-1 rounded-full mk-btn-primary">سورة ${curSurah[1]}</span>
+                                <span class="px-3 py-1 rounded-full bg-gray-100">الجزء ${curJuz[0]}</span>
+                                <button onclick="toggleMushafBookmark()" class="px-3 py-1 rounded-full border ${isFav ? 'mk-btn-gold border-transparent' : 'bg-white'}">${isFav ? '★ محفوظة' : '☆ علامة'}</button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button onclick="stepMushafPage(-1)" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200">السابقة</button>
+                                <input type="number" min="1" max="${maxP}" value="${curP}" onchange="goMushafPage(this.value)" class="w-16 text-center py-1 rounded-full border border-amber-400">
+                                <button onclick="stepMushafPage(1)" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200">التالية</button>
+                                <div class="flex items-center gap-1 bg-gray-100 px-2 py-0.5 rounded-full">
+                                    <button onclick="zoomMushaf(-0.15)" class="px-1.5">-</button>
+                                    <button onclick="ui.zoom=1; renderView();" class="text-[11px]">${Math.round(ui.zoom * 100)}%</button>
+                                    <button onclick="zoomMushaf(0.15)" class="px-1.5">+</button>
+                                </div>
+                                <button onclick="ui.twoPage=!ui.twoPage; renderView();" class="hidden lg:inline-block px-3 py-1 rounded-full border ${ui.twoPage ? 'mk-btn-primary border-transparent' : 'bg-white'}">صفحتان</button>
+                                <div class="flex gap-1 bg-gray-100 p-0.5 rounded-full">
+                                    <button onclick="ui.filter='normal'; renderView();" class="px-2 py-0.5 rounded-full text-[11px] ${ui.filter === 'normal' ? 'mk-btn-primary' : ''}">عادي</button>
+                                    <button onclick="ui.filter='warm'; renderView();" class="px-2 py-0.5 rounded-full text-[11px] ${ui.filter === 'warm' ? 'mk-btn-gold' : ''}">ورقي</button>
+                                    <button onclick="ui.filter='night'; renderView();" class="px-2 py-0.5 rounded-full text-[11px] ${ui.filter === 'night' ? 'bg-slate-900 text-white' : ''}">ليلي</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 ${ui.indexOpen ? 'lg:grid-cols-12' : ''} gap-4 items-start">
+                            ${ui.indexOpen ? `<div class="lg:col-span-4">${indexHtml}</div>` : ''}
+                            <div class="${ui.indexOpen ? 'lg:col-span-8' : ''}">
+                                <div id="mushaf-stage" class="rounded-3xl border border-[#e7dfd1] p-4 ${ui.filter === 'night' ? 'bg-slate-950' : 'bg-[#f3eee4]'}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            renderMushafCanvasStage(key, curP);
+        }
+
+        function goMushafPage(v) {
+            const isM = ui.mushafType === 'madina';
+            const p = Math.max(1, Math.min(isM ? 604 : 522, Number(v) || 1));
+            if (isM) { ui.pageMadina = p; state.quran.lastPage.madina = p; }
+            else { ui.pageShamarly = p; state.quran.lastPage.shamarly = p; }
+            saveState(); renderView();
+        }
+        function stepMushafPage(d) {
+            const step = (ui.twoPage && window.innerWidth >= 1024) ? d * 2 : d;
+            goMushafPage((ui.mushafType === 'madina' ? ui.pageMadina : ui.pageShamarly) + step);
+        }
+        function zoomMushaf(d) { ui.zoom = Math.max(0.6, Math.min(2.0, Number((ui.zoom + d).toFixed(2)))); renderView(); }
+        function setMushafOffset(key, v) { state.quran.offsets[key] = Math.max(-5, Math.min(30, Number(v) || 0)); saveState(); renderView(); }
+        function toggleMushafBookmark() {
+            const k = ui.mushafType === 'madina' ? 'madina' : 'shamarly';
+            const p = k === 'madina' ? ui.pageMadina : ui.pageShamarly;
+            const arr = state.quran.bookmarks[k] || [];
+            const i = arr.indexOf(p);
+            if (i === -1) { arr.push(p); arr.sort((a, b) => a - b); showToast(`تم حفظ الصفحة ${p}`); }
+            else { arr.splice(i, 1); showToast(`تمت إزالة الصفحة ${p}`, 'info'); }
+            state.quran.bookmarks[k] = arr; saveState(); renderView();
+        }
+        function delMushafBookmark(p) {
+            const k = ui.mushafType === 'madina' ? 'madina' : 'shamarly';
+            state.quran.bookmarks[k] = (state.quran.bookmarks[k] || []).filter(x => x !== p);
+            saveState(); renderView();
+        }
+
+        // =========================================================================
+        // 13. STUDENT PORTAL
+        // =========================================================================
+        function renderStudentPortal(box) {
+            const std = state.students.find(s => s.id === loggedStudentId);
+            if (!std) {
+                box.innerHTML = `
+                    <div class="max-w-md mx-auto mt-8 mk-card rounded-3xl overflow-hidden shadow-xl">
+                        <div class="mk-sidebar p-7 text-center text-white">
+                            <h2 class="font-extrabold text-xl text-amber-300">بوابة الطالب — ${esc(state.settings.academyName)}</h2>
+                            <p class="text-xs text-emerald-100 mt-1">أدخل الرمز الذي أرسله لك الشيخ (للدخول أول مرة فقط)</p>
+                        </div>
+                        <form onsubmit="loginStudent(event)" class="p-6 space-y-4">
+                            <input type="text" id="std-login-code" required placeholder="مثال: MK-101" class="w-full text-center tracking-widest text-xl font-extrabold uppercase px-4 py-3 rounded-full border border-amber-400">
+                            <button type="submit" class="w-full py-3 rounded-full mk-btn-primary font-bold text-sm">دخول لبوابة الطالب</button>
+                            <div class="p-3 rounded-2xl bg-amber-50 text-xs text-center text-amber-900">
+                                للتجربة: <strong class="cursor-pointer underline" onclick="document.getElementById('std-login-code').value='MK-101'">MK-101</strong> أو <strong class="cursor-pointer underline" onclick="document.getElementById('std-login-code').value='MK-102'">MK-102</strong>
+                            </div>
+                        </form>
+                    </div>
+                `;
+                return;
+            }
+
+            if (studentTab === 'mushaf') { renderMushafTab(box); return; }
+
+            const alertHtml = state.sheikhLive.online ? `
+                <div class="mb-4 p-4 rounded-3xl mk-sidebar text-white border-2 border-amber-400 flex items-center gap-3 shadow">
+                    <span class="w-3 h-3 rounded-full bg-emerald-300 live-dot flex-shrink-0"></span>
+                    <div>
+                        <div class="font-bold text-sm text-amber-300">الشيخ دخل الحلقة الآن! <span class="text-[11px] bg-black/30 px-2 py-0.5 rounded-full mr-1">${esc(state.sheikhLive.time || '')}</span></div>
+                        <p class="text-xs text-emerald-50 mt-0.5">${esc(state.sheikhLive.message || '')}</p>
+                    </div>
+                </div>
+            ` : '';
+
+            const myAtt = [];
+            Object.entries(state.attendance).sort((a, b) => b[0].localeCompare(a[0])).forEach(([d, recs]) => {
+                if (recs[std.id]) myAtt.push({ date: d, ...recs[std.id] });
+            });
+            const myHw = state.homework.filter(h => h.studentId === std.id);
+            const myCerts = state.certificates.filter(c => c.studentId === std.id);
+            const sched = getStudentSchedule(std);
+            const todayName = getDayFromDate(todayStr).name;
+
+            let body = '';
+            if (studentTab === 'overview') {
+                body = `
+                    <div class="mk-card p-5 rounded-3xl mb-4">
+                        <h2 class="font-extrabold text-xl mk-text-primary">أهلاً بك يا ${esc(std.name)}</h2>
+                        <p class="text-xs text-gray-600 mt-1">المعلم: <strong>${esc(getTeacherName(std.teacherId))}</strong></p>
+                    </div>
+                    <div class="mk-card p-5 rounded-3xl border-2 border-amber-300/60">
+                        <h3 class="font-extrabold text-base mk-text-primary mb-3">جدول حصصي الأسبوعي</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center">
+                            ${WEEK_DAYS.map(d => {
+                                const t = sched[d.name];
+                                const isT = d.name === todayName;
+                                return `<div class="p-2.5 rounded-2xl border ${t ? (isT ? 'mk-btn-gold border-amber-600 shadow' : 'bg-emerald-50 border-emerald-300 text-emerald-900') : 'bg-gray-50 border-gray-200 text-gray-400'}">
+                                    <div class="text-xs font-extrabold">${d.name}</div>
+                                    <div class="text-xs font-bold mt-1">${t ? fmtTime12(t) : '—'}</div>
+                                    ${isT && t ? '<div class="text-[10px] mt-1 bg-white/25 rounded-full">حصتك اليوم!</div>' : ''}
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (studentTab === 'attendance') {
+                body = `
+                    <h2 class="font-extrabold text-xl mk-text-primary mb-3">سجل الحضور اليومي</h2>
+                    <div class="mk-card rounded-3xl overflow-hidden">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-[#faf8f5] border-b font-bold"><tr><th class="p-3">التاريخ</th><th class="p-3">الحالة</th><th class="p-3">ملاحظات الحفظ</th></tr></thead>
+                            <tbody class="divide-y divide-[#f0eae0]">
+                                ${myAtt.map(a => { const st = ATT_STATUS[a.status] || { label: '—', cls: '' }; return `<tr><td class="p-3 font-bold">${a.date}</td><td class="p-3"><span class="px-2.5 py-0.5 rounded-full border font-bold ${st.cls}">${st.label}</span></td><td class="p-3">${esc(a.newNotes || '—')}</td></tr>`; }).join('') || '<tr><td colspan="3" class="p-6 text-center text-gray-400">لا يوجد سجل بعد</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (studentTab === 'daily') {
+                body = `
+                    <h2 class="font-extrabold text-xl mk-text-primary mb-3">التقييم اليومي</h2>
+                    <div class="space-y-3">
+                        ${myAtt.map(a => `
+                            <div class="mk-card p-4 rounded-3xl space-y-2">
+                                <div class="flex items-center justify-between border-b pb-2">
+                                    <span class="font-bold text-sm">${a.date}</span>
+                                    <button onclick="printDailyReportPDF('${std.id}', '${a.date}')" class="px-3 py-1 rounded-full mk-btn-gold text-xs font-bold">تقرير PDF</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                    <div class="p-2.5 rounded-xl bg-emerald-50"><strong>الحفظ:</strong> ${esc(a.newGrade || '—')} (${a.newScore ?? '—'})</div>
+                                    <div class="p-2.5 rounded-xl bg-amber-50"><strong>المراجعة:</strong> ${esc(a.revGrade || '—')} (${a.revScore ?? '—'})</div>
+                                    <div class="p-2.5 rounded-xl bg-gray-50"><strong>التجويد:</strong> ${a.tajweedScore ?? '—'}/10</div>
+                                </div>
+                            </div>
+                        `).join('') || '<div class="mk-card p-6 rounded-3xl text-center text-gray-400 text-xs">لا توجد تقييمات يومية</div>'}
+                    </div>
+                `;
+            } else if (studentTab === 'monthly') {
+                const st = getMonthlyStats(std.id, curYear, curMonth);
+                body = `
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-extrabold text-xl mk-text-primary">التقييم الشهري (${MONTHS_AR[curMonth - 1]} ${curYear})</h2>
+                        <button onclick="printMonthlyReportPDF('${std.id}', ${curYear}, ${curMonth})" class="px-4 py-1.5 rounded-full mk-btn-gold text-xs font-bold">تصدير PDF</button>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">حضور</div><div class="text-xl font-extrabold text-emerald-700">${st.counts.present}</div></div>
+                        <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">متوسط الحفظ</div><div class="text-xl font-extrabold mk-text-primary">${st.avgNew}</div></div>
+                        <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">متوسط المراجعة</div><div class="text-xl font-extrabold mk-text-primary">${st.avgRev}</div></div>
+                        <div class="mk-card p-4 rounded-3xl text-center"><div class="text-xs text-gray-500">متوسط التجويد</div><div class="text-xl font-extrabold mk-text-accent">${st.avgTaj}/10</div></div>
+                    </div>
+                `;
+            } else if (studentTab === 'homework') {
+                body = `
+                    <h2 class="font-extrabold text-xl mk-text-primary mb-3">الواجبات والتكليفات</h2>
+                    <div class="space-y-2.5">
+                        ${myHw.map(h => `
+                            <div class="mk-card p-4 rounded-3xl flex items-center justify-between gap-2 ${h.done ? 'bg-emerald-50/50' : ''}">
+                                <div><div class="font-bold text-sm ${h.done ? 'line-through text-gray-500' : ''}">${esc(h.title)}</div><div class="text-xs text-gray-400">${h.date}</div></div>
+                                <button onclick="toggleHwDone('${h.id}')" class="px-4 py-1.5 rounded-full text-xs font-bold ${h.done ? 'bg-emerald-700 text-white' : 'bg-gray-100 hover:bg-emerald-700 hover:text-white'}">${h.done ? 'تم الإنجاز ✓' : 'تأشير كـ تم الإنجاز'}</button>
+                            </div>
+                        `).join('') || '<div class="mk-card p-6 rounded-3xl text-center text-gray-400 text-xs">لا توجد واجبات حالياً</div>'}
+                    </div>
+                `;
+            } else if (studentTab === 'certificates') {
+                body = `
+                    <h2 class="font-extrabold text-xl mk-text-primary mb-3">المكافآت والشهادات</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${myCerts.map(c => `
+                            <div class="mk-card p-5 rounded-3xl border-2 border-amber-300 space-y-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${esc(c.type)}</span>
+                                <h3 class="font-extrabold text-base">${esc(c.title)}</h3>
+                                <p class="text-xs text-gray-600">${esc(c.notes)}</p>
+                                <button onclick="printCertificatePDF('${c.id}')" class="w-full py-2 rounded-full mk-btn-primary text-xs font-bold">طباعة الشهادة (PDF)</button>
+                            </div>
+                        `).join('') || '<div class="md:col-span-2 mk-card p-6 rounded-3xl text-center text-gray-400 text-xs">لا توجد شهادات بعد</div>'}
+                    </div>
+                `;
+            }
+
+            box.innerHTML = alertHtml + body;
+        }
+
+        function loginStudent(e) {
+            e.preventDefault();
+            const code = document.getElementById('std-login-code').value.trim().toUpperCase();
+            const s = state.students.find(x => x.code.toUpperCase() === code);
+            if (!s) return showToast('رمز الطالب غير صحيح', 'error');
+            loggedStudentId = s.id;
+            try { localStorage.setItem(STUDENT_SESSION_KEY, s.id); } catch (err) {}
+            studentTab = 'overview';
+            showToast(`أهلاً بك يا ${s.name}`);
+            renderSidebar(); renderView();
+        }
+        function logoutStudent() {
+            loggedStudentId = null;
+            try { localStorage.removeItem(STUDENT_SESSION_KEY); } catch (err) {}
+            renderSidebar(); renderView();
+        }
+        function toggleHwDone(id) {
+            const h = state.homework.find(x => x.id === id);
+            if (h) { h.done = !h.done; saveState(); renderView(); }
+        }
+
+        // =========================================================================
+        // 14. MANAGER & SUPERVISOR PORTAL
+        // =========================================================================
+        function hasPerm(permId) {
+            if (!dirUnlocked) return false;
+            if (dirRole === 'director') return true;
+            const sup = state.supervisors.find(s => s.id === loggedSupId);
+            return Boolean(sup && sup.active && (sup.permissions || []).includes(permId));
+        }
+
+        function renderDirector(box) {
+            if (!dirUnlocked) {
+                const isDir = dirLoginMode === 'director';
+                box.innerHTML = `
+                    <div class="max-w-md mx-auto mt-8 mk-card rounded-3xl overflow-hidden shadow-xl">
+                        <div class="mk-sidebar p-7 text-center text-white">
+                            <h2 class="font-extrabold text-xl text-amber-300">بوابة مدير المؤسسة والمشرفين</h2>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-full">
+                                <button onclick="dirLoginMode='director'; renderView();" class="py-2 rounded-full text-xs font-bold ${isDir ? 'mk-btn-primary' : ''}">مدير المؤسسة</button>
+                                <button onclick="dirLoginMode='supervisor'; renderView();" class="py-2 rounded-full text-xs font-bold ${!isDir ? 'mk-btn-primary' : ''}">مشرف</button>
+                            </div>
+                            <form onsubmit="unlockDirector(event)" class="space-y-4">
+                                <input type="${isDir ? 'password' : 'text'}" id="dir-pin-in" required placeholder="${isDir ? 'رمز المدير (1234)' : 'رمز المشرف (SUP-101)'}" class="w-full text-center tracking-widest text-lg font-bold uppercase px-4 py-3 rounded-full border border-amber-400">
+                                <button type="submit" class="w-full py-3 rounded-full mk-btn-primary font-bold text-sm">${isDir ? 'دخول كمدير' : 'دخول كمشرف'}</button>
+                                <p class="text-center text-xs text-gray-500">${isDir ? 'الرمز الافتراضي: <strong>1234</strong>' : 'للتجربة: <strong class="cursor-pointer underline" onclick="document.getElementById(\'dir-pin-in\').value=\'SUP-101\'">SUP-101</strong>'}</p>
+                            </form>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const isDir = dirRole === 'director';
+            const tabs = [];
+            if (isDir || hasPerm('view_teachers') || hasPerm('edit_teachers')) tabs.push({ id: 'teachers', label: 'المعلمون والأجور' });
+            if (isDir || hasPerm('view_payments') || hasPerm('edit_payments')) tabs.push({ id: 'payments', label: 'سجل المدفوعات' });
+            if (isDir) tabs.push({ id: 'supervisors', label: 'المشرفون والصلاحيات' });
+            if (isDir || hasPerm('view_branding')) tabs.push({ id: 'branding', label: 'الهوية البصرية والألوان' });
+            if (isDir || hasPerm('view_settings')) tabs.push({ id: 'settings', label: 'الإعدادات والخط والنسخ' });
+            if (!tabs.some(t => t.id === dirSubTab)) dirSubTab = tabs[0]?.id || '';
+
+            box.innerHTML = `
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <h1 class="font-extrabold text-2xl mk-text-primary">${isDir ? 'بوابة مدير المؤسسة' : 'بوابة المشرف'}</h1>
+                    <button onclick="dirUnlocked=false; dirRole=null; loggedSupId=null; setAdminTab('dashboard');" class="px-4 py-1.5 rounded-full bg-red-50 text-red-700 text-xs font-bold">قفل / خروج</button>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-5 mk-card p-2 rounded-full">
+                    ${tabs.map(t => `<button onclick="dirSubTab='${t.id}'; renderView();" class="px-4 py-1.5 rounded-full text-xs font-bold ${dirSubTab === t.id ? 'mk-btn-primary' : 'hover:bg-gray-100'}">${t.label}</button>`).join('')}
+                </div>
+                <div id="dir-sub-box"></div>
+            `;
+
+            const sub = document.getElementById('dir-sub-box');
+            if (dirSubTab === 'teachers') renderDirTeachers(sub);
+            else if (dirSubTab === 'payments') renderDirPayments(sub);
+            else if (dirSubTab === 'supervisors' && isDir) renderDirSupervisors(sub);
+            else if (dirSubTab === 'branding') renderDirBranding(sub);
+            else if (dirSubTab === 'settings') renderDirSettings(sub);
+        }
+
+        function unlockDirector(e) {
+            e.preventDefault();
+            const v = document.getElementById('dir-pin-in').value.trim();
+            if (dirLoginMode === 'director') {
+                if (v === state.settings.pin) { dirUnlocked = true; dirRole = 'director'; showToast('تم فتح بوابة المدير'); renderSidebar(); renderView(); }
+                else showToast('رمز المدير غير صحيح', 'error');
+            } else {
+                const sup = state.supervisors.find(s => s.code.toUpperCase() === v.toUpperCase());
+                if (!sup || !sup.active) return showToast('رمز المشرف غير صحيح أو موقوف', 'error');
+                dirUnlocked = true; dirRole = 'supervisor'; loggedSupId = sup.id;
+                showToast(`مرحباً يا ${sup.name}`); renderSidebar(); renderView();
+            }
+        }
+
+        function renderDirTeachers(box) {
+            const canEdit = hasPerm('edit_teachers');
+            box.innerHTML = `
+                <div class="flex items-center justify-between mb-3">
+                    <div>${!canEdit ? '<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">للاطلاع فقط</span>' : ''}</div>
+                    ${canEdit ? `<button onclick="openTeacherModal()" class="px-4 py-2 rounded-full mk-btn-primary text-xs font-bold">+ إضافة معلم</button>` : ''}
+                </div>
+                <div class="mk-card rounded-3xl overflow-hidden">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-[#faf8f5] border-b font-bold"><tr><th class="p-3">المعلم</th><th class="p-3">الراتب + النسبة %</th><th class="p-3">الحالة</th>${canEdit ? '<th class="p-3 text-center">إجراء</th>' : ''}</tr></thead>
+                        <tbody class="divide-y divide-[#f0eae0]">
+                            ${state.teachers.map(t => `
+                                <tr>
+                                    <td class="p-3 font-bold">${esc(t.name)}</td>
+                                    <td class="p-3 font-bold">${fmtMoney(t.baseSalary, t.currency)} ${t.commission ? ` + ${t.commission}%` : ''}</td>
+                                    <td class="p-3"><span class="px-2.5 py-0.5 rounded-full font-bold ${t.paidStatus === 'مدفوع' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esc(t.paidStatus || 'قيد الصرف')}</span></td>
+                                    ${canEdit ? `<td class="p-3 text-center"><button onclick="openTeacherModal('${t.id}')" class="px-2.5 py-1 rounded-full bg-gray-100 font-bold">تعديل</button> <button onclick="deleteTeacher('${t.id}')" class="px-2.5 py-1 rounded-full bg-red-50 text-red-700 font-bold">حذف</button></td>` : ''}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function openTeacherModal(id = null) {
+            const t = id ? state.teachers.find(x => x.id === id) : null;
+            openModal(t ? 'تعديل معلم' : 'إضافة معلم', `
+                <form onsubmit="saveTeacherForm(event, '${id || ''}')" class="space-y-3 text-xs">
+                    <div><label class="block font-bold mb-1">اسم المعلم *</label><input type="text" id="tm-name" required value="${t ? esc(t.name) : ''}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><label class="block font-bold mb-1">الراتب</label><input type="number" id="tm-base" value="${t ? t.baseSalary : 0}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                        <div><label class="block font-bold mb-1">النسبة %</label><input type="number" id="tm-comm" value="${t ? t.commission : 50}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                        <div><label class="block font-bold mb-1">العملة</label><select id="tm-curr" class="w-full px-3 py-2 rounded-full border bg-white">${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${t && t.currency === c.code ? 'selected' : ''}>${c.code}</option>`).join('')}</select></div>
+                    </div>
+                    <div><label class="block font-bold mb-1">حالة الصرف</label><select id="tm-st" class="w-full px-3 py-2 rounded-full border bg-white"><option ${t && t.paidStatus === 'قيد الصرف' ? 'selected' : ''}>قيد الصرف</option><option ${t && t.paidStatus === 'مدفوع' ? 'selected' : ''}>مدفوع</option></select></div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button><button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ</button></div>
+                </form>
+            `);
+        }
+
+        function saveTeacherForm(e, id) {
+            e.preventDefault();
+            const data = { name: document.getElementById('tm-name').value.trim(), baseSalary: Number(document.getElementById('tm-base').value) || 0, commission: Number(document.getElementById('tm-comm').value) || 0, currency: document.getElementById('tm-curr').value, paidStatus: document.getElementById('tm-st').value };
+            if (id) { const i = state.teachers.findIndex(x => x.id === id); if (i !== -1) state.teachers[i] = { ...state.teachers[i], ...data }; }
+            else state.teachers.push({ id: uid('t'), tracks: [], ...data });
+            saveState(); closeModal(); showToast('تم الحفظ'); renderView();
+        }
+        function deleteTeacher(id) {
+            openConfirm('حذف معلم', 'هل تريد حذف هذا المعلم؟', () => { state.teachers = state.teachers.filter(x => x.id !== id); saveState(); renderView(); });
+        }
+
+        function renderDirPayments(box) {
+            const canEdit = hasPerm('edit_payments');
+            const list = state.payments.filter(p =>
+                (ui.payCurrency === 'all' || p.currency === ui.payCurrency) &&
+                (ui.payMethod === 'all' || p.method === ui.payMethod) &&
+                (!ui.paySearch || p.title.toLowerCase().includes(ui.paySearch.toLowerCase()))
+            );
+            const totals = { EGP: 0, USD: 0, EUR: 0, SAR: 0 };
+            list.forEach(p => { if (totals[p.currency] !== undefined) totals[p.currency] += p.type === 'income' ? Number(p.amount) : -Number(p.amount); });
+
+            box.innerHTML = `
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                    ${Object.values(CURRENCIES).map(c => `<div class="mk-card p-3.5 rounded-2xl"><div class="text-xs text-gray-500 font-bold">${c.name}</div><div class="text-lg font-extrabold mk-text-primary mt-1">${fmtMoney(totals[c.code], c.code)}</div></div>`).join('')}
+                </div>
+                <div class="mk-card p-3.5 rounded-3xl mb-4 flex flex-wrap gap-2 items-center justify-between">
+                    <div class="flex flex-wrap gap-2">
+                        <input type="text" value="${esc(ui.paySearch)}" oninput="ui.paySearch=this.value; renderView();" placeholder="بحث..." class="px-3 py-1.5 rounded-full border text-xs">
+                        <select onchange="ui.payCurrency=this.value; renderView();" class="px-3 py-1.5 rounded-full border bg-white text-xs font-bold">
+                            <option value="all">كل العملات</option>
+                            ${Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${ui.payCurrency === c.code ? 'selected' : ''}>${c.name}</option>`).join('')}
+                        </select>
+                        <select onchange="ui.payMethod=this.value; renderView();" class="px-3 py-1.5 rounded-full border bg-white text-xs font-bold">
+                            <option value="all">كل طرق الدفع</option>
+                            ${PAY_METHODS.map(m => `<option value="${m}" ${ui.payMethod === m ? 'selected' : ''}>${m}</option>`).join('')}
+                        </select>
+                    </div>
+                    ${canEdit ? `<button onclick="openPayModal()" class="px-4 py-1.5 rounded-full mk-btn-primary text-xs font-bold">+ إضافة دفعة</button>` : '<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">للاطلاع فقط</span>'}
+                </div>
+                <div class="mk-card rounded-3xl overflow-hidden">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-[#faf8f5] border-b font-bold"><tr><th class="p-3">التاريخ</th><th class="p-3">البيان</th><th class="p-3">المبلغ</th><th class="p-3">طريقة الدفع</th>${canEdit ? '<th class="p-3 text-center">إجراء</th>' : ''}</tr></thead>
+                        <tbody class="divide-y divide-[#f0eae0]">
+                            ${list.map(p => `
+                                <tr>
+                                    <td class="p-3 font-bold text-gray-500">${p.date}</td>
+                                    <td class="p-3 font-bold">${esc(p.title)}</td>
+                                    <td class="p-3 font-extrabold ${p.type === 'income' ? 'text-emerald-700' : 'text-red-700'}">${p.type === 'income' ? '+' : '-'} ${fmtMoney(p.amount, p.currency)}</td>
+                                    <td class="p-3">${esc(p.method)}</td>
+                                    ${canEdit ? `<td class="p-3 text-center"><button onclick="deletePayment('${p.id}')" class="px-2.5 py-1 rounded-full bg-red-50 text-red-700 font-bold">حذف</button></td>` : ''}
+                                </tr>
+                            `).join('') || `<tr><td colspan="${canEdit ? 5 : 4}" class="p-6 text-center text-gray-400">لا توجد مدفوعات</td></tr>`}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function openPayModal() {
+            openModal('إضافة دفعة جديدة', `
+                <form onsubmit="savePayForm(event)" class="space-y-3 text-xs">
+                    <div><label class="block font-bold mb-1">البيان *</label><input type="text" id="pm-title" required class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><label class="block font-bold mb-1">النوع</label><select id="pm-type" class="w-full px-3 py-2 rounded-full border bg-white"><option value="income">إيراد (+)</option><option value="expense">مصروف (-)</option></select></div>
+                        <div><label class="block font-bold mb-1">المبلغ *</label><input type="number" id="pm-amt" required min="1" step="any" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                        <div><label class="block font-bold mb-1">العملة</label><select id="pm-curr" class="w-full px-3 py-2 rounded-full border bg-white">${Object.values(CURRENCIES).map(c => `<option value="${c.code}">${c.code}</option>`).join('')}</select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="block font-bold mb-1">طريقة الدفع</label><select id="pm-meth" class="w-full px-3 py-2 rounded-full border bg-white">${PAY_METHODS.map(m => `<option>${m}</option>`).join('')}</select></div>
+                        <div><label class="block font-bold mb-1">التاريخ</label><input type="date" id="pm-date" required value="${todayStr}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                    </div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button><button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ</button></div>
+                </form>
+            `);
+        }
+
+        function savePayForm(e) {
+            e.preventDefault();
+            state.payments.unshift({
+                id: uid('p'), title: document.getElementById('pm-title').value.trim(),
+                type: document.getElementById('pm-type').value, amount: Number(document.getElementById('pm-amt').value) || 0,
+                currency: document.getElementById('pm-curr').value, method: document.getElementById('pm-meth').value,
+                date: document.getElementById('pm-date').value, monthKey: curMonthKey
+            });
+            saveState(); closeModal(); showToast('تمت إضافة الدفعة'); renderView();
+        }
+        function deletePayment(id) {
+            openConfirm('حذف دفعة', 'هل تريد حذف هذه الدفعة؟', () => { state.payments = state.payments.filter(x => x.id !== id); saveState(); renderView(); });
+        }
+
+        function renderDirSupervisors(box) {
+            box.innerHTML = `
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-extrabold text-base">المشرفون والصلاحيات</h2>
+                    <button onclick="openSupModal()" class="px-4 py-2 rounded-full mk-btn-primary text-xs font-bold">+ إضافة مشرف</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${state.supervisors.map(s => `
+                        <div class="mk-card p-4 rounded-3xl space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm">${esc(s.name)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">${esc(s.code)}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1">${(s.permissions || []).map(pid => { const p = SUP_PERMS.find(x => x.id === pid); return p ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">${p.label}</span>` : ''; }).join('')}</div>
+                            <div class="flex justify-end gap-1.5 pt-2 border-t">
+                                <button onclick="openSupModal('${s.id}')" class="px-3 py-1 rounded-full bg-gray-100 text-xs font-bold">تعديل</button>
+                                <button onclick="deleteSup('${s.id}')" class="px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold">حذف</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function openSupModal(id = null) {
+            const s = id ? state.supervisors.find(x => x.id === id) : null;
+            const code = s ? s.code : `SUP-${101 + state.supervisors.length + Math.floor(Math.random() * 200)}`;
+            const perms = s ? (s.permissions || []) : ['view_teachers', 'view_payments'];
+            openModal(s ? 'تعديل مشرف' : 'إضافة مشرف', `
+                <form onsubmit="saveSupForm(event, '${id || ''}')" class="space-y-3 text-xs">
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="col-span-2"><label class="block font-bold mb-1">اسم المشرف *</label><input type="text" id="sm-name" required value="${s ? esc(s.name) : ''}" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                        <div><label class="block font-bold mb-1">الرمز *</label><input type="text" id="sm-code" required value="${esc(code)}" class="w-full px-3 py-2 rounded-full border bg-amber-50 font-bold text-center uppercase"></div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-[#faf8f5] space-y-1.5">
+                        <div class="font-bold mb-1">الصلاحيات الممنوحة:</div>
+                        ${SUP_PERMS.map(p => `<label class="flex items-center gap-2"><input type="checkbox" name="sm-perms" value="${p.id}" ${perms.includes(p.id) ? 'checked' : ''} class="accent-emerald-700"><span>${p.label}</span></label>`).join('')}
+                    </div>
+                    <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-gray-100 font-bold">إلغاء</button><button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ</button></div>
+                </form>
+            `);
+        }
+
+        function saveSupForm(e, id) {
+            e.preventDefault();
+            const permissions = Array.from(document.querySelectorAll('input[name="sm-perms"]:checked')).map(c => c.value);
+            const data = { name: document.getElementById('sm-name').value.trim(), code: document.getElementById('sm-code').value.trim().toUpperCase(), permissions, active: true };
+            if (id) { const i = state.supervisors.findIndex(x => x.id === id); if (i !== -1) state.supervisors[i] = { ...state.supervisors[i], ...data }; }
+            else state.supervisors.push({ id: uid('sup'), ...data });
+            saveState(); closeModal(); showToast('تم حفظ المشرف'); renderView();
+        }
+        function deleteSup(id) {
+            openConfirm('حذف مشرف', 'هل تريد حذف هذا المشرف؟', () => { state.supervisors = state.supervisors.filter(x => x.id !== id); saveState(); renderView(); });
+        }
+
+        function renderDirBranding(box) {
+            const th = state.branding.theme;
+            const cols = state.branding.extractedColors || [];
+            box.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="mk-card p-5 rounded-3xl space-y-4">
+                        <h3 class="font-extrabold text-base">شعار (لوجو) المنصة</h3>
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 rounded-2xl bg-[#faf8f5] border-2 border-dashed border-amber-400 flex items-center justify-center overflow-hidden">
+                                ${state.branding.logo ? `<img src="${state.branding.logo}" class="w-full h-full object-contain p-1">` : '<span class="text-xs text-gray-400">بدون شعار</span>'}
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="px-4 py-2 rounded-full mk-btn-primary text-xs font-bold cursor-pointer text-center">رفع شعار جديد <input type="file" accept="image/*" class="hidden" onchange="uploadLogo(event)"></label>
+                                ${state.branding.logo ? `<button onclick="state.branding.logo=''; state.branding.extractedColors=[]; saveState(); renderBrandHeader(); renderView();" class="px-4 py-1.5 rounded-full bg-red-50 text-red-700 text-xs font-bold">حذف الشعار</button>` : ''}
+                            </div>
+                        </div>
+                        ${cols.length ? `
+                            <div>
+                                <div class="text-xs font-bold mb-2">الألوان المستخرجة من الشعار:</div>
+                                <div class="flex gap-2 mb-3">${cols.map(c => `<button onclick="setThemeKey('primary','${c}')" class="w-8 h-8 rounded-full border-2 border-white shadow" style="background:${c}"></button>`).join('')}</div>
+                                <button onclick="applyLogoColorsAuto()" class="w-full py-2 rounded-full mk-btn-gold text-xs font-bold">تطبيق ألوان الشعار تلقائياً</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="mk-card p-5 rounded-3xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-base">ألوان المنصة</h3>
+                            <button onclick="applyPreset(0)" class="px-3 py-1 rounded-full bg-gray-100 text-xs font-bold">الافتراضي</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                            <label class="flex items-center justify-between p-2 rounded-xl border">الأساسي <input type="color" value="${th.primary}" oninput="setThemeKey('primary',this.value)"></label>
+                            <label class="flex items-center justify-between p-2 rounded-xl border">الثانوي <input type="color" value="${th.accent}" oninput="setThemeKey('accent',this.value)"></label>
+                            <label class="flex items-center justify-between p-2 rounded-xl border">الهيدر <input type="color" value="${th.headerBg}" oninput="setThemeKey('headerBg',this.value)"></label>
+                            <label class="flex items-center justify-between p-2 rounded-xl border">الخلفية <input type="color" value="${th.bgMain}" oninput="setThemeKey('bgMain',this.value)"></label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${THEME_PRESETS.map((p, i) => `<button onclick="applyPreset(${i})" class="p-2 rounded-xl border text-xs font-bold hover:bg-gray-50">${p.name}</button>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function uploadLogo(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 260; let w = img.width || 200, h = img.height || 200;
+                    if (w > max || h > max) { const k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+                    const c = document.createElement('canvas'); c.width = w; c.height = h;
+                    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+                    state.branding.logo = c.toDataURL('image/png');
+                    state.branding.extractedColors = extractTopColors(ctx, w, h);
+                    saveState(); renderBrandHeader(); showToast('تم رفع الشعار واستخراج ألوانه'); renderView();
+                };
+                img.src = ev.target.result;
+            };
+            r.readAsDataURL(f); e.target.value = '';
+        }
+
+        function extractTopColors(ctx, w, h) {
+            try {
+                const d = ctx.getImageData(0, 0, w, h).data, map = {};
+                const step = Math.max(1, Math.floor((w * h) / 2500));
+                for (let i = 0; i < d.length; i += 4 * step) {
+                    if (d[i + 3] < 140) continue;
+                    const lum = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+                    if (lum > 235 || lum < 20) continue;
+                    const k = `${Math.round(d[i] / 24) * 24},${Math.round(d[i + 1] / 24) * 24},${Math.round(d[i + 2] / 24) * 24}`;
+                    map[k] = (map[k] || 0) + 1;
+                }
+                const res = [];
+                for (const [k] of Object.entries(map).sort((a, b) => b[1] - a[1])) {
+                    const [r, g, b] = k.split(',').map(Number);
+                    if (!res.some(p => Math.hypot(p.r - r, p.g - g, p.b - b) < 55)) {
+                        res.push({ r, g, b });
+                        if (res.length >= 5) break;
+                    }
+                }
+                return res.map(c => '#' + [c.r, c.g, c.b].map(v => Math.min(255, v).toString(16).padStart(2, '0')).join('').toUpperCase());
+            } catch (e) { return []; }
+        }
+
+        function applyLogoColorsAuto() {
+            const c = state.branding.extractedColors || [];
+            if (!c.length) return;
+            state.branding.theme = { ...state.branding.theme, primary: c[0], accent: c[1] || shadeHex(c[0], 20), headerBg: shadeHex(c[0], -30) };
+            saveState(); applyTheme(); showToast('تم تطبيق ألوان الشعار'); renderView();
+        }
+        function setThemeKey(k, v) { state.branding.theme[k] = v; saveState(); applyTheme(); renderView(); }
+        function applyPreset(i) { state.branding.theme = { ...THEME_PRESETS[i] }; saveState(); applyTheme(); showToast('تم تطبيق القالب'); renderView(); }
+
+        function renderDirSettings(box) {
+            box.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="mk-card p-5 rounded-3xl space-y-3 text-xs">
+                        <h3 class="font-extrabold text-base">الإعدادات والأمان</h3>
+                        <form onsubmit="saveGeneralSettings(event)" class="space-y-3">
+                            <div><label class="block font-bold mb-1">اسم المنصة</label><input type="text" id="gs-name" value="${esc(state.settings.academyName)}" required class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                            <div><label class="block font-bold mb-1">رمز مرور المدير (PIN)</label><input type="text" id="gs-pin" value="${esc(state.settings.pin)}" required minlength="4" class="w-full px-3 py-2 rounded-full border bg-white"></div>
+                            <button type="submit" class="px-5 py-2 rounded-full mk-btn-primary font-bold">حفظ</button>
+                        </form>
+                        <div class="pt-3 border-t flex flex-wrap gap-2">
+                            <button onclick="exportBackup()" class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 font-bold">تصدير نسخة احتياطية JSON</button>
+                            <label class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 font-bold cursor-pointer">استيراد JSON <input type="file" accept=".json" class="hidden" onchange="importBackup(event)"></label>
+                            <button onclick="safeResetApp()" class="px-3.5 py-1.5 rounded-full bg-red-50 text-red-700 font-bold">إعادة ضبط آمن</button>
+                        </div>
+                    </div>
+                    <div class="mk-card p-5 rounded-3xl space-y-3 text-xs">
+                        <h3 class="font-extrabold text-base">إعدادات خط Hacen Font</h3>
+                        <p class="text-gray-600">ارفع ملف خط Hacen (.ttf / .otf / .woff2) لتفعيله فوراً على كامل المنصة وتقارير الـ PDF.</p>
+                        <label class="inline-block px-4 py-2 rounded-full mk-btn-primary font-bold cursor-pointer">
+                            رفع ملف خط Hacen
+                            <input type="file" accept=".ttf,.otf,.woff2" class="hidden" onchange="uploadHacenFont(event)">
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveGeneralSettings(e) {
+            e.preventDefault();
+            state.settings.academyName = document.getElementById('gs-name').value.trim();
+            state.settings.pin = document.getElementById('gs-pin').value.trim();
+            saveState(); renderBrandHeader(); showToast('تم حفظ الإعدادات');
+        }
+        function uploadHacenFont(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                const url = ev.target.result;
+                document.getElementById('custom-hacen-style').textContent = `@font-face { font-family:'Hacen'; src:url('${url}'); font-weight:100 900; font-display:swap; }`;
+                try { localStorage.setItem(FONT_STORAGE_KEY, url); } catch (err) {}
+                showToast('تم تفعيل خط Hacen Font بنجاح');
+            };
+            r.readAsDataURL(f); e.target.value = '';
+        }
+        function exportBackup() {
+            const a = document.createElement('a');
+            a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+            a.download = `maknoon_backup_${todayStr}.json`;
+            document.body.appendChild(a); a.click(); a.remove();
+            showToast('تم تصدير النسخة الاحتياطية');
+        }
+        function importBackup(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    state = migrateAndSanitizeState(JSON.parse(ev.target.result));
+                    saveState(); applyTheme(); renderBrandHeader(); showToast('تم استيراد البيانات'); renderView();
+                } catch (err) { showToast('ملف غير صالح', 'error'); }
+            };
+            r.readAsText(f); e.target.value = '';
+        }
+        function safeResetApp() {
+            openConfirm('إعادة ضبط آمن', 'سيتم استعادة البيانات التجريبية الافتراضية النظيفة. هل تريد المتابعة؟', () => {
+                state = createDemoState(); saveState(); applyTheme(); renderBrandHeader(); showToast('تمت إعادة الضبط'); renderView();
+            });
+        }
+
+        // Expose functions used by inline onclick handlers
+        window.toggleMobileSidebar = toggleMobileSidebar;
+        window.switchPortal = switchPortal;
+        window.setAdminTab = setAdminTab;
+        window.setStudentTab = setStudentTab;
+        window.closeModal = closeModal;
+        window.closeConfirm = closeConfirm;
+        window.runConfirmAction = runConfirmAction;
+        window.copyText = copyText;
+        window.toggleSheikhLive = toggleSheikhLive;
+        window.quickAttend = quickAttend;
+        window.openStudentModal = openStudentModal;
+        window.toggleDayTimeInput = toggleDayTimeInput;
+        window.applyBulkScheduleTime = applyBulkScheduleTime;
+        window.saveStudentForm = saveStudentForm;
+        window.deleteStudent = deleteStudent;
+        window.setQuickStatus = setQuickStatus;
+        window.openDailyEvalModal = openDailyEvalModal;
+        window.saveDailyEvalForm = saveDailyEvalForm;
+        window.printDailyReportPDF = printDailyReportPDF;
+        window.saveMonthlyNote = saveMonthlyNote;
+        window.printMonthlyReportPDF = printMonthlyReportPDF;
+        window.openAddCertModal = openAddCertModal;
+        window.saveCertForm = saveCertForm;
+        window.printCertificatePDF = printCertificatePDF;
+        window.openFeePayModal = openFeePayModal;
+        window.saveFeePay = saveFeePay;
+        window.handlePdfUpload = handlePdfUpload;
+        window.removeSavedPdf = removeSavedPdf;
+        window.onMushafImgErr = onMushafImgErr;
+        window.goMushafPage = goMushafPage;
+        window.stepMushafPage = stepMushafPage;
+        window.zoomMushaf = zoomMushaf;
+        window.setMushafOffset = setMushafOffset;
+        window.toggleMushafBookmark = toggleMushafBookmark;
+        window.delMushafBookmark = delMushafBookmark;
+        window.loginStudent = loginStudent;
+        window.logoutStudent = logoutStudent;
+        window.toggleHwDone = toggleHwDone;
+        window.unlockDirector = unlockDirector;
+        window.openTeacherModal = openTeacherModal;
+        window.saveTeacherForm = saveTeacherForm;
+        window.deleteTeacher = deleteTeacher;
+        window.openPayModal = openPayModal;
+        window.savePayForm = savePayForm;
+        window.deletePayment = deletePayment;
+        window.openSupModal = openSupModal;
+        window.saveSupForm = saveSupForm;
+        window.deleteSup = deleteSup;
+        window.uploadLogo = uploadLogo;
+        window.applyLogoColorsAuto = applyLogoColorsAuto;
+        window.setThemeKey = setThemeKey;
+        window.applyPreset = applyPreset;
+        window.saveGeneralSettings = saveGeneralSettings;
+        window.uploadHacenFont = uploadHacenFont;
+        window.exportBackup = exportBackup;
+        window.importBackup = importBackup;
+        window.safeResetApp = safeResetApp;
+        window.ui = ui;
+        window.renderView = renderView;
+
+        // =========================================================================
+        // 15. SAFE INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const savedFont = localStorage.getItem(FONT_STORAGE_KEY);
+                if (savedFont) {
+                    document.getElementById('custom-hacen-style').textContent = `@font-face { font-family:'Hacen'; src:url('${savedFont}'); font-weight:100 900; font-display:swap; }`;
+                }
+            } catch (e) {}
+            loadState();
+            applyTheme();
+            renderBrandHeader();
+            switchPortal('admin');
+            try {
+                for (const k of ['madina', 'shamarly']) {
+                    const rec = await idbGetPdf(k);
+                    if (rec) pdfMetaCache[k] = { name: rec.name, totalPages: rec.totalPages };
+                }
+            } catch (e) {}
+        });
+    })();
+    </script>
+</body>
+</html>
+```
