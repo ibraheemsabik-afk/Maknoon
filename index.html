@@ -64,6 +64,17 @@
     </script>
 
     <style>
+        /* متغيرات الهوية البصرية والألوان الفورية */
+        :root {
+            --primary: #065F46;
+            --primary-dark: #044634;
+            --primary-light: #ECFDF5;
+            --accent: #D97706;
+            --accent-dark: #B45309;
+            --bg-main: #F8F4EC;
+            --header-bg: #022C22;
+        }
+
         /* تعريف خط سلطان (الوزن العادي 400) - يبحث محلياً ثم بجانب index.html */
         @font-face {
             font-family: 'Sultan';
@@ -100,13 +111,41 @@
         }
 
         body {
-            background-color: #F8F4EC;
+            background-color: var(--bg-main);
             background-image:
                 radial-gradient(rgba(217, 119, 6, 0.08) 1.5px, transparent 1.5px),
                 radial-gradient(rgba(6, 78, 59, 0.05) 1.5px, transparent 1.5px);
             background-size: 30px 30px;
             background-position: 0 0, 15px 15px;
             color: #022C22;
+            transition: background-color 0.25s ease;
+        }
+        .maknoon-topbar {
+            background-color: var(--header-bg) !important;
+        }
+        .maknoon-sidebar {
+            background: linear-gradient(180deg, var(--header-bg) 0%, var(--primary) 100%) !important;
+        }
+        .maknoon-card {
+            background-color: #FDFBF7;
+            border: 1px solid #E2D5BE;
+            box-shadow: 0 4px 16px -4px rgba(2, 44, 34, 0.06);
+        }
+        .emerald-btn {
+            background-color: var(--primary) !important;
+            color: #FDFBF7 !important;
+        }
+        .emerald-btn:hover {
+            background-color: var(--primary-dark) !important;
+        }
+        .gold-badge {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%) !important;
+            color: #FFFFFF !important;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
         .font-amiri { font-family: 'Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', sans-serif; }
         /* الحفاظ على أيقونات Font Awesome */
@@ -134,15 +173,15 @@
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
     <!-- Top Portal Switcher Bar (Always Accessible) -->
-    <div class="bg-emeraldDeep-950 text-cream-50 border-b border-gold-500/30 px-4 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 no-print shadow-md">
+    <div class="maknoon-topbar bg-emeraldDeep-950 text-cream-50 border-b border-gold-500/30 px-4 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 no-print shadow-md">
         <div class="flex items-center gap-2.5">
             <button id="mobile-menu-btn" onclick="toggleSidebar()" class="md:hidden p-2 rounded-xl bg-emeraldDeep-900 text-gold-300 border border-gold-500/30">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="w-8 h-8 rounded-full gold-badge flex items-center justify-center shadow">
+            <div id="topbar-logo-wrap" class="w-9 h-9 rounded-full gold-badge flex items-center justify-center shadow overflow-hidden flex-shrink-0">
                 <i class="fa-solid fa-book-quran text-sm"></i>
             </div>
-            <span class="font-amiri font-bold text-lg md:text-xl text-gold-300">منصة مكنون</span>
+            <span id="topbar-academy-name" class="font-amiri font-bold text-lg md:text-xl text-gold-300">منصة مكنون</span>
             <span class="hidden sm:inline text-xs text-emeraldDeep-100/70">| لتحفيظ القرآن الكريم</span>
         </div>
 
@@ -349,6 +388,14 @@
                 settings: {
                     pin: '1234',
                     academyName: 'منصة مكنون لتحفيظ القرآن الكريم',
+                    logo: '',
+                    extractedColors: [],
+                    theme: {
+                        primary: '#065F46',
+                        accent: '#D97706',
+                        bgMain: '#F8F4EC',
+                        headerBg: '#022C22'
+                    },
                     sheikhOnline: true,
                     sheikhOnlineTime: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
                     sheikhAlertMessage: 'السلام عليكم يا أبطال القرآن، الشيخ متواجد الآن في الحلقة، نرجو الاستعداد وتجهيز المصحف.',
@@ -420,6 +467,11 @@
                     state = JSON.parse(saved);
                     if (!state.settings) state.settings = createSampleData().settings;
                     if (!state.settings.bookmarks) state.settings.bookmarks = { madina: 1, shamarly: 1 };
+                    if (state.settings.logo === undefined) state.settings.logo = '';
+                    if (!Array.isArray(state.settings.extractedColors)) state.settings.extractedColors = [];
+                    if (!state.settings.theme) {
+                        state.settings.theme = { primary: '#065F46', accent: '#D97706', bgMain: '#F8F4EC', headerBg: '#022C22' };
+                    }
                     if (!state.certificates) state.certificates = [];
                     if (!state.homework) state.homework = [];
                     state.students.forEach((s, idx) => {
@@ -1414,13 +1466,16 @@
         function renderStudentPortal(container) {
             const student = state.students.find(s => s.id === loggedStudentId);
             if (!student) {
+                const logoHtml = state.settings.logo
+                    ? `<img src="${state.settings.logo}" alt="شعار المنصة" class="w-full h-full object-contain p-1.5 bg-white">`
+                    : `<i class="fa-solid fa-user-graduate"></i>`;
                 container.innerHTML = `
                     <div class="max-w-md mx-auto mt-8 maknoon-card rounded-3xl overflow-hidden shadow-xl">
                         <div class="maknoon-sidebar p-8 text-center text-cream-50">
-                            <div class="w-16 h-16 rounded-full gold-badge flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg">
-                                <i class="fa-solid fa-user-graduate"></i>
+                            <div class="w-20 h-20 rounded-full gold-badge flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg overflow-hidden">
+                                ${logoHtml}
                             </div>
-                            <h2 class="font-amiri font-bold text-2xl text-gold-300">بوابة الطالب — منصة مكنون</h2>
+                            <h2 class="font-amiri font-bold text-2xl text-gold-300">بوابة الطالب — ${state.settings.academyName}</h2>
                             <p class="text-xs text-emeraldDeep-100/80 mt-1">أدخل الرمز الذي أرسله لك الشيخ (للدخول أول مرة فقط)</p>
                         </div>
                         <form onsubmit="loginStudentWithCode(event)" class="p-6 space-y-4">
@@ -1725,12 +1780,15 @@
             if (!student) return;
             const r = (state.attendance[date] && state.attendance[date][studentId]) || {};
             const stObj = ATTENDANCE_STATUS[r.status] || { label: 'غير مسجل' };
+            const th = state.settings.theme || { primary: '#065F46', accent: '#D97706' };
+            const pdfLogo = state.settings.logo ? `<img src="${state.settings.logo}" alt="الشعار" style="height:56px; width:auto; margin:0 auto 8px; display:block; object-fit:contain;">` : '';
 
             const html = `
-                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double #065F46; border-radius:16px;">
-                    <div style="text-align:center; border-bottom:2px solid #D97706; padding-bottom:12px; margin-bottom:18px;">
-                        <h2 style="margin:0; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:26px; color:#064E3B;">${state.settings.academyName}</h2>
-                        <p style="margin:4px 0 0; font-size:13px; color:#B45309; font-weight:700;">التقرير اليومي لمتابعة الطالب — ${date}</p>
+                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double ${th.primary}; border-radius:16px;">
+                    <div style="text-align:center; border-bottom:2px solid ${th.accent}; padding-bottom:12px; margin-bottom:18px;">
+                        ${pdfLogo}
+                        <h2 style="margin:0; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:26px; color:${th.primary};">${state.settings.academyName}</h2>
+                        <p style="margin:4px 0 0; font-size:13px; color:${th.accent}; font-weight:700;">التقرير اليومي لمتابعة الطالب — ${date}</p>
                     </div>
                     <div style="background:#F8F4EC; border:1px solid #E2D5BE; padding:12px; border-radius:10px; margin-bottom:16px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
                         <div><strong>اسم الطالب:</strong> ${student.name}</div>
@@ -1744,7 +1802,7 @@
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">التلاوة والتجويد</td><td style="padding:9px; border:1px solid #E2D5BE;"><strong>${r.tajweedScore ? r.tajweedScore + ' / 10' : '—'}</strong></td></tr>
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">ملاحظات الشيخ</td><td style="padding:9px; border:1px solid #E2D5BE;">${r.notes || 'لا توجد ملاحظات'}</td></tr>
                     </table>
-                    <div style="text-align:center; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:#065F46; border-top:1px dashed #D97706; padding-top:10px;">
+                    <div style="text-align:center; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:${th.primary}; border-top:1px dashed ${th.accent}; padding-top:10px;">
                         ${state.settings.academyName} — نسأل الله للطالب التوفيق والثبات
                     </div>
                 </div>
@@ -1759,12 +1817,15 @@
             const mEval = state.monthlyEvals[`${studentId}_${mKey}`] || { examScore: '-', commitment: 'ممتاز', notes: '-' };
             const stats = getStudentMonthlyStats(studentId, year, month);
             const monthName = MONTHS_AR[month - 1];
+            const th = state.settings.theme || { primary: '#065F46', accent: '#D97706' };
+            const pdfLogo = state.settings.logo ? `<img src="${state.settings.logo}" alt="الشعار" style="height:56px; width:auto; margin:0 auto 8px; display:block; object-fit:contain;">` : '';
 
             const html = `
-                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double #065F46; border-radius:16px;">
-                    <div style="text-align:center; border-bottom:2px solid #D97706; padding-bottom:12px; margin-bottom:18px;">
-                        <h2 style="margin:0; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:26px; color:#064E3B;">${state.settings.academyName}</h2>
-                        <p style="margin:4px 0 0; font-size:13px; color:#B45309; font-weight:700;">التقرير الشهري الشامل — ${monthName} ${year}</p>
+                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double ${th.primary}; border-radius:16px;">
+                    <div style="text-align:center; border-bottom:2px solid ${th.accent}; padding-bottom:12px; margin-bottom:18px;">
+                        ${pdfLogo}
+                        <h2 style="margin:0; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:26px; color:${th.primary};">${state.settings.academyName}</h2>
+                        <p style="margin:4px 0 0; font-size:13px; color:${th.accent}; font-weight:700;">التقرير الشهري الشامل — ${monthName} ${year}</p>
                     </div>
                     <div style="background:#F8F4EC; border:1px solid #E2D5BE; padding:12px; border-radius:10px; margin-bottom:16px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
                         <div><strong>اسم الطالب:</strong> ${student.name}</div>
@@ -1781,7 +1842,7 @@
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">الالتزام والأداء</td><td style="padding:9px; border:1px solid #E2D5BE;"><strong>${mEval.commitment}</strong></td></tr>
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">ملاحظات وتوصيات</td><td style="padding:9px; border:1px solid #E2D5BE;">${mEval.notes || '—'}</td></tr>
                     </table>
-                    <div style="text-align:center; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:#065F46; border-top:1px dashed #D97706; padding-top:10px;">
+                    <div style="text-align:center; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:${th.primary}; border-top:1px dashed ${th.accent}; padding-top:10px;">
                         إدارة ${state.settings.academyName}
                     </div>
                 </div>
@@ -1793,18 +1854,22 @@
             const c = state.certificates.find(x => x.id === certId);
             if (!c) return;
             const student = state.students.find(s => s.id === c.studentId);
+            const th = state.settings.theme || { primary: '#065F46', accent: '#D97706' };
+            const pdfLogo = state.settings.logo ? `<img src="${state.settings.logo}" alt="الشعار" style="height:68px; width:auto; margin:0 auto 10px; display:block; object-fit:contain;">` : '';
+
             const html = `
-                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:40px 30px; background:#FDFBF7; color:#022C22; border:8px double #D97706; border-radius:20px; text-align:center;">
-                    <div style="font-size:14px; color:#B45309; font-weight:700; margin-bottom:6px;">بسم الله الرحمن الرحيم</div>
-                    <h2 style="margin:0; font-size:32px; color:#064E3B;">${state.settings.academyName}</h2>
-                    <div style="display:inline-block; margin:14px 0; padding:6px 24px; background:#FEF3C7; border:1px solid #D97706; border-radius:999px; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:15px; font-weight:700; color:#92400E;">
+                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:40px 30px; background:#FDFBF7; color:#022C22; border:8px double ${th.accent}; border-radius:20px; text-align:center;">
+                    ${pdfLogo}
+                    <div style="font-size:14px; color:${th.accent}; font-weight:700; margin-bottom:6px;">بسم الله الرحمن الرحيم</div>
+                    <h2 style="margin:0; font-size:32px; color:${th.primary};">${state.settings.academyName}</h2>
+                    <div style="display:inline-block; margin:14px 0; padding:6px 24px; background:#FEF3C7; border:1px solid ${th.accent}; border-radius:999px; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:15px; font-weight:700; color:${th.primary};">
                         ${c.type}
                     </div>
                     <p style="font-size:18px; margin:10px 0;">تتشرف إدارة المنصة بمنح الطالب/ـة النجيب/ـة:</p>
-                    <h1 style="margin:10px 0; font-size:36px; color:#B45309; border-bottom:2px solid #D97706; display:inline-block; padding-bottom:4px;">${student ? student.name : ''}</h1>
-                    <p style="font-size:22px; font-weight:700; color:#064E3B; margin:16px 0 8px;">« ${c.title} »</p>
+                    <h1 style="margin:10px 0; font-size:36px; color:${th.accent}; border-bottom:2px solid ${th.accent}; display:inline-block; padding-bottom:4px;">${student ? student.name : ''}</h1>
+                    <p style="font-size:22px; font-weight:700; color:${th.primary}; margin:16px 0 8px;">« ${c.title} »</p>
                     <p style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:#4B5563; max-width:500px; margin:0 auto 24px;">${c.notes || ''}</p>
-                    <div style="display:flex; justify-content:space-between; padding-top:20px; border-top:1px dashed #D97706; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:13px;">
+                    <div style="display:flex; justify-content:space-between; padding-top:20px; border-top:1px dashed ${th.accent}; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:13px;">
                         <div><strong>التاريخ:</strong> ${c.date}</div>
                         <div><strong>توقيع الإدارة:</strong> ${state.settings.academyName}</div>
                     </div>
@@ -1938,10 +2003,13 @@
         // =========================================================================
         function renderDirector(container) {
             if (!directorUnlocked) {
+                const logoHtml = state.settings.logo
+                    ? `<img src="${state.settings.logo}" alt="شعار المنصة" class="w-full h-full object-contain p-1.5 bg-white">`
+                    : `<i class="fa-solid fa-user-shield"></i>`;
                 container.innerHTML = `
                     <div class="max-w-md mx-auto mt-10 maknoon-card rounded-3xl overflow-hidden shadow-xl">
                         <div class="maknoon-sidebar p-8 text-center text-cream-50">
-                            <div class="w-16 h-16 rounded-full gold-badge flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-user-shield"></i></div>
+                            <div class="w-20 h-20 rounded-full gold-badge flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden shadow-lg">${logoHtml}</div>
                             <h2 class="font-amiri font-bold text-2xl text-gold-300">بوابة مدير المؤسسة</h2>
                             <p class="text-xs text-emeraldDeep-100/80 mt-1">محمية برمز مرور خاص بالمدير</p>
                         </div>
@@ -1963,6 +2031,7 @@
                 <div class="flex flex-wrap gap-2 mb-6 maknoon-card p-2 rounded-full">
                     <button onclick="directorSubTab='teachers'; renderCurrentView();" class="px-5 py-2 rounded-full text-xs font-bold ${directorSubTab==='teachers'?'emerald-btn shadow':'text-emeraldDeep-900'}">المعلمون وأجورهم %</button>
                     <button onclick="directorSubTab='payments'; renderCurrentView();" class="px-5 py-2 rounded-full text-xs font-bold ${directorSubTab==='payments'?'emerald-btn shadow':'text-emeraldDeep-900'}">المدفوعات والعملات</button>
+                    <button onclick="directorSubTab='branding'; renderCurrentView();" class="px-5 py-2 rounded-full text-xs font-bold ${directorSubTab==='branding'?'emerald-btn shadow':'text-emeraldDeep-900'}"><i class="fa-solid fa-palette ml-1"></i> الهوية البصرية والألوان</button>
                     <button onclick="directorSubTab='settings'; renderCurrentView();" class="px-5 py-2 rounded-full text-xs font-bold ${directorSubTab==='settings'?'emerald-btn shadow':'text-emeraldDeep-900'}">الإعدادات والأمان</button>
                 </div>
                 <div id="director-sub"></div>
@@ -1971,6 +2040,7 @@
             const sub = document.getElementById('director-sub');
             if (directorSubTab === 'teachers') renderDirectorTeachers(sub);
             else if (directorSubTab === 'payments') renderDirectorPayments(sub);
+            else if (directorSubTab === 'branding') renderDirectorBranding(sub);
             else renderDirectorSettings(sub);
         }
 
@@ -2299,7 +2369,307 @@
             e.preventDefault();
             state.settings.academyName = document.getElementById('set-name').value.trim();
             state.settings.pin = document.getElementById('set-pin').value.trim();
-            saveState(); showToast('تم حفظ الإعدادات بنجاح');
+            saveState();
+            renderBrandLogo();
+            showToast('تم حفظ الإعدادات بنجاح');
+        }
+
+        // =========================================================================
+        // 12B. DIRECTOR BRANDING: LOGO UPLOAD, AUTO COLOR EXTRACTOR & LIVE THEME
+        // =========================================================================
+        const THEME_PRESETS = [
+            { name: 'الزمردي والذهبي (الافتراضي)', primary: '#065F46', accent: '#D97706', bgMain: '#F8F4EC', headerBg: '#022C22' },
+            { name: 'الأزرق الملكي والذهبي', primary: '#1E3A8A', accent: '#D97706', bgMain: '#F1F5F9', headerBg: '#0F172A' },
+            { name: 'البني التراثي والكريمي', primary: '#78350F', accent: '#B45309', bgMain: '#FAF5EE', headerBg: '#451A03' },
+            { name: 'الأخضر الزيتوني والبرونزي', primary: '#3F6212', accent: '#A16207', bgMain: '#F7F8F3', headerBg: '#1A2E05' }
+        ];
+
+        function shadeHexColor(hex, percent) {
+            let num = parseInt(hex.replace('#', ''), 16);
+            let amt = Math.round(2.55 * percent);
+            let R = (num >> 16) + amt;
+            let G = (num >> 8 & 0x00FF) + amt;
+            let B = (num & 0x0000FF) + amt;
+            return '#' + (
+                0x1000000 +
+                (R < 255 ? (R < 0 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 0 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 0 ? 0 : B) : 255)
+            ).toString(16).slice(1);
+        }
+
+        function applyTheme() {
+            const th = (state && state.settings && state.settings.theme) || THEME_PRESETS[0];
+            const root = document.documentElement;
+            root.style.setProperty('--primary', th.primary);
+            root.style.setProperty('--primary-dark', shadeHexColor(th.primary, -18));
+            root.style.setProperty('--accent', th.accent);
+            root.style.setProperty('--accent-dark', shadeHexColor(th.accent, -16));
+            root.style.setProperty('--bg-main', th.bgMain);
+            root.style.setProperty('--header-bg', th.headerBg);
+        }
+
+        function renderBrandLogo() {
+            const wrap = document.getElementById('topbar-logo-wrap');
+            const nameEl = document.getElementById('topbar-academy-name');
+            if (nameEl && state && state.settings) {
+                nameEl.textContent = state.settings.academyName.split(' لتحفيظ')[0] || state.settings.academyName;
+            }
+            if (!wrap) return;
+            if (state && state.settings && state.settings.logo) {
+                wrap.className = 'w-9 h-9 rounded-full bg-white flex items-center justify-center shadow overflow-hidden flex-shrink-0 border border-gold-400';
+                wrap.innerHTML = `<img src="${state.settings.logo}" alt="شعار المنصة" class="w-full h-full object-contain p-0.5">`;
+            } else {
+                wrap.className = 'w-9 h-9 rounded-full gold-badge flex items-center justify-center shadow overflow-hidden flex-shrink-0';
+                wrap.innerHTML = `<i class="fa-solid fa-book-quran text-sm"></i>`;
+            }
+        }
+
+        function renderDirectorBranding(container) {
+            const th = state.settings.theme || THEME_PRESETS[0];
+            const colors = state.settings.extractedColors || [];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Logo Upload & Auto Color Extractor -->
+                    <div class="maknoon-card p-6 rounded-3xl space-y-5">
+                        <div>
+                            <h3 class="font-amiri font-bold text-xl text-emeraldDeep-950 flex items-center gap-2">
+                                <i class="fa-solid fa-image text-gold-600"></i> شعار (لوجو) المنصة
+                            </h3>
+                            <p class="text-xs text-gray-600 mt-1">يظهر الشعار تلقائياً في الشريط العلوي، بوابة الطالب، وتقارير الـ PDF والشهادات.</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-cream-100 border border-cream-300">
+                            <div class="w-24 h-24 rounded-2xl bg-white border-2 border-dashed border-gold-400 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
+                                ${state.settings.logo
+                                    ? `<img src="${state.settings.logo}" alt="الشعار" class="w-full h-full object-contain p-1.5">`
+                                    : `<i class="fa-solid fa-book-quran text-3xl text-gold-500"></i>`}
+                            </div>
+                            <div class="flex flex-col gap-2 w-full">
+                                <label class="px-5 py-2.5 rounded-full emerald-btn font-bold text-xs shadow cursor-pointer text-center">
+                                    <i class="fa-solid fa-upload ml-1.5 text-gold-300"></i> رفع شعار جديد (PNG / JPG / WebP / SVG)
+                                    <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="handleLogoUpload(event)">
+                                </label>
+                                ${state.settings.logo ? `
+                                    <button onclick="removeLogo()" class="px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs">
+                                        <i class="fa-solid fa-trash ml-1"></i> حذف الشعار والعودة للأيقونة الافتراضية
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Extracted Colors Section -->
+                        <div class="pt-3 border-t border-cream-200">
+                            <h4 class="text-xs font-extrabold text-emeraldDeep-950 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-gold-600"></i> الألوان المستخرجة تلقائياً من الشعار
+                            </h4>
+                            ${colors.length ? `
+                                <div class="flex flex-wrap items-center gap-3 mb-4">
+                                    ${colors.map(hex => `
+                                        <div class="flex flex-col items-center gap-1 bg-white p-2 rounded-2xl border border-cream-300 shadow-xs">
+                                            <div class="w-10 h-10 rounded-full border-2 border-white shadow" style="background-color:${hex};"></div>
+                                            <span class="text-[10px] font-bold text-gray-600" dir="ltr">${hex}</span>
+                                            <div class="flex gap-1">
+                                                <button onclick="updateThemeColor('primary','${hex}')" title="تعيين كأساسي" class="px-1.5 py-0.5 rounded bg-cream-200 hover:bg-cream-300 text-[9px] font-bold">أساسي</button>
+                                                <button onclick="updateThemeColor('accent','${hex}')" title="تعيين كثانوي" class="px-1.5 py-0.5 rounded bg-gold-100 hover:bg-gold-200 text-[9px] font-bold">ثانوي</button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <button onclick="applyExtractedColorsAuto()" class="w-full py-2.5 rounded-full gold-badge font-bold text-xs shadow">
+                                    <i class="fa-solid fa-sparkles ml-1"></i> تطبيق ألوان الشعار تلقائياً على الموقع
+                                </button>
+                            ` : `
+                                <p class="text-xs text-gray-500 bg-cream-100 p-3 rounded-2xl">ارفع شعار المنصة أولاً ليتم تحليل بكسلاته واستخراج أبرز 5 ألوان متناسقة تلقائياً.</p>
+                            `}
+                        </div>
+                    </div>
+
+                    <!-- Live Theme Engine & Presets -->
+                    <div class="maknoon-card p-6 rounded-3xl space-y-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-amiri font-bold text-xl text-emeraldDeep-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-sliders text-gold-600"></i> تخصيص ألوان الموقع فورياً
+                                </h3>
+                                <p class="text-xs text-gray-600 mt-0.5">تنعكس التعديلات مباشرة على كامل المنصة وتقارير الـ PDF</p>
+                            </div>
+                            <button onclick="resetThemeColors()" class="px-3.5 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 text-xs font-bold text-emeraldDeep-950">
+                                استعادة الافتراضي
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center justify-between p-3 rounded-2xl bg-white border border-cream-300 cursor-pointer">
+                                <div>
+                                    <div class="text-xs font-bold text-emeraldDeep-950">اللون الأساسي</div>
+                                    <div class="text-[10px] text-gray-500" dir="ltr">${th.primary}</div>
+                                </div>
+                                <input type="color" value="${th.primary}" oninput="updateThemeColor('primary', this.value)" class="w-10 h-10 rounded-xl border-0 cursor-pointer">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-2xl bg-white border border-cream-300 cursor-pointer">
+                                <div>
+                                    <div class="text-xs font-bold text-emeraldDeep-950">اللون الثانوي / الذهبي</div>
+                                    <div class="text-[10px] text-gray-500" dir="ltr">${th.accent}</div>
+                                </div>
+                                <input type="color" value="${th.accent}" oninput="updateThemeColor('accent', this.value)" class="w-10 h-10 rounded-xl border-0 cursor-pointer">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-2xl bg-white border border-cream-300 cursor-pointer">
+                                <div>
+                                    <div class="text-xs font-bold text-emeraldDeep-950">لون الهيدر والشريط الجانبي</div>
+                                    <div class="text-[10px] text-gray-500" dir="ltr">${th.headerBg}</div>
+                                </div>
+                                <input type="color" value="${th.headerBg}" oninput="updateThemeColor('headerBg', this.value)" class="w-10 h-10 rounded-xl border-0 cursor-pointer">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-2xl bg-white border border-cream-300 cursor-pointer">
+                                <div>
+                                    <div class="text-xs font-bold text-emeraldDeep-950">خلفية الصفحة</div>
+                                    <div class="text-[10px] text-gray-500" dir="ltr">${th.bgMain}</div>
+                                </div>
+                                <input type="color" value="${th.bgMain}" oninput="updateThemeColor('bgMain', this.value)" class="w-10 h-10 rounded-xl border-0 cursor-pointer">
+                            </label>
+                        </div>
+
+                        <!-- Islamic Ready Presets -->
+                        <div class="pt-3 border-t border-cream-200">
+                            <h4 class="text-xs font-extrabold text-emeraldDeep-950 mb-2.5">قوالب ألوان إسلامية جاهزة:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${THEME_PRESETS.map((pr, idx) => `
+                                    <button onclick="applyThemePreset(${idx})" class="flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-cream-100 border border-cream-300 transition text-right">
+                                        <span class="text-xs font-bold text-emeraldDeep-950">${pr.name}</span>
+                                        <div class="flex items-center gap-1">
+                                            <span class="w-4 h-4 rounded-full border border-white shadow" style="background:${pr.headerBg};"></span>
+                                            <span class="w-4 h-4 rounded-full border border-white shadow" style="background:${pr.primary};"></span>
+                                            <span class="w-4 h-4 rounded-full border border-white shadow" style="background:${pr.accent};"></span>
+                                        </div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Resize logo smartly via Canvas to keep localStorage lightweight
+                    const maxDim = 360;
+                    let w = img.width || 300;
+                    let h = img.height || 300;
+                    if (w > maxDim || h > maxDim) {
+                        const ratio = Math.min(maxDim / w, maxDim / h);
+                        w = Math.round(w * ratio);
+                        h = Math.round(h * ratio);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const compressedDataUrl = canvas.toDataURL('image/png');
+                    state.settings.logo = compressedDataUrl;
+                    state.settings.extractedColors = extractColorsFromCanvas(ctx, w, h);
+                    saveState();
+                    renderBrandLogo();
+                    showToast('تم رفع الشعار واستخراج ألوانه بنجاح');
+                    renderCurrentView();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function extractColorsFromCanvas(ctx, width, height) {
+            try {
+                const data = ctx.getImageData(0, 0, width, height).data;
+                const buckets = {};
+                const step = Math.max(1, Math.floor((width * height) / 4000));
+                for (let i = 0; i < data.length; i += 4 * step) {
+                    const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+                    if (a < 140) continue; // Ignore transparent
+                    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                    const sat = max === 0 ? 0 : (max - min) / max;
+                    const lum = (0.299 * r + 0.587 * g + 0.114 * b);
+                    if (lum > 240 || lum < 18) continue; // Ignore pure white & pure black
+                    if (sat < 0.14 && lum > 170) continue; // Ignore light dull gray
+                    const qr = Math.round(r / 24) * 24;
+                    const qg = Math.round(g / 24) * 24;
+                    const qb = Math.round(b / 24) * 24;
+                    const key = `${Math.min(255, qr)},${Math.min(255, qg)},${Math.min(255, qb)}`;
+                    buckets[key] = (buckets[key] || 0) + 1;
+                }
+                const sorted = Object.entries(buckets).sort((a, b) => b[1] - a[1]);
+                const picked = [];
+                for (const [key] of sorted) {
+                    const [r, g, b] = key.split(',').map(Number);
+                    const tooClose = picked.some(p => Math.hypot(p.r - r, p.g - g, p.b - b) < 55);
+                    if (!tooClose) {
+                        picked.push({ r, g, b });
+                        if (picked.length >= 5) break;
+                    }
+                }
+                return picked.map(c => '#' + [c.r, c.g, c.b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase());
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function removeLogo() {
+            state.settings.logo = '';
+            state.settings.extractedColors = [];
+            saveState();
+            renderBrandLogo();
+            showToast('تم حذف الشعار والعودة للأيقونة الافتراضية', 'info');
+            renderCurrentView();
+        }
+
+        function applyExtractedColorsAuto() {
+            const cols = state.settings.extractedColors || [];
+            if (!cols.length) return;
+            const primary = cols[0];
+            const accent = cols[1] || shadeHexColor(primary, 22);
+            const headerBg = shadeHexColor(primary, -35);
+            state.settings.theme = {
+                ...state.settings.theme,
+                primary,
+                accent,
+                headerBg
+            };
+            saveState();
+            applyTheme();
+            showToast('تم تطبيق ألوان الشعار على المنصة بنجاح');
+            renderCurrentView();
+        }
+
+        function updateThemeColor(key, value) {
+            if (!state.settings.theme) state.settings.theme = { ...THEME_PRESETS[0] };
+            state.settings.theme[key] = value;
+            saveState();
+            applyTheme();
+            renderCurrentView();
+        }
+
+        function applyThemePreset(index) {
+            const pr = THEME_PRESETS[index];
+            if (!pr) return;
+            state.settings.theme = { primary: pr.primary, accent: pr.accent, bgMain: pr.bgMain, headerBg: pr.headerBg };
+            saveState();
+            applyTheme();
+            showToast(`تم تطبيق قالب: ${pr.name}`);
+            renderCurrentView();
+        }
+
+        function resetThemeColors() {
+            applyThemePreset(0);
         }
 
         // =========================================================================
@@ -2326,6 +2696,8 @@
                     if (imported && Array.isArray(imported.students)) {
                         state = imported;
                         saveState();
+                        applyTheme();
+                        renderBrandLogo();
                         showToast('تم استيراد النسخة الاحتياطية بنجاح');
                         renderCurrentView();
                     } else {
@@ -2345,6 +2717,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             applyStoredCustomFont();
             loadState();
+            applyTheme();
+            renderBrandLogo();
             switchPortal('admin');
         });
     </script>
