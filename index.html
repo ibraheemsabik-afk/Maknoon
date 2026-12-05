@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة مكنون | لتحفيظ القرآن الكريم</title>
 
-    <!-- Google Fonts: Amiri & Tajawal -->
+    <!-- Google Fonts: Tajawal (Fallback only when Sultan font is not installed/uploaded) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -25,8 +25,10 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        amiri: ['Amiri', 'serif'],
-                        tajawal: ['Tajawal', 'sans-serif'],
+                        sans: ['Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', 'sans-serif'],
+                        amiri: ['Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', 'sans-serif'],
+                        tajawal: ['Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', 'sans-serif'],
+                        sultan: ['Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', 'sans-serif'],
                     },
                     colors: {
                         cream: {
@@ -62,8 +64,42 @@
     </script>
 
     <style>
+        /* تعريف خط سلطان (الوزن العادي 400) - يبحث محلياً ثم بجانب index.html */
+        @font-face {
+            font-family: 'Sultan';
+            src: local('Sultan'),
+                 local('Sultan Normal'),
+                 local('Sultan Medium'),
+                 local('Sultan Nahia'),
+                 local('خط سلطان'),
+                 url('./sultan.woff2') format('woff2'),
+                 url('./sultan.ttf') format('truetype'),
+                 url('./Sultan.ttf') format('truetype'),
+                 url('./sultan.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* تعريف خط سلطان (الوزن الغامق 700) */
+        @font-face {
+            font-family: 'Sultan';
+            src: local('Sultan Bold'),
+                 local('Sultan-Bold'),
+                 url('./sultan-bold.woff2') format('woff2'),
+                 url('./sultan-bold.ttf') format('truetype'),
+                 url('./Sultan-Bold.ttf') format('truetype'),
+                 url('./sultan.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        body, button, input, select, textarea, table, th, td, h1, h2, h3, h4, h5, h6, p, span, div, a, label {
+            font-family: 'Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', sans-serif;
+        }
+
         body {
-            font-family: 'Tajawal', sans-serif;
             background-color: #F8F4EC;
             background-image:
                 radial-gradient(rgba(217, 119, 6, 0.08) 1.5px, transparent 1.5px),
@@ -72,44 +108,10 @@
             background-position: 0 0, 15px 15px;
             color: #022C22;
         }
-        .font-amiri { font-family: 'Amiri', serif; }
-
-        .maknoon-sidebar {
-            background: linear-gradient(180deg, #022C22 0%, #064E3B 55%, #022C22 100%);
-            background-image:
-                radial-gradient(rgba(252, 211, 77, 0.09) 1px, transparent 1px),
-                linear-gradient(180deg, #022C22 0%, #064E3B 55%, #022C22 100%);
-            background-size: 20px 20px, 100% 100%;
-        }
-
-        .maknoon-card {
-            background-color: #FDFBF7;
-            border: 1px solid #E2D5BE;
-            box-shadow: 0 6px 24px -8px rgba(6, 78, 59, 0.08);
-        }
-
-        .gold-badge {
-            background: linear-gradient(135deg, #FCD34D 0%, #D97706 100%);
-            color: #022C22;
-        }
-
-        .emerald-btn {
-            background: linear-gradient(135deg, #065F46 0%, #047857 100%);
-            color: #FDFBF7;
-        }
-        .emerald-btn:hover { opacity: 0.94; }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #EFE8DA; }
-        ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #065F46; }
-
-        @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
-            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
+        .font-amiri { font-family: 'Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', sans-serif; }
+        /* الحفاظ على أيقونات Font Awesome */
+        .fa, .fa-solid, .fa-regular, .fa-brands { font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands' !important; }
+        .fa-brands { font-family: 'Font Awesome 6 Brands' !important; }
         .live-pulse { animation: pulseRing 2s infinite; }
 
         /* Print Styles for Clean Arabic PDF & Certificates */
@@ -121,10 +123,13 @@
                 left: 0; top: 0; width: 100%;
                 padding: 0; margin: 0;
                 background: #FDFBF7 !important;
+                font-family: 'Sultan', 'Sultan Normal', 'Sultan Nahia', 'Tajawal', sans-serif !important;
             }
             .no-print { display: none !important; }
         }
     </style>
+    <!-- Dynamic Uploaded Sultan Font Style -->
+    <style id="custom-sultan-font-style"></style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
@@ -1722,9 +1727,9 @@
             const stObj = ATTENDANCE_STATUS[r.status] || { label: 'غير مسجل' };
 
             const html = `
-                <div id="pdf-export-node" dir="rtl" style="font-family:'Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double #065F46; border-radius:16px;">
+                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double #065F46; border-radius:16px;">
                     <div style="text-align:center; border-bottom:2px solid #D97706; padding-bottom:12px; margin-bottom:18px;">
-                        <h2 style="margin:0; font-family:'Amiri',serif; font-size:26px; color:#064E3B;">${state.settings.academyName}</h2>
+                        <h2 style="margin:0; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:26px; color:#064E3B;">${state.settings.academyName}</h2>
                         <p style="margin:4px 0 0; font-size:13px; color:#B45309; font-weight:700;">التقرير اليومي لمتابعة الطالب — ${date}</p>
                     </div>
                     <div style="background:#F8F4EC; border:1px solid #E2D5BE; padding:12px; border-radius:10px; margin-bottom:16px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
@@ -1739,7 +1744,7 @@
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">التلاوة والتجويد</td><td style="padding:9px; border:1px solid #E2D5BE;"><strong>${r.tajweedScore ? r.tajweedScore + ' / 10' : '—'}</strong></td></tr>
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">ملاحظات الشيخ</td><td style="padding:9px; border:1px solid #E2D5BE;">${r.notes || 'لا توجد ملاحظات'}</td></tr>
                     </table>
-                    <div style="text-align:center; font-family:'Amiri',serif; font-size:14px; color:#065F46; border-top:1px dashed #D97706; padding-top:10px;">
+                    <div style="text-align:center; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:#065F46; border-top:1px dashed #D97706; padding-top:10px;">
                         ${state.settings.academyName} — نسأل الله للطالب التوفيق والثبات
                     </div>
                 </div>
@@ -1756,9 +1761,9 @@
             const monthName = MONTHS_AR[month - 1];
 
             const html = `
-                <div id="pdf-export-node" dir="rtl" style="font-family:'Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double #065F46; border-radius:16px;">
+                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:28px; background:#FDFBF7; color:#022C22; border:3px double #065F46; border-radius:16px;">
                     <div style="text-align:center; border-bottom:2px solid #D97706; padding-bottom:12px; margin-bottom:18px;">
-                        <h2 style="margin:0; font-family:'Amiri',serif; font-size:26px; color:#064E3B;">${state.settings.academyName}</h2>
+                        <h2 style="margin:0; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:26px; color:#064E3B;">${state.settings.academyName}</h2>
                         <p style="margin:4px 0 0; font-size:13px; color:#B45309; font-weight:700;">التقرير الشهري الشامل — ${monthName} ${year}</p>
                     </div>
                     <div style="background:#F8F4EC; border:1px solid #E2D5BE; padding:12px; border-radius:10px; margin-bottom:16px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
@@ -1776,7 +1781,7 @@
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">الالتزام والأداء</td><td style="padding:9px; border:1px solid #E2D5BE;"><strong>${mEval.commitment}</strong></td></tr>
                         <tr><td style="padding:9px; border:1px solid #E2D5BE; background:#EFE8DA; font-weight:700;">ملاحظات وتوصيات</td><td style="padding:9px; border:1px solid #E2D5BE;">${mEval.notes || '—'}</td></tr>
                     </table>
-                    <div style="text-align:center; font-family:'Amiri',serif; font-size:14px; color:#065F46; border-top:1px dashed #D97706; padding-top:10px;">
+                    <div style="text-align:center; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:#065F46; border-top:1px dashed #D97706; padding-top:10px;">
                         إدارة ${state.settings.academyName}
                     </div>
                 </div>
@@ -1789,17 +1794,17 @@
             if (!c) return;
             const student = state.students.find(s => s.id === c.studentId);
             const html = `
-                <div id="pdf-export-node" dir="rtl" style="font-family:'Amiri',serif; padding:40px 30px; background:#FDFBF7; color:#022C22; border:8px double #D97706; border-radius:20px; text-align:center;">
+                <div id="pdf-export-node" dir="rtl" style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; padding:40px 30px; background:#FDFBF7; color:#022C22; border:8px double #D97706; border-radius:20px; text-align:center;">
                     <div style="font-size:14px; color:#B45309; font-weight:700; margin-bottom:6px;">بسم الله الرحمن الرحيم</div>
                     <h2 style="margin:0; font-size:32px; color:#064E3B;">${state.settings.academyName}</h2>
-                    <div style="display:inline-block; margin:14px 0; padding:6px 24px; background:#FEF3C7; border:1px solid #D97706; border-radius:999px; font-family:'Tajawal',sans-serif; font-size:15px; font-weight:700; color:#92400E;">
+                    <div style="display:inline-block; margin:14px 0; padding:6px 24px; background:#FEF3C7; border:1px solid #D97706; border-radius:999px; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:15px; font-weight:700; color:#92400E;">
                         ${c.type}
                     </div>
                     <p style="font-size:18px; margin:10px 0;">تتشرف إدارة المنصة بمنح الطالب/ـة النجيب/ـة:</p>
                     <h1 style="margin:10px 0; font-size:36px; color:#B45309; border-bottom:2px solid #D97706; display:inline-block; padding-bottom:4px;">${student ? student.name : ''}</h1>
                     <p style="font-size:22px; font-weight:700; color:#064E3B; margin:16px 0 8px;">« ${c.title} »</p>
-                    <p style="font-family:'Tajawal',sans-serif; font-size:14px; color:#4B5563; max-width:500px; margin:0 auto 24px;">${c.notes || ''}</p>
-                    <div style="display:flex; justify-content:space-between; padding-top:20px; border-top:1px dashed #D97706; font-family:'Tajawal',sans-serif; font-size:13px;">
+                    <p style="font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:14px; color:#4B5563; max-width:500px; margin:0 auto 24px;">${c.notes || ''}</p>
+                    <div style="display:flex; justify-content:space-between; padding-top:20px; border-top:1px dashed #D97706; font-family:'Sultan','Sultan Normal','Sultan Nahia','Tajawal',sans-serif; font-size:13px;">
                         <div><strong>التاريخ:</strong> ${c.date}</div>
                         <div><strong>توقيع الإدارة:</strong> ${state.settings.academyName}</div>
                     </div>
@@ -2170,16 +2175,124 @@
         }
 
         function renderDirectorSettings(container) {
+            const hasCustomFont = Boolean(localStorage.getItem('maknoon_custom_sultan_font_data'));
+            const customFontName = localStorage.getItem('maknoon_custom_sultan_font_name') || '';
+
             container.innerHTML = `
-                <div class="maknoon-card p-6 rounded-3xl max-w-lg">
-                    <h3 class="font-amiri font-bold text-xl mb-4">إعدادات المنصة ورمز المدير</h3>
-                    <form onsubmit="saveSettings(event)" class="space-y-4">
-                        <div><label class="block text-xs font-bold mb-1">اسم المنصة</label><input type="text" id="set-name" value="${state.settings.academyName}" required class="w-full px-4 py-2 rounded-full border border-cream-300 bg-white text-sm"></div>
-                        <div><label class="block text-xs font-bold mb-1">رمز مرور المدير (PIN)</label><input type="text" id="set-pin" value="${state.settings.pin}" required minlength="4" class="w-full px-4 py-2 rounded-full border border-cream-300 bg-white text-sm"></div>
-                        <button type="submit" class="px-6 py-2.5 rounded-full emerald-btn font-bold text-sm">حفظ الإعدادات</button>
-                    </form>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- General & PIN Settings -->
+                    <div class="maknoon-card p-6 rounded-3xl">
+                        <h3 class="font-amiri font-bold text-xl mb-4 flex items-center gap-2 text-emeraldDeep-950">
+                            <i class="fa-solid fa-shield-halved text-gold-500"></i> إعدادات المنصة ورمز المدير
+                        </h3>
+                        <form onsubmit="saveSettings(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1">اسم المنصة</label>
+                                <input type="text" id="set-name" value="${state.settings.academyName}" required class="w-full px-4 py-2 rounded-full border border-cream-300 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1">رمز مرور المدير (PIN)</label>
+                                <input type="text" id="set-pin" value="${state.settings.pin}" required minlength="4" class="w-full px-4 py-2 rounded-full border border-cream-300 bg-white text-sm">
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 rounded-full emerald-btn font-bold text-sm shadow">حفظ الإعدادات</button>
+                        </form>
+                    </div>
+
+                    <!-- Sultan Font Settings -->
+                    <div class="maknoon-card p-6 rounded-3xl border-2 border-gold-300/70">
+                        <h3 class="font-amiri font-bold text-xl mb-2 flex items-center gap-2 text-emeraldDeep-950">
+                            <i class="fa-solid fa-font text-gold-600"></i> إعدادات خط سلطان (Sultan)
+                        </h3>
+                        <p class="text-xs text-gray-600 mb-4 leading-relaxed">
+                            المنصة مضبوطة بالكامل على <strong>خط سلطان (Sultan)</strong>. يمكنك رفع ملف الخط من جهازك لتفعيله فوراً على هذا المتصفح.
+                        </p>
+
+                        <div class="p-3.5 rounded-2xl bg-gold-50 border border-gold-200 text-xs text-gold-800 mb-4 leading-relaxed">
+                            <i class="fa-solid fa-circle-info ml-1 text-gold-600"></i>
+                            <strong>لتفعيل الخط لجميع الطلاب والمعلمين تلقائياً:</strong> ارفع ملف الخط باسم <code class="px-1.5 py-0.5 rounded bg-white border border-gold-300 font-bold">sultan.ttf</code> بجانب ملف <code class="px-1.5 py-0.5 rounded bg-white border border-gold-300 font-bold">index.html</code> في مشروعك على GitHub.
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <label class="px-5 py-2.5 rounded-full emerald-btn font-bold text-xs shadow cursor-pointer inline-flex items-center gap-2">
+                                <i class="fa-solid fa-upload text-gold-300"></i>
+                                <span>رفع ملف خط سلطان (.ttf / .otf / .woff2)</span>
+                                <input type="file" accept=".ttf,.otf,.woff2" class="hidden" onchange="handleSultanFontUpload(event)">
+                            </label>
+                            ${hasCustomFont ? `
+                                <button type="button" onclick="resetCustomSultanFont()" class="px-4 py-2.5 rounded-full bg-red-50 text-red-700 border border-red-200 font-bold text-xs hover:bg-red-100">
+                                    <i class="fa-solid fa-rotate-left ml-1"></i> إلغاء الخط المرفوع
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        ${hasCustomFont ? `
+                            <div class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-2xl">
+                                <i class="fa-solid fa-circle-check ml-1"></i> تم تفعيل ملف الخط المرفوع: ${customFontName}
+                            </div>
+                        ` : `
+                            <div class="text-xs text-gray-500">
+                                الحالة الحالية: يبحث تلقائياً عن خط سلطان المثبت على الجهاز أو ملف <strong>sultan.ttf</strong> على الخادم.
+                            </div>
+                        `}
+                    </div>
                 </div>
             `;
+        }
+
+        function handleSultanFontUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!['ttf', 'otf', 'woff2'].includes(ext)) {
+                showToast('يرجى اختيار ملف خط بصيغة .ttf أو .otf أو .woff2', 'error');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                injectCustomSultanFont(dataUrl);
+                try {
+                    localStorage.setItem('maknoon_custom_sultan_font_data', dataUrl);
+                    localStorage.setItem('maknoon_custom_sultan_font_name', file.name);
+                } catch (err) {
+                    showToast('تم تفعيل الخط للجلسة الحالية (حجم الملف أكبر من سعة التخزين المحلي)', 'info');
+                }
+                showToast(`تم تفعيل خط سلطان (${file.name}) على كامل المنصة بنجاح`);
+                renderCurrentView();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function injectCustomSultanFont(dataUrl) {
+            const styleEl = document.getElementById('custom-sultan-font-style');
+            if (!styleEl || !dataUrl) return;
+            styleEl.textContent = `
+                @font-face {
+                    font-family: 'Sultan';
+                    src: url('${dataUrl}');
+                    font-weight: 100 900;
+                    font-style: normal;
+                    font-display: swap;
+                }
+            `;
+        }
+
+        function applyStoredCustomFont() {
+            try {
+                const savedFont = localStorage.getItem('maknoon_custom_sultan_font_data');
+                if (savedFont) injectCustomSultanFont(savedFont);
+            } catch (e) {}
+        }
+
+        function resetCustomSultanFont() {
+            localStorage.removeItem('maknoon_custom_sultan_font_data');
+            localStorage.removeItem('maknoon_custom_sultan_font_name');
+            const styleEl = document.getElementById('custom-sultan-font-style');
+            if (styleEl) styleEl.textContent = '';
+            showToast('تمت استعادة إعدادات الخط الافتراضية', 'info');
+            renderCurrentView();
         }
 
         function saveSettings(e) {
@@ -2230,6 +2343,7 @@
         // 14. INITIALIZATION
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
+            applyStoredCustomFont();
             loadState();
             switchPortal('admin');
         });
